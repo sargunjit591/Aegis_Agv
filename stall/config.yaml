@@ -1,0 +1,7 @@
+# Stall supervisor settings.
+# pin_hash: bcrypt hash of the staff PIN. Set it with: python3 -m stall.set_pin
+#           (empty = no PIN: Manual and clearing errors are refused).
+# port: web page port.  mask: recorded front-lidar outline (null = 0.6 m blanket).
+pin_hash: ''
+port: 8080
+mask: null
