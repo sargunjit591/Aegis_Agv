@@ -733,7 +733,7 @@ class AGVMotorBridge(Node):
                 if self.want_dir == 'reverse':
                     desired_v = self.DRIVE_REV
                 elif abs(lin) <= self.CREEP_LIN:
-                    desired_v = min(self.DRIVE_CREEP, self.DRIVE_FWD)  # short gentle pushes
+                    desired_v = self.DRIVE_CREEP     # short gentle forward pushes
                 else:
                     desired_v = self.DRIVE_FWD
             else:
