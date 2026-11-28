@@ -5,3 +5,5 @@ graphify-out/
 *.db3
 rosbag*/
 maps/*.pgm
+stall/config.yaml
+stall/state/

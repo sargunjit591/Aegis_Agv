@@ -1,0 +1,16 @@
+[Unit]
+Description=AGV IMU node
+After=network.target
+
+[Service]
+Type=simple
+User=sargunjit
+Environment=ROS_DOMAIN_ID=42
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && source /home/sargunjit/aegis_ws/install/setup.bash && cd /home/sargunjit/aegis_agv/ubuntu_ros2 && exec python3 agv_imu_node.py'
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

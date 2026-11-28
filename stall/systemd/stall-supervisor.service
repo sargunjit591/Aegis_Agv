@@ -1,0 +1,17 @@
+[Unit]
+Description=Stall demo supervisor (web UI on port 8080)
+After=network.target
+After=agv-bridge.service agv-lidar-front.service agv-lidar-rear.service agv-imu.service agv-oak.service
+Wants=agv-bridge.service agv-lidar-front.service agv-lidar-rear.service agv-imu.service agv-oak.service
+[Service]
+Type=simple
+User=sargunjit
+Environment=ROS_DOMAIN_ID=42
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && source /home/sargunjit/aegis_ws/install/setup.bash && cd /home/sargunjit/aegis_agv && exec python3 -m stall.stall_supervisor'
+Restart=always
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

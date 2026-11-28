@@ -1,0 +1,16 @@
+[Unit]
+Description=AGV rear lidar
+After=network.target
+
+[Service]
+Type=simple
+User=sargunjit
+Environment=ROS_DOMAIN_ID=42
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && source /home/sargunjit/aegis_ws/install/setup.bash && exec ros2 run sllidar_ros2 sllidar_node --ros-args -r __node:=sllidar_rear -r scan:=/scan_rear -p serial_port:=/dev/lidar_rear -p serial_baudrate:=460800 -p frame_id:=laser_rear -p angle_compensate:=true'
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

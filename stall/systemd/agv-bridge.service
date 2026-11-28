@@ -1,0 +1,16 @@
+[Unit]
+Description=AGV motor bridge
+After=network.target
+
+[Service]
+Type=simple
+User=sargunjit
+Environment=ROS_DOMAIN_ID=42
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && source /home/sargunjit/aegis_ws/install/setup.bash && cd /home/sargunjit/aegis_agv/ubuntu_ros2 && exec python3 agv_motor_bridge.py --ros-args -p as5600_unwrap:=false -p steer_gear_ratio:=1.0 -p as5600_center_raw:=3791 -p steer_max_deg:=45.0 -p as5600_ccw_positive:=false -p drive_volts_reverse:=1.28 -p drive_volts_forward:=1.6'
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

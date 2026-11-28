@@ -1,0 +1,16 @@
+[Unit]
+Description=AGV front lidar
+After=network.target
+
+[Service]
+Type=simple
+User=sargunjit
+Environment=ROS_DOMAIN_ID=42
+ExecStart=/bin/bash -lc 'source /opt/ros/jazzy/setup.bash && source /home/sargunjit/aegis_ws/install/setup.bash && exec ros2 launch sllidar_ros2 sllidar_c1_launch.py serial_port:=/dev/lidar_front frame_id:=laser'
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
