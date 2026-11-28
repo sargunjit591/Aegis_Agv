@@ -3,7 +3,8 @@ from stall.health import Health, drum_points, drum_consistent, drum_check_proble
 from stall.state import StallState
 
 GOOD_SNAP = {k: True for k in ('status', 'imu', 'scan', 'scan_rear', 'oak')}
-STATUS = {"estopped": False, "steer_fault": None, "steer_angle_deg": 4.9, "drive_v_reverse": 1.28}
+STATUS = {"estopped": False, "steer_fault": None, "steer_angle_deg": 4.9, "drive_v_reverse": 1.28,
+          "drive_v_forward": 1.6}
 IMU = {"ok": True, "yaw_deg": 6.0, "yaw_rate_dps": 0.0}
 
 
@@ -89,3 +90,32 @@ def test_drum_check_in_preflight():
     assert drum_check_problem(st2, 150)  # grab needs not gripped, lidar says gripped
     assert preflight('grab', GOOD_SNAP, STATUS, IMU, st2, drum_n=10) == []
     assert preflight('grab', GOOD_SNAP, STATUS, IMU, StallState(drum='GRIPPED'), drum_n=150)
+
+
+def test_step_snapshot_allows_1p5s():
+    from stall.health import STEP_MAX_AGE
+    assert all(v == 1.5 for v in STEP_MAX_AGE.values())
+    c = Clk()
+    h = Health(clock=c)
+    for s in ('status', 'imu', 'scan', 'scan_rear', 'oak'):
+        h.note(s)
+    c.t += 1.0
+    assert h.snapshot()['status'] is False          # preflight: 0.5 s
+    assert all(h.snapshot(STEP_MAX_AGE).values())   # in a step: 1.5 s
+    c.t += 0.6
+    assert not any(h.snapshot(STEP_MAX_AGE).values())
+
+
+def test_preflight_forward_volts():
+    st = dict(STATUS, drive_v_forward=1.5)
+    p = preflight('carry', GOOD_SNAP, st, IMU, StallState())
+    assert len(p) == 1 and p[0].startswith('forward volts')
+    assert preflight('carry', GOOD_SNAP, dict(STATUS, drive_v_forward=1.604), IMU, StallState()) == []
+    assert preflight('grab', GOOD_SNAP, st, IMU, StallState()) == []
+
+
+def test_preflight_rear_clear():
+    p = preflight('backup', GOOD_SNAP, STATUS, IMU, StallState(), rear_n=7)
+    assert p == ['Something is behind the AGV.']
+    assert preflight('backup', GOOD_SNAP, STATUS, IMU, StallState(), rear_n=0) == []
+    assert preflight('carry', GOOD_SNAP, STATUS, IMU, StallState(), rear_n=7) == []

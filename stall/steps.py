@@ -34,7 +34,8 @@ def _kick(base: float, ctx: StepCtx) -> str:
 
 
 def _lane_leg(argv: list[str], ctx: StepCtx) -> list[str]:
-    """On resume (restart of a leg already moving): no --must-move, short absent-ok."""
+    """On resume (restart of a leg already moving): no --must-move; lane_hop legs get a short
+    absent-ok (oak_hop legs keep the tool's own default)."""
     if not ctx.resumed:
         return argv
     out, skip = [], False
@@ -48,7 +49,7 @@ def _lane_leg(argv: list[str], ctx: StepCtx) -> list[str]:
             skip = True
             continue
         out.append(a)
-    return out + ['--absent-ok-s', '15']
+    return out + ['--absent-ok-s', '15'] if argv[0] == 'lane_hop.py' else out
 
 
 def _carry(ctx: StepCtx, watch: bool) -> list[str]:

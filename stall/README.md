@@ -14,8 +14,11 @@ trusts Home, anything else shows an ERROR asking staff to put the AGV at Home an
 
 ## Buttons
 - Loop 1..5 (confirm): carries the drum out and back x times, then returns to Home.
-- Park: finish the current loop step safely and go to Home (or go Home from anywhere known).
-- Abort / STOP: stops motion at once, always available. Mode becomes ABORTED; Park or Loop resumes.
+- Park: finish the current loop step safely and go to Home (or go Home from anywhere known). Greyed out
+  when the AGV is already parked at Home ("Already parked at Home.").
+- Abort / STOP: stops motion at once (E-stop), always available. During a mission the mode becomes ABORTED
+  and the screen names the button to press next (Park when it is out in the stall, Loop when it is at
+  Home). When nothing is running the E-stop is still sent but the mode does not change.
 - Manual (staff PIN): drive, steer, gripper and brake by hand. Locks itself after 180 s idle. Any
   manual motion makes the position unknown until staff confirm where the AGV is.
 
@@ -27,12 +30,17 @@ The page is plain HTTP on the stall LAN: keep the AGV's Wi-Fi private (do not ex
 5 wrong tries lock PIN entry for 60 s.
 
 ## When the page shows ERROR
-Read the sentence: it names the staff action. Typical: someone in the path (clear the stall, press Park),
-sensor offline (check the unit with `systemctl status agv-<name>`), position unknown (put the AGV at Home
-and confirm). Then acknowledge the error (PIN) and press Park or Loop.
+Read the sentence: it names the staff action. Typical: someone in the path (clear the stall), sensor
+offline (check the unit with `systemctl status agv-<name>`), heading drifted or position unknown.
+- Position unknown: the error panel's button opens Manual (PIN). Put the AGV at Home and confirm there
+  ("The AGV is at Home now"); that clears the error.
+- Otherwise: press the error panel's button and enter the PIN to clear the error, then press the button
+  the screen names (Park when the AGV is out in the stall, Loop when it is at Home).
+After a boot into ERROR the supervisor holds the E-stop until staff act.
 
 ## Calibrate the front-lidar mask
-With the AGV parked and the stall clear, use the calibrate-mask control in Manual. The outline is saved to
+With the AGV parked, use the calibrate-mask control in Manual. Calibrate with nothing within 1 m of the
+AGV, away from stall furniture. The outline is saved to
 `mask:` in `stall/config.yaml`. Without it a blanket 0.6 m ignore radius is used.
 
 ## Run on a laptop (no robot, no ROS)

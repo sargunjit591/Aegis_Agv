@@ -7,6 +7,7 @@ rclpy, so the UI can be demoed on a laptop. Real mode needs the ROS 2 stack on R
 """
 import argparse
 import logging
+import math
 import shutil
 import signal
 import sys
@@ -46,6 +47,19 @@ def ensure_config(path: Path) -> Path:
     if not path.exists() and EXAMPLE_PATH.exists():
         shutil.copyfile(EXAMPLE_PATH, path)
     return path
+
+
+def valid_mask(mask):
+    """The config mask if it is 360 numbers (inf allowed, NaN not), else None (= default 0.6 m ignore)."""
+    if mask is None:
+        return None
+    ok = isinstance(mask, list) and len(mask) == 360 and all(
+        isinstance(v, (int, float)) and not isinstance(v, bool) and not math.isnan(v) for v in mask)
+    if not ok:
+        log.warning('config mask is not 360 numbers; using the default 0.6 m front ignore. '
+                    'Staff: recalibrate the mask in Manual.')
+        return None
+    return [float(v) for v in mask]
 
 
 def _start_mission(mission):
@@ -93,7 +107,7 @@ def build_mock(workdir=None):
     st = StallState(mode='IDLE', pose='HOME', drum='AT_PICKUP', lane_axis_imu=0.0, home_imu=90.0,
                     pose_confirmed=True)
     mission = Mission(io, lambda on_line: MockRunner(io, on_line), workdir / 'stall_state.json',
-                      initial=st, front_mask=cfg.get('mask'))
+                      initial=st, front_mask=valid_mask(cfg.get('mask')))
     thread = _start_mission(mission)
     return create_app(mission, io, cfg_path), mission, _make_stop(mission, io, thread, lambda: None)
 
@@ -137,8 +151,14 @@ def build_real(cfg_path: Path, io_factory=None, state_path=STATE_PATH, imu_wait_
     try:
         state = boot_restore(load_state(state_path), io.imu_yaw())
         mission = Mission(io, lambda on_line: StepRunner(cwd=steps.TOOLS_DIR, on_line=on_line), state_path,
-                          initial=state, front_mask=load_config(cfg_path).get('mask'))
+                          initial=state, front_mask=valid_mask(load_config(cfg_path).get('mask')))
         mission_ref.append(mission)
+        if state.mode == 'ERROR':
+            # booted into ERROR (position unknown / no IMU): hold the estop until staff act
+            try:
+                io.estop(True)
+            except Exception:
+                log.exception('boot estop failed')
         thread = _start_mission(mission)
         app = create_app(mission, io, cfg_path)
     except Exception:

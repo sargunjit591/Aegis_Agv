@@ -622,3 +622,24 @@ def test_page_hold_safety_hooks_present():
     assert 'hbFails >= 3' in html
     assert 'if (fails >= 2) releaseAll(false);' in html
     assert "function openM(id) { releaseAll(true);" in html
+
+
+def test_ack_error_reply_follows_new_state(env):
+    c, m, io, clk = env
+    m.st.update(mode='ERROR', allowed=['abort', 'ack_error', 'manual'])
+
+    def ack():
+        m.st.update(mode='ABORTED', allowed=['abort', 'loop', 'manual'],
+                    message='Stopped. Press Loop to start again.')
+    m.ack_error = ack
+    r = c.post('/api/ack_error', json={'pin': PIN})
+    assert r.status_code == 200
+    assert r.get_json()['message'] == 'Error cleared. Stopped. Press Loop to start again.'
+    assert 'Park' not in r.get_json()['message']
+
+
+def test_index_texts():
+    html = INDEX.read_text()
+    assert 'Calibrate with nothing within 1 m of the AGV, away from stall furniture.' in html
+    assert 'Already parked at Home.' in html
+    assert 'open Manual (PIN)' in html

@@ -19,7 +19,8 @@ io interface (all non-blocking unless noted):
   estop(on), gripper(cmd), brake(cmd), set_reverse_volts(v), set_forward_volts(v),
   status() -> dict (bridge /agv/status), imu_yaw() -> float | None,
   imu_state() -> {'ok', 'yaw_deg', 'yaw_rate_dps'}  (for preflight),
-  health_snapshot() -> {source: fresh},
+  health_snapshot() -> {source: fresh} (preflight limits, 0.5 s),
+  step_health_snapshot() -> {source: fresh} (while a step runs, 1.5 s),
   front_scan() -> (angles_deg, ranges) AGV frame, rear_scan() -> (xs, ys) AGV rear frame,
   oak_frame() -> upright BGR ndarray | None, camera_lines() -> list[dict] (tape_line, blocking),
   drum_dry_run() -> {'rem', 'ey'} | None (unused here: the mission runs grab_dry via the runner).
@@ -63,6 +64,7 @@ CENTRE_MIN_DIST = 0.6
 CENTRE_CORNER = 0.64
 GRAB_DEPTH_REM = 0.03
 GRAB_DEPTH_EY = 0.03
+HOME_IMU_DRIFT_DEG = 8.0      # mission start at Home: IMU vs the anchored home heading
 DEFAULT_FRONT_MASK = [0.6] * 360   # = the user's blanket 0.6 m front ignore until a mask is calibrated
 
 FWD_LEGS = {'carry', 'fwd_empty', 'park_creep'}
@@ -84,6 +86,11 @@ MESSAGES = {
     'pose_unknown': "The AGV's position is unknown. Staff: put the AGV at Home, then confirm in Manual.",
     'drum_unknown': "The drum state is unknown. Staff: set the drum state in Manual.",
     'aborted': "Stopped. Press Park to send it home.",
+    'aborted_loop': "Stopped. Press Loop to start again.",
+    'aborted_unknown': "Staff: open Manual, put the AGV at Home and confirm.",
+    'aborted_drum': "Stopped. Staff: set the drum state in Manual.",
+    'imu_drift': "The AGV's heading has drifted. Staff: check the AGV is parked straight at Home, "
+                 "then confirm in Manual.",
     'ready': "Ready.",
     'parked': "Parked at Home. Ready.",
     'manual': "Staff are using Manual control.",
@@ -230,7 +237,7 @@ class Mission:
         if st.mode == 'ERROR':
             msg = st.last_error
         elif st.mode == 'ABORTED':
-            msg = MESSAGES['aborted']
+            msg = self._aborted_msg(st)
         elif st.mode == 'MANUAL':
             msg = MESSAGES['manual']
         elif st.busy and st.mode == 'LOOP':
@@ -246,6 +253,20 @@ class Mission:
             health = {}
         return dict(asdict(st), allowed=sorted(allowed_actions(st)), message=msg, step_text=text,
                     health=health)
+
+    @staticmethod
+    def _aborted_msg(st: StallState) -> str:
+        """The ABORTED sentence names a button that is actually enabled."""
+        acts = allowed_actions(st)
+        if st.pose == 'UNKNOWN':
+            return MESSAGES['aborted_unknown']
+        if st.pose == 'HOME' and 'loop' in acts:
+            return MESSAGES['aborted_loop']
+        if 'park' in acts:
+            return MESSAGES['aborted']
+        if 'loop' in acts:
+            return MESSAGES['aborted_loop']
+        return MESSAGES['aborted_drum']
 
     # --------------------------------------------------------------- requests
     def _blocked_reason(self, st: StallState) -> Optional[str]:
@@ -313,7 +334,9 @@ class Mission:
             for tok in (self._latest, self._tok):
                 if tok is not None:
                     tok.abort.set()
-            if self._st.mode not in ('ERROR', 'MANUAL'):
+            # only a running (or accepted) mission becomes ABORTED; when nothing runs the
+            # estop is still published but the mode stays (IDLE at Home survives a shutdown)
+            if self._st.busy and self._st.mode not in ('ERROR', 'MANUAL'):
                 self._st.mode = 'ABORTED'
             self._st.busy = False
             self._waiting = False
@@ -425,6 +448,7 @@ class Mission:
         self._park_ok = False
         self.plans, self.step_log = [], []
         try:
+            self._check_home_heading()
             # leaving ABORTED, or any start with the estop held (e.g. Manual exit at Home)
             if job.from_aborted or self._io.status().get('estopped'):
                 self._leave_aborted()
@@ -467,6 +491,10 @@ class Mission:
             self._error(e.msg)
         except Exception:
             log.exception('mission failed unexpectedly')
+            self._halt()
+            with self._lock:       # unknown failure: never trust the pose afterwards
+                self._st.pose, self._st.pose_confirmed = 'UNKNOWN', False
+                self._persist()
             self._error(MESSAGES['internal'])
         finally:
             self._park_ok = False
@@ -493,8 +521,21 @@ class Mission:
             if tok is None or not tok.abort.is_set():
                 self._st.mode = 'ERROR'
                 self._st.last_error = msg
-            self._st.busy = False
+            if tok is None or tok is self._latest:   # never clear a newer mission's busy
+                self._st.busy = False
             self._persist()
+
+    def _check_home_heading(self) -> None:
+        """Spec 7: a start from Home re-checks the IMU against the anchored home heading."""
+        st = self._snap()
+        if st.pose != 'HOME' or st.home_imu is None:
+            return
+        imu = self._io.imu_yaw()
+        if imu is None:
+            raise _Fail(MESSAGES['imu'])
+        if abs(_wrap180(imu - st.home_imu)) > HOME_IMU_DRIFT_DEG:
+            self._set(pose='UNKNOWN', pose_confirmed=False)
+            raise _Fail(MESSAGES['imu_drift'])
 
     def _halt(self) -> None:
         """estop first, then stop the step process."""
@@ -599,9 +640,10 @@ class Mission:
         """A tool step with the spec's one automatic retry."""
         pose_before = self._snap().pose
         r, out = self._tool(step, resumed=resumed)
-        if not r.ok and step in FWD_LEGS and r.reason.startswith('already at the target') \
-                and pose_before == 'LANE':
-            r.ok = True
+        if not r.ok and pose_before == 'LANE' and (
+                (step in FWD_LEGS and r.reason.startswith('already at the target'))
+                or (step in ('return', 'return_empty') and r.reason.startswith('already at the tape'))):
+            r.ok = True   # a restarted leg that had already arrived
         if not r.ok:
             kind = classify_failure(step, r)
             if kind == 'retry_landmark' and step in FWD_LEGS and self._target_visible(step):
@@ -709,7 +751,7 @@ class Mission:
         return need
 
     def _check_health(self, step: str) -> None:
-        snap = self._io.health_snapshot()
+        snap = self._io.step_health_snapshot()     # 1.5 s limit while running (preflight: 0.5 s)
         for src in self._needs(step):
             if not snap.get(src, False):
                 raise _Fail(HEALTH_MSG[src])
@@ -719,15 +761,25 @@ class Mission:
             snap = self._io.health_snapshot()
             status = self._io.status()
             imu = self._io.imu_state()
-            drum_n = None
-            if step in NEED_GRIPPED or step in NEED_NOT_GRIPPED:
+            drum_n = rear_n = None
+            st = self._snap()
+            if step in NEED_GRIPPED or step in NEED_NOT_GRIPPED or step in REVERSE_STEPS:
                 sc = self._io.rear_scan()
-                drum_n = drum_points(sc[0], sc[1]) if sc is not None else 0
-            problems = preflight(step, snap, status, imu, self._snap(), drum_n)
+                if step in NEED_GRIPPED or step in NEED_NOT_GRIPPED:
+                    drum_n = drum_points(sc[0], sc[1]) if sc is not None else 0
+                if step in REVERSE_STEPS and sc is not None:
+                    cone = step == 'grab' or st.drum == 'GRIPPED'
+                    rear_n = intrusion.rear_intrusion(sc[0], sc[1], cone)
+            problems = preflight(step, snap, status, imu, st, drum_n, rear_n)
             if not problems:
                 return
-            if attempt == 0 and len(problems) == 1 and problems[0].startswith('reverse volts'):
-                self._io.set_reverse_volts(REV_V)
+            volts = [p for p in problems if p.startswith(('reverse volts', 'forward volts'))]
+            if attempt == 0 and volts and len(volts) == len(problems):
+                for p in volts:
+                    if p.startswith('reverse'):
+                        self._io.set_reverse_volts(REV_V)
+                    else:
+                        self._io.set_forward_volts(FWD_V)
                 continue
             text = ' '.join(p[0].upper() + p[1:] for p in problems)
             msg = MESSAGES['not_ready'].format(problems=text)
@@ -903,6 +955,10 @@ class Mission:
         lines = self._io.camera_lines() or []
         if any(abs(ln['dir']) >= HOME_SQUARE_DEG and HOME_DIST[0] <= ln['dist'] <= HOME_DIST[1]
                for ln in lines):
+            imu = self._io.imu_yaw()
+            if imu is None:
+                raise _Fail(MESSAGES['imu'])
             self._apply_success('home_check')
+            self._set(home_imu=imu, lane_axis_imu=_wrap180(imu - 90.0))   # re-anchor at every park
             return
         raise _Fail(MESSAGES['home_check'])

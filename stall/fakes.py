@@ -49,7 +49,7 @@ class FakeIO:
         self.at_home = at_home
         self.gripped = gripped
         self.status_d = {'estopped': False, 'steer_fault': None, 'steer_angle_deg': 4.0,
-                         'drive_v_reverse': 1.28, 'grip': 'stop', 'brake': 'auto'}
+                         'drive_v_reverse': 1.28, 'drive_v_forward': 1.6, 'grip': 'stop', 'brake': 'auto'}
         self.health = {k: True for k in ('status', 'imu', 'scan', 'scan_rear', 'oak')}
         self.imu_ok = True
         self.estop_stuck = False   # estop(False) does not clear status estopped
@@ -95,6 +95,7 @@ class FakeIO:
 
     def set_forward_volts(self, v: float) -> None:
         self._rec('forward_volts', v)
+        self.status_d['drive_v_forward'] = v
 
     # --- readings -------------------------------------------------------
     def status(self) -> dict:
@@ -107,6 +108,9 @@ class FakeIO:
         return {'ok': self.imu_ok, 'yaw_deg': self.yaw, 'yaw_rate_dps': 0.0}
 
     def health_snapshot(self) -> dict:
+        return dict(self.health)
+
+    def step_health_snapshot(self) -> dict:
         return dict(self.health)
 
     def front_scan(self):

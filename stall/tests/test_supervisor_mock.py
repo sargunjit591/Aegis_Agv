@@ -69,6 +69,7 @@ def test_mock_abort(sup):
 
 # ---- shutdown order, fallback, mask ------------------------------------------------------------
 from stall.fakes import FakeClock, FakeIO
+from stall.state import StallState, boot_restore, load_state
 
 
 class StopIO(FakeIO):
@@ -143,4 +144,54 @@ def test_mask_reaches_mission_and_keeps_pin(tmp_path):
     io.on_mask([[1.0, 1.0]])
     assert mission._mask == [[1.0, 1.0]]
     assert open(cfg).read() == '{{ not yaml'          # unreadable config is never overwritten
+    stop()
+
+
+def test_shutdown_while_idle_at_home_boots_home(tmp_path, monkeypatch):
+    monkeypatch.setattr(stall_supervisor, 'STOP_SETTLE_S', 0.01)
+    from stall.state import save_state
+    save_state(StallState(mode='IDLE', pose='HOME', drum='AT_PICKUP'), tmp_path / 's.json')
+    io = StopIO(FakeClock())
+    (app, mission, stop), _ = real_with(tmp_path, io)
+    assert mission.state()['mode'] == 'IDLE'
+    assert ('estop', True) not in io.log
+    stop()
+    assert ('estop', True) in io.log
+    s = boot_restore(load_state(tmp_path / 's.json'), 90.0)
+    assert (s.mode, s.pose) == ('IDLE', 'HOME')
+
+
+def test_boot_error_publishes_estop(tmp_path):
+    io = StopIO(FakeClock())                       # no saved state -> ERROR
+    (app, mission, stop), _ = real_with(tmp_path, io)
+    assert mission.state()['mode'] == 'ERROR'
+    assert ('estop', True) in io.log
+    assert io.log.index(('io_start',)) < [e[:2] for e in io.log].index(('estop', True))
+    stop()
+
+
+@pytest.mark.parametrize('bad', [[0.5] * 359, ['a'] * 360, 'x', [[0.0, 0.5]], [float('nan')] * 360,
+                                 [True] * 360])
+def test_bad_config_mask_falls_back(tmp_path, bad):
+    import yaml
+    from stall.mission import DEFAULT_FRONT_MASK
+    cfg = stall_supervisor.ensure_config(tmp_path / 'config.yaml')
+    d = yaml.safe_load(open(cfg)) or {}
+    d['mask'] = bad
+    open(cfg, 'w').write(yaml.safe_dump(d))
+    io = StopIO(FakeClock())
+    (app, mission, stop), _ = real_with(tmp_path, io)
+    assert mission._mask == DEFAULT_FRONT_MASK
+    stop()
+
+
+def test_good_config_mask_used(tmp_path):
+    import yaml
+    cfg = stall_supervisor.ensure_config(tmp_path / 'config.yaml')
+    d = yaml.safe_load(open(cfg)) or {}
+    d['mask'] = [0.4] * 359 + [float('inf')]
+    open(cfg, 'w').write(yaml.safe_dump(d))
+    io = StopIO(FakeClock())
+    (app, mission, stop), _ = real_with(tmp_path, io)
+    assert mission._mask == [0.4] * 359 + [float('inf')]
     stop()

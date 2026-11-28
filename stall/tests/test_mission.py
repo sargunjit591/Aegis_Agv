@@ -86,7 +86,7 @@ def test_abort_preempts_running_step(tmp_path):
     assert s['mode'] == 'ABORTED' and s['busy'] is False
     assert (s['pose'], s['drum']) == ('HOME', 'AT_PICKUP')
     assert steps_started(r) == ['steer_left']
-    assert s['message'] == MESSAGES['aborted']
+    assert s['message'] == MESSAGES['aborted_loop']   # at Home: Loop is the enabled button
 
 
 def test_abort_from_other_thread_real_clock(tmp_path):
@@ -721,7 +721,7 @@ def test_abort_returns_promptly_when_stop_blocks(tmp_path):
     t0 = time.monotonic()
     m.request_abort()
     assert time.monotonic() - t0 < 0.5
-    assert ('estop', True) in io.log and m.state()['mode'] == 'ABORTED'
+    assert ('estop', True) in io.log and m.state()['mode'] == 'IDLE'   # nothing ran: mode kept
     assert not stopped.is_set()
     released.set()
     assert stopped.wait(3)   # the stop still happens, on a background thread
@@ -812,3 +812,155 @@ def test_park_accepted_during_running_loop(tmp_path):
     assert s['busy'] and s['mode'] == 'LOOP' and 'park' in s['allowed']
     assert m.request_park() == (True, MESSAGES['park_requested'])
     assert m.request_park() == (False, MESSAGES['already_parking'])
+
+
+# ---------------------------------------------------------------- final fix wave
+from stall.state import boot_restore, load_state  # noqa: E402
+
+
+def test_abort_while_idle_at_home_keeps_idle(tmp_path):
+    m, io, r = make(tmp_path)
+    m.request_abort()
+    m.run_pending()
+    s = m.state()
+    assert s['mode'] == 'IDLE' and s['pose'] == 'HOME' and ('estop', True) in io.log
+    assert boot_restore(load_state(tmp_path / 'state.json'), 90.0).mode == 'IDLE'
+
+
+def test_abort_while_error_keeps_error(tmp_path):
+    m, io, r = make(tmp_path, st=S(mode='ERROR', pose='UNKNOWN', last_error='x'))
+    m.request_abort()
+    assert m.state()['mode'] == 'ERROR' and ('estop', True) in io.log
+
+
+def test_aborted_message_matches_buttons(tmp_path):
+    m, _, _ = make(tmp_path, st=S(mode='ABORTED'))
+    s = m.state()
+    assert 'loop' in s['allowed'] and 'park' not in s['allowed']
+    assert s['message'] == "Stopped. Press Loop to start again."
+    m, _, _ = make(tmp_path, st=S(mode='ABORTED', pose='LANE_WEST'))
+    s = m.state()
+    assert 'park' in s['allowed'] and s['message'] == "Stopped. Press Park to send it home."
+    m, _, _ = make(tmp_path, st=S(mode='ABORTED', pose='UNKNOWN', pose_confirmed=False))
+    s = m.state()
+    assert 'park' not in s['allowed']
+    assert s['message'] == "Staff: open Manual, put the AGV at Home and confirm."
+
+
+DRIFT = ("The AGV's heading has drifted. Staff: check the AGV is parked straight at Home, "
+         "then confirm in Manual.")
+
+
+def test_imu_drift_at_home_start_errors(tmp_path):
+    m, io, r = make(tmp_path)
+    io.yaw = 99.0                       # home_imu 90
+    m.request_loop(1)
+    m.run_pending()
+    s = m.state()
+    assert s['mode'] == 'ERROR' and s['last_error'] == DRIFT and r.starts == []
+    assert s['pose'] == 'UNKNOWN' and s['pose_confirmed'] is False
+
+
+def test_imu_small_drift_at_home_runs(tmp_path):
+    m, io, r = make(tmp_path)
+    io.yaw = 97.0
+    m.request_loop(1)
+    m.run_pending()
+    assert m.state()['mode'] == 'IDLE' and r.starts
+
+
+def test_home_check_reanchors_imu(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_WEST'))
+    io.arc_err['arc_in'] = 3.0          # parks 3 deg off: lane axis is re-anchored to it
+    m.request_park()
+    m.run_pending()
+    s = m.state()
+    assert s['mode'] == 'IDLE' and s['pose'] == 'HOME'
+    assert abs(s['home_imu'] - 93.0) < 1e-9 and abs(s['lane_axis_imu'] - 3.0) < 1e-9
+
+
+def test_unexpected_exception_in_step_makes_pose_unknown(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_EAST'))
+
+    def boom(step):
+        raise RuntimeError('lidar parse')
+    m._intruded = boom
+    m.request_park()
+    m.run_pending()
+    s = m.state()
+    assert s['mode'] == 'ERROR' and s['pose'] == 'UNKNOWN' and s['pose_confirmed'] is False
+    assert idx(io.log, ('estop', True)) < idx(io.log, ('stop',))
+
+
+def test_error_of_superseded_mission_keeps_new_busy(tmp_path):
+    m, io, r = make(tmp_path, st=S(mode='LOOP', busy=True))
+    old = mission_mod._Token()
+    old.abort.set()
+    m._tok, m._latest = old, mission_mod._Token()
+    m._error('boom')
+    s = m.state()
+    assert s['busy'] is True and s['mode'] == 'LOOP'
+
+
+def test_already_at_tape_on_restarted_return_is_success(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE', drum='GRIPPED'))
+    r.script['return'] = [Res('RESULT fail: already at the tape\n')]
+    m.request_park()
+    m.run_pending()
+    assert m.state()['mode'] == 'IDLE' and m.state()['pose'] == 'HOME'
+
+
+def test_already_at_tape_from_lane_west_errors(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_WEST', drum='GRIPPED'))
+    r.script['return'] = [Res('RESULT fail: already at the tape\n')]
+    m.request_park()
+    m.run_pending()
+    assert m.state()['mode'] == 'ERROR'
+
+
+def test_preflight_rear_blocked_errors_before_reverse(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_WEST', drum='GRIPPED'))
+    io.rear_block = lambda t: True
+    m.request_park()
+    m.run_pending()
+    s = m.state()
+    assert s['mode'] == 'ERROR' and 'Something is behind the AGV.' in s['last_error']
+    assert 'return' not in steps_started(r)
+
+
+def test_preflight_republishes_forward_volts(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_EAST'))
+    orig = io.set_forward_volts
+    calls = []
+
+    def sfv(v):  # first republish (mission start) is lost
+        calls.append(v)
+        if len(calls) > 1:
+            orig(v)
+        else:
+            io.log.append(('forward_volts', v))
+    io.set_forward_volts = sfv
+    io.status_d['drive_v_forward'] = 1.5
+    m.request_park()
+    m.run_pending()
+    assert len(calls) >= 2 and m.state()['mode'] == 'IDLE'
+
+
+def test_preflight_forward_volts_wrong_errors(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_EAST'))
+    io.set_forward_volts = lambda v: io.log.append(('forward_volts', v))   # never takes effect
+    io.status_d['drive_v_forward'] = 1.5
+    m.request_park()
+    m.run_pending()
+    s = m.state()
+    assert s['mode'] == 'ERROR' and 'forward volts' in s['last_error'].lower()
+    assert 'fwd_empty' not in steps_started(r)
+
+
+def test_in_step_health_uses_step_snapshot(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_EAST'))
+    calls = []
+    io.step_health_snapshot = lambda: calls.append(1) or dict(io.health)
+    m.request_park()
+    m.run_pending()
+    assert calls and m.state()['mode'] == 'IDLE'

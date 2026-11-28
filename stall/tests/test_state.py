@@ -43,3 +43,13 @@ def test_boot_home_without_imu_is_error():
 def test_lane_axis_wraps():
     s = boot_restore(StallState(mode="IDLE", pose="HOME"), -170.0)
     assert abs(s.lane_axis_imu - 100.0) < 1e-9
+
+
+def test_boot_aborted_saved_state_is_error():
+    s = boot_restore(StallState(mode="ABORTED", pose="HOME", drum="AT_PICKUP"), 93.8)
+    assert s.mode == "ERROR" and s.pose == "UNKNOWN"
+
+
+def test_boot_idle_not_home_is_error():
+    s = boot_restore(StallState(mode="IDLE", pose="LANE_WEST", drum="AT_PICKUP"), 93.8)
+    assert s.mode == "ERROR" and s.pose == "UNKNOWN"

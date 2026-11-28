@@ -126,6 +126,7 @@ input[type=range]{width:100%;height:40px;}
       <button class="big" id="btnLoop" disabled>LOOP</button>
       <button class="big abort" id="btnAbort">■ ABORT</button>
     </div>
+    <p class="line muted hidden" id="stParkWhy">Already parked at Home.</p>
     <p class="line"><span class="muted">Last message:</span> <span id="stMsg">—</span></p>
   </div>
 </section>
@@ -388,10 +389,16 @@ function render() {
   const isErr = s.mode === 'ERROR';
   $('stErr').classList.toggle('hidden', !isErr);
   if (isErr) $('stErrMsg').textContent = s.last_error || s.message || 'The AGV has an error.';
-  $('btnAck').disabled = !allowed('ack_error');
+  // position unknown: clearing the error would not help, staff must confirm Home in Manual
+  const toManual = isErr && s.pose === 'UNKNOWN';
+  $('btnAck').textContent = toManual ? 'Staff: open Manual (PIN) and confirm Home' : 'Staff: enter PIN to clear';
+  $('btnAck').dataset.manual = toManual ? '1' : '';
+  $('btnAck').disabled = toManual ? !allowed('manual') : !allowed('ack_error');
   $('stMsg').textContent = s.message || '—';
 
   $('btnPark').disabled = !allowed('park');
+  $('stParkWhy').classList.toggle('hidden', !(!allowed('park') && !s.busy && s.pose === 'HOME'
+    && (s.mode === 'IDLE' || s.mode === 'ABORTED')));
   $('btnLoop').disabled = !allowed('loop');
   // Abort is never disabled.
   renderManual();
@@ -512,6 +519,7 @@ makePad($('manPadHost'), async pin => {
 });
 
 $('btnAck').onclick = () => {
+  if ($('btnAck').dataset.manual) { showTab('manual'); return; }   // Manual's own PIN pad unlocks it
   $('pinTitle').textContent = 'Staff PIN to clear the error';
   makePad($('pinModalHost'), async pin => {
     const r = await req('POST', '/api/ack_error', {pin});
@@ -546,7 +554,7 @@ $('btnZero').onclick = () => confirmBox('Set 0° here?',
   "The wheel's current position becomes straight ahead (0°). Only do this when the wheel points exactly straight.",
   () => mcmd({cmd: 'steer_zero', confirm: true}));
 $('btnMask').onclick = () => confirmBox('Calibrate the front lidar mask?',
-  'Clear everything around the AGV first. Nobody may stand near it for the next 4 seconds.',
+  'Calibrate with nothing within 1 m of the AGV, away from stall furniture. Nobody may stand near it for the next 4 seconds.',
   () => { toast('Recording the AGV outline…'); post('/api/manual/cmd', {token, cmd: 'calibrate_mask'}, 10000); });
 $('btnLock').onclick = () => { releaseAll(true); token = null; post('/api/manual/lock', {}); };
 

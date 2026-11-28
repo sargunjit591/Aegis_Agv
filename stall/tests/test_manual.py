@@ -189,7 +189,10 @@ def test_calibrate_does_not_block_tick_scans_or_estop():
     res = {}
     t = threading.Thread(target=lambda: res.update(r=io.manual({'cmd': 'calibrate_mask'})))
     t.start()
-    time.sleep(0.1)
+    end = time.monotonic() + 5
+    while io._collect is None:                    # calibration has started collecting
+        assert time.monotonic() < end, 'calibration never started'
+        time.sleep(0.005)
     t0 = time.monotonic()
     io._tick()                                    # must not wait for calibration
     assert io.manual({'cmd': 'estop'})[0]
@@ -334,3 +337,15 @@ def test_estop_lock_busy_defers_cancel():
     release.set(); th.join()
     io._tick()
     assert not io._seek.active and not io._cancel_pending
+
+
+def test_step_health_snapshot_allows_1p5s():
+    c = Clk()
+    io = StubIO(clock=c)
+    for s in ('status', 'imu', 'scan', 'scan_rear', 'oak'):
+        io.health.note(s)
+    c.t += 1.0
+    assert io.health_snapshot()['status'] is False         # preflight 0.5 s
+    assert all(io.step_health_snapshot().values())         # running step 1.5 s
+    c.t += 0.6
+    assert not any(io.step_health_snapshot().values())

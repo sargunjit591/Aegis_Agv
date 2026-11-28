@@ -21,7 +21,7 @@ from typing import Callable, Optional
 import numpy as np
 
 from stall import intrusion, steps
-from stall.health import Health
+from stall.health import STEP_MAX_AGE, Health
 
 KICK_CAP = 1.45            # bridge cap: never publish reverse volts above this
 FWD_BASE_V, FWD_TOP_V = 1.50, 2.20
@@ -395,7 +395,12 @@ class RosIO:
         return float(s['yaw_deg']) if s['ok'] and s['yaw_deg'] is not None else None
 
     def health_snapshot(self) -> dict:
+        """Freshness for preflight (0.5 s; OAK 1.5 s)."""
         return self.health.snapshot()
+
+    def step_health_snapshot(self) -> dict:
+        """Freshness while a step runs (spec 10: stale > 1.5 s stops the step)."""
+        return self.health.snapshot(STEP_MAX_AGE)
 
     def front_scan(self):
         f = self._front

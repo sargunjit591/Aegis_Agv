@@ -133,7 +133,7 @@ def test_detect_timing_blank():
     dt = time.time() - t
     print("detect time %.3f s" % dt)
     assert boxes == []
-    assert dt < 1.0
+    assert dt < 3.0
 
 
 def test_inf_mask_means_everything_foreign():

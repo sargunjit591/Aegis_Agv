@@ -4,8 +4,13 @@ from typing import Optional
 
 from stall.state import StallState
 
-MAX_AGE = {'status': 0.5, 'imu': 0.5, 'scan': 0.5, 'scan_rear': 0.5, 'oak': 1.5}
+MAX_AGE = {'status': 0.5, 'imu': 0.5, 'scan': 0.5, 'scan_rear': 0.5, 'oak': 1.5}   # preflight
+STEP_MAX_AGE = {'status': 1.5, 'imu': 1.5, 'scan': 1.5, 'scan_rear': 1.5, 'oak': 1.5}  # during a step (spec 10)
 REVERSE_STEPS = {'grab', 'return', 'return_empty', 'backup', 'jog_south', 'jog_north', 'arc_in'}
+FORWARD_STEPS = {'carry', 'fwd_empty', 'park_creep', 'arc_out'}
+FWD_V = 1.6
+REV_V = 1.28
+REAR_BLOCKED = 'Something is behind the AGV.'
 NEED_GRIPPED = {'carry', 'return'}
 NEED_NOT_GRIPPED = {'grab'}
 _NAMES = {
@@ -29,8 +34,8 @@ class Health:
         t = self._last.get(source)
         return t is None or (self._clock() - t) > max_age
 
-    def snapshot(self) -> dict[str, bool]:
-        return {s: not self.stale(s, a) for s, a in MAX_AGE.items()}
+    def snapshot(self, ages: Optional[dict] = None) -> dict[str, bool]:
+        return {s: not self.stale(s, a) for s, a in (ages or MAX_AGE).items()}
 
 
 def drum_points(xs, ys) -> int:
@@ -57,7 +62,9 @@ def drum_check_problem(st: StallState, n: int) -> Optional[str]:
 
 
 def preflight(step: str, health_snap: dict, status: dict, imu: dict, st: StallState,
-              drum_n: Optional[int] = None) -> list[str]:
+              drum_n: Optional[int] = None, rear_n: Optional[int] = None) -> list[str]:
+    """rear_n: foreign points in the rear corridor of the current rear scan (intrusion.rear_intrusion,
+    with the drum cone rule); reverse steps need it to be 0."""
     problems: list[str] = []
     for src, msg in _NAMES.items():
         if not health_snap.get(src, False):
@@ -75,8 +82,14 @@ def preflight(step: str, health_snap: dict, status: dict, imu: dict, st: StallSt
         problems.append('The AGV is still turning. Wait for it to stand still.')
     if step in REVERSE_STEPS:
         v = status.get('drive_v_reverse')
-        if v is None or abs(v - 1.28) > 0.01:
+        if v is None or abs(v - REV_V) > 0.01:
             problems.append(f'reverse volts are {v} V instead of 1.28 V.')
+        if rear_n is not None and rear_n > 0:
+            problems.append(REAR_BLOCKED)
+    if step in FORWARD_STEPS:
+        v = status.get('drive_v_forward')
+        if not isinstance(v, (int, float)) or abs(round(v, 2) - FWD_V) > 0.01 + 1e-9:
+            problems.append(f'forward volts are {v} V instead of 1.6 V.')
     if drum_n is not None:
         if step in NEED_GRIPPED:
             if st.drum != 'GRIPPED':

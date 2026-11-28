@@ -51,7 +51,7 @@ MSG = {
     'no_token': "Manual is locked. Staff: enter the PIN to unlock it.",
     'manual_busy': "Manual is only available when the AGV is not running a mission.",
     'no_error': "There is no error to clear.",
-    'error_cleared': "Error cleared. Press Park to send the AGV home.",
+    'error_cleared': "Error cleared.",
     'stopped': "Stopped.",
     'unlocked': "Manual unlocked.",
     'locked': "Manual locked.",
@@ -360,7 +360,11 @@ def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] 
         if bad:
             return err(*bad)
         mission.ack_error()
-        return ok(MSG['error_cleared'])
+        try:   # name only the buttons the new state enables (e.g. not Park when at Home)
+            nxt = mission.state().get('message') or ''
+        except Exception:
+            nxt = ''
+        return ok((MSG['error_cleared'] + ' ' + nxt).strip())
 
     # ---------------------------------------------------------- manual
     @app.post('/api/manual/unlock')

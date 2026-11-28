@@ -46,6 +46,9 @@ def test_resumed_drops_must_move():
     assert r.count('--absent-ok-s') == 1
     p = TOOL_STEPS['park_creep'](StepCtx(6, 0, resumed=True))
     assert '--must-move' not in p and p[p.index('--absent-ok-s') + 1] == '15'
+    for step in ('return', 'return_empty'):   # oak_hop keeps its own default absent-ok
+        o = TOOL_STEPS[step](StepCtx(6, 0, resumed=True))
+        assert '--absent-ok-s' not in o and o == TOOL_STEPS[step](StepCtx(6, 0))
 
 
 def test_carry_return_variants():
