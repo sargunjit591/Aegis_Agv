@@ -1,0 +1,26 @@
+{
+ "R_agv_from_cam": [
+  [
+   0.09894790558429528,
+   -0.4220762440834423,
+   0.901144248253794
+  ],
+  [
+   -0.41977123599930805,
+   0.8033649642530376,
+   0.4223705051709084
+  ],
+  [
+   -0.902220273219403,
+   -0.4200671117704046,
+   -0.0976841860322119
+  ]
+ ],
+ "height_m": 0.4,
+ "f_px": 846.5,
+ "cx": 576.0,
+ "cy": 324.0,
+ "median_err_px": 8.659069031260621,
+ "note": "rpicam mount 2026-10-31: fitted from a 0.588 m straight creep (SIFT floor matches, h 0.40 m). Optical axis ~25 deg left of forward, ~6 deg down, image rolled ~70 deg. Check: rotated view has vertical pillars.",
+ "virtual_pitch_deg": -15.0
+}

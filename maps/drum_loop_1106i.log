@@ -1,0 +1,4 @@
+17:45:26 === ROUND 1/8
+17:45:33   gripper open 4 s
+17:45:49   forward 4.66 m -> 0.34 m (no pad for 4.0 s of drive (stalled, or sensor/pads))
+17:45:49 LOOP STOPPED: forward stopped: no pad for 4.0 s of drive (stalled, or sensor/pads) after 0.34 m

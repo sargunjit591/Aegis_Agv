@@ -1,0 +1,11 @@
+======================================================================
+  AGV MAP NAV  (SLAM pose, live re-planning, forward only — never reverses)
+  round (+5.30, +1.64) r 1.8 m anticlockwise, then home
+  stop <= 1.00 m ahead | re-plan: blocked path / held 4 s / off path 0.6 m | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+
+RESULT: cannot plan the route from here  (0 stops, 0 re-plans, 0 stall restarts)
+  end pose (+0.09, -0.63) heading -2 deg | driven 0.0 m | max off path 0.00 m

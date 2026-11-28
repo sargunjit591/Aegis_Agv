@@ -1,0 +1,25 @@
+waiting for: /scan_rear, /scan, /agv/status
+DRUM 1.247 m behind the rear lidar, +0.126 m right of it = +0.016 m right of the AGV centreline | diameter 0.483 m (19.0 in), fit rms 3.1 mm
+gripper: stop (must be fully OPEN) | wheel +4.3 deg | relay forward
+plan (ideal kinematics) to drum centre 0.362 m behind the lidar, -0.006 m left, +-15 mm:
+  step  1: wheel  -2 deg, reverse 0.30 m  (rem 0.89 m, ey +10 mm)
+  step  2: wheel  +0 deg, reverse 0.23 m  (rem 0.59 m, ey -2 mm)
+  step  3: wheel  +0 deg, reverse 0.14 m  (rem 0.35 m, ey -2 mm)
+  step  4: wheel  +2 deg, reverse 0.08 m  (rem 0.21 m, ey -2 mm)
+  step  5: wheel  +0 deg, reverse 0.05 m  (rem 0.13 m, ey -0 mm)
+  step  6: wheel  +0 deg, reverse 0.04 m  (rem 0.08 m, ey -0 mm)
+  step  7: wheel  +0 deg, reverse 0.04 m  (rem 0.04 m, ey -0 mm)
+  -> grip  rem -0.000 m  ey -0 mm
+STEP 1: drum 1.247 m behind, +0.126 m right (dia 0.482) | rem +0.885 m, ey +10 mm -> move, wheel -2, reverse 0.30 m
+relay prime: reverse pulse + idle
+STEP 2: drum 1.248 m behind, +0.126 m right (dia 0.481) | rem +0.886 m, ey +10 mm -> move, wheel -2, reverse 0.30 m
+  pulse 0.15 s: reversed 0.010 m (lidar) / 0.000 m (halls 0 -> 0), 2.2 s incl. settle
+STEP 3: drum 1.238 m behind, +0.127 m right (dia 0.480) | rem +0.876 m, ey +11 mm -> move, wheel -2, reverse 0.30 m
+  pulse 0.40 s: reversed 0.473 m (lidar) / -0.010 m (halls 0 -> 1), 3.2 s incl. settle
+STEP 4: drum 0.767 m behind, +0.133 m right (dia 0.505) | rem +0.405 m, ey +17 mm -> move, wheel -8, reverse 0.16 m
+  pulse 0.25 s: reversed 0.118 m (lidar) / 0.000 m (halls 1 -> 1), 2.2 s incl. settle
+STEP 5: drum 0.649 m behind, +0.120 m right (dia 0.517) | rem +0.287 m, ey +4 mm -> move, wheel -3, reverse 0.11 m
+
+======================================================================
+RESULT: drum position unsteady over 6 scans (spread 0.050 / 0.016 m)
+======================================================================

@@ -1,0 +1,61 @@
+======================================================================
+  AGV STRIP FOLLOW  5 m beside the strip | U-turn right | 5 m  [gpiochip4]
+  cross guard 250 px | stop <= 0.50 m | backstop 101 s | never reverses
+======================================================================
+[WARN] [1793441077.036774489] [agv_strip_follow]: waiting for: /agv/status, /agv/imu
+[INFO] [1793441079.011893955] [agv_strip_follow]: --> TEACH1  (heading +0.0, wheel +9.7)
+[INFO] [1793441080.762632822] [agv_strip_follow]: TEACH1: strip at x 210 px on row 505 (slope -1.93), left side
+[INFO] [1793441080.764457574] [agv_strip_follow]: route: closest lidar return 1.17 m from the centre path at (6.6, -1.6) (straight 5 m, U-turn right R 1.56 m, back)
+[INFO] [1793441080.765006891] [agv_strip_follow]: --> ALIGN0  (heading +0.0, wheel +9.7)
+[INFO] [1793441080.813631658] [agv_strip_follow]: ALIGN0 d  0.00 | lidar 10.12 | heading   +0.0 ref  +0.0 | strip  210 lat   +0 px | wheel  +9.7 -> +0
+[INFO] [1793441081.061774545] [agv_strip_follow]: --> LEG1  (heading +0.0, wheel +7.8)
+[INFO] [1793441081.113148022] [agv_strip_follow]: LEG1 d  0.00 | lidar   --  | heading   +0.0 ref  +0.0 | strip  210 lat   +0 px | wheel  +6.8 -> +0
+[INFO] [1793441081.614707600] [agv_strip_follow]: LEG1 d  0.09 | lidar 10.09 | heading   +0.1 ref  +0.0 | strip  209 lat   -1 px | wheel  +3.4 -> +0
+[INFO] [1793441082.116139111] [agv_strip_follow]: LEG1 d  0.26 | lidar  9.96 | heading   +0.3 ref  +0.1 | strip  212 lat   -3 px | wheel  +3.3 -> +0
+[INFO] [1793441082.663786221] [agv_strip_follow]: LEG1 d  0.47 | lidar  9.75 | heading   +0.7 ref  +0.3 | strip  212 lat   -8 px | wheel  +3.3 -> +0
+[INFO] [1793441083.213684605] [agv_strip_follow]: LEG1 d  0.66 | lidar  9.53 | heading   +1.0 ref  +0.4 | strip  212 lat  -12 px | wheel  +3.5 -> +0
+[WARN] [1793441083.563322574] [agv_strip_follow]: strip not seen for 1.5 s — holding heading
+[INFO] [1793441083.715260130] [agv_strip_follow]: LEG1 d  0.85 | lidar  9.33 | heading   +1.2 ref  +0.5 | strip  212 lat  -16 px | wheel  +3.4 -> +0
+[INFO] [1793441084.216372127] [agv_strip_follow]: LEG1 d  1.02 | lidar  9.19 | heading   +1.6 ref  +0.5 | strip  212 lat  -21 px | wheel  +3.4 -> +0
+[WARN] [1793441084.563381427] [agv_strip_follow]: strip not seen for 2.5 s — holding heading
+[INFO] [1793441084.765784854] [agv_strip_follow]: LEG1 d  1.21 | lidar  8.93 | heading   +1.9 ref  +0.5 | strip  212 lat  -26 px | wheel  +3.4 -> +0
+[INFO] [1793441085.315524687] [agv_strip_follow]: LEG1 d  1.42 | lidar  8.77 | heading   +2.2 ref  +0.5 | strip  212 lat  -31 px | wheel  +3.3 -> +0
+[WARN] [1793441085.565834721] [agv_strip_follow]: strip not seen for 3.5 s — holding heading
+[INFO] [1793441085.815718924] [agv_strip_follow]: LEG1 d  1.65 | lidar  8.56 | heading   +1.8 ref  +0.5 | strip  212 lat  -24 px | wheel  -2.4 -> +0
+[INFO] [1793441086.315828456] [agv_strip_follow]: LEG1 d  1.88 | lidar  8.31 | heading   -0.4 ref  +0.5 | strip  212 lat   +9 px | wheel  -2.6 -> +0
+[WARN] [1793441086.612980367] [agv_strip_follow]: strip not seen for 4.5 s — holding heading
+[INFO] [1793441086.865329481] [agv_strip_follow]: LEG1 d  2.13 | lidar  8.09 | heading   -2.4 ref  -1.1 | strip  206 lat  +32 px | wheel  +0.6 -> +0
+[INFO] [1793441087.414427987] [agv_strip_follow]: LEG1 d  2.39 | lidar  7.83 | heading   -2.9 ref  -0.2 | strip  174 lat   +7 px | wheel  +1.3 -> +5
+[INFO] [1793441087.914509057] [agv_strip_follow]: LEG1 d  2.60 | lidar  7.62 | heading   -3.3 ref  -0.0 | strip  163 lat   +2 px | wheel  +1.3 -> +5
+[INFO] [1793441088.464399302] [agv_strip_follow]: LEG1 d  2.82 | lidar  7.38 | heading   -3.6 ref  +0.1 | strip  154 lat   -2 px | wheel  +1.4 -> +5
+[INFO] [1793441088.964434584] [agv_strip_follow]: LEG1 d  3.02 | lidar  7.19 | heading   -4.0 ref  -0.1 | strip  154 lat   +4 px | wheel  +1.4 -> +5
+[INFO] [1793441089.469709662] [agv_strip_follow]: LEG1 d  3.23 | lidar  7.00 | heading   -4.4 ref  +0.1 | strip  141 lat   -3 px | wheel  +1.3 -> +5
+[INFO] [1793441090.019939608] [agv_strip_follow]: LEG1 d  3.45 | lidar  6.80 | heading   -4.7 ref  -0.0 | strip  141 lat   +1 px | wheel  +1.4 -> +5
+[INFO] [1793441090.568258179] [agv_strip_follow]: LEG1 d  3.67 | lidar  6.55 | heading   -5.1 ref  -0.2 | strip  141 lat   +7 px | wheel  +1.4 -> +5
+[WARN] [1793441090.763100621] [agv_strip_follow]: strip not seen for 1.5 s — holding heading
+[INFO] [1793441091.115321958] [agv_strip_follow]: LEG1 d  3.88 | lidar  6.35 | heading   -5.5 ref  -0.3 | strip  141 lat  +13 px | wheel  +2.1 -> +10
+[INFO] [1793441091.665792023] [agv_strip_follow]: LEG1 d  4.15 | lidar  6.09 | heading   -4.2 ref  -0.3 | strip  141 lat   -6 px | wheel  +6.4 -> +5
+[WARN] [1793441091.812924842] [agv_strip_follow]: strip not seen for 2.6 s — holding heading
+[INFO] [1793441092.215271412] [agv_strip_follow]: LEG1 d  4.40 | lidar  5.84 | heading   -2.7 ref  -0.3 | strip  141 lat  -28 px | wheel  +6.1 -> +5
+[INFO] [1793441092.366231713] [agv_strip_follow]: throttle off at 4.459 m
+[INFO] [1793441092.368755545] [agv_strip_follow]: --> SETTLE  (heading -2.4, wheel +6.2)
+[INFO] [1793441094.812555496] [agv_strip_follow]: stood: leg 1 4.787 m, heading -0.4
+[INFO] [1793441094.813038958] [agv_strip_follow]: --> STEER  (heading -0.4, wheel +6.1)
+[INFO] [1793441094.865135944] [agv_strip_follow]: STEER d  4.79 | lidar  5.39 | heading   -0.4 ref  -0.3 | strip  141 lat  -62 px | wheel  +6.1 -> +5
+[INFO] [1793441095.412920474] [agv_strip_follow]: STEER d  4.79 | lidar  5.40 | heading   -0.4 ref  -0.3 | strip  141 lat  -62 px | wheel  -0.3 -> -30
+[INFO] [1793441095.913033210] [agv_strip_follow]: STEER d  4.79 | lidar  5.40 | heading   -0.5 ref  -0.3 | strip  141 lat  -61 px | wheel  -9.6 -> -30
+[INFO] [1793441096.462974603] [agv_strip_follow]: STEER d  4.79 | lidar  5.38 | heading   -0.6 ref  -0.3 | strip  141 lat  -59 px | wheel -17.0 -> -30
+[INFO] [1793441096.963973493] [agv_strip_follow]: STEER d  4.79 | lidar  5.38 | heading   -0.7 ref  -0.3 | strip  141 lat  -59 px | wheel -21.4 -> -30
+[INFO] [1793441097.463537531] [agv_strip_follow]: --> UTURN  (heading -0.7, wheel -26.4)
+[INFO] [1793441097.513607178] [agv_strip_follow]: UTURN d  0.00 | lidar  5.38 | heading   -0.7 ref  -0.3 | strip  141 lat  -58 px | wheel -26.6 -> -30
+[INFO] [1793441098.014589116] [agv_strip_follow]: UTURN d  0.07 | lidar  5.35 | heading   -2.5 ref  -0.3 | strip  141 lat  -31 px | wheel -29.8 -> -30
+[INFO] [1793441098.518621824] [agv_strip_follow]: UTURN d  0.16 | lidar  5.12 | heading  -14.2 ref  -0.3 | strip  141 lat +146 px | wheel -28.5 -> -30
+[INFO] [1793441099.063950767] [agv_strip_follow]: UTURN d  0.31 | lidar  0.89 | heading  -31.3 ref  -0.3 | strip  141 lat +446 px | wheel -28.3 -> -30
+[INFO] [1793441099.564063791] [agv_strip_follow]: UTURN d  0.44 | lidar  0.62 | heading  -48.5 ref  -0.3 | strip  141 lat +890 px | wheel -28.0 -> -30
+[WARN] [1793441099.873494981] [agv_strip_follow]: HALT: object 0.48 m ahead — d  0.54 | lidar  0.48 | heading  -59.6 ref  -0.3 | strip  141 lat +1374 px | wheel -27.9 -> -30
+
+======================================================================
+RESULT: object 0.48 m ahead — d  0.54 | lidar  0.48 | heading  -59.6 ref  -0.3 | strip  141 lat +1374 px | wheel -27.9 -> -30
+  strip sightings while driving 21 | frames processed 343
+  leg 1         4.787 m   heading change   -0.4   heading   -0.4   closest to strip +32 px vs taught
+======================================================================

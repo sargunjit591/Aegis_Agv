@@ -1,0 +1,51 @@
+======================================================================
+  AGV MAP NAV  (SLAM pose, live re-planning, forward only — never reverses)
+  round (+5.30, +1.64) r 1.8 m anticlockwise, then home
+  stop <= 1.00 m ahead | re-plan: blocked path / held 4 s / off path 0.6 m | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[INFO] [1792242426.321708088] [agv_map_lap]: agv_map_nav
+[WARN] [1792242426.342344739] [agv_map_lap]: waiting for: /scan (scan merger), /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o), /map
+[WARN] [1792242428.391701040] [agv_map_lap]: waiting for: /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o)
+[INFO] [1792242430.341692013] [agv_map_lap]: START base_link (+0.41, -0.80) heading -107 deg | wheel +39.1 deg | map pose age 0.17 s | goals: col S (+5.30,-0.41), col E (+7.35,+1.64), col N (+5.30,+3.69), col W (+3.25,+1.64), home (+0.05,-0.66)
+[INFO] [1792242431.468001329] [agv_map_lap]: PLAN 17.5 m in 1.1 s via col S -> col E -> col N -> col W -> home
+[INFO] [1792242431.468788604] [agv_map_lap]: --> RESUME
+[INFO] [1792242431.491574794] [agv_map_lap]: --> ALIGN
+[INFO] [1792242431.941676189] [agv_map_lap]: --> FOLLOW
+[INFO] [1792242431.994772505] [agv_map_lap]: FOLLOW pos (+0.41, -0.80) hdg -107 |  0.0/17.5 m, off 0.00 m | next col S | lidar  1.98 | wheel  +8.2 -> +0
+[INFO] [1792242432.543533915] [agv_map_lap]: FOLLOW pos (+0.41, -0.80) hdg -107 |  0.0/17.5 m, off 0.00 m | next col S | lidar  1.95 | wheel +30.1 -> +32
+[INFO] [1792242433.043533234] [agv_map_lap]: FOLLOW pos (+0.41, -0.89) hdg -106 |  0.1/17.5 m, off 0.02 m | next col S | lidar  1.84 | wheel +37.7 -> +34
+[INFO] [1792242433.593944791] [agv_map_lap]: FOLLOW pos (+0.41, -1.00) hdg -103 |  0.2/17.5 m, off 0.03 m | next col S | lidar  1.69 | wheel +38.1 -> +36
+[INFO] [1792242434.143487812] [agv_map_lap]: FOLLOW pos (+0.42, -1.17) hdg -100 |  0.3/17.5 m, off 0.05 m | next col S | lidar  1.59 | wheel +32.1 -> +36
+[INFO] [1792242434.645294339] [agv_map_lap]: FOLLOW pos (+0.43, -1.29) hdg  -97 |  0.4/17.5 m, off 0.06 m | next col S | lidar  1.49 | wheel +31.5 -> +36
+[INFO] [1792242435.145390889] [agv_map_lap]: FOLLOW pos (+0.45, -1.42) hdg  -95 |  0.5/17.5 m, off 0.09 m | next col S | lidar  1.37 | wheel +31.7 -> +36
+[INFO] [1792242435.692754706] [agv_map_lap]: FOLLOW pos (+0.47, -1.54) hdg  -93 |  0.7/17.5 m, off 0.12 m | next col S | lidar  1.22 | wheel +31.7 -> +36
+[INFO] [1792242436.193127146] [agv_map_lap]: FOLLOW pos (+0.51, -1.68) hdg  -90 |  0.8/17.5 m, off 0.16 m | next col S | lidar  1.11 | wheel +31.6 -> +36
+[WARN] [1792242436.692344550] [agv_map_lap]: STOP (ahead) — pos (+0.55, -1.82) hdg  -88 |  1.0/17.5 m, off 0.20 m | next col S | lidar  0.98 | wheel +31.8 -> +36
+[INFO] [1792242436.692911308] [agv_map_lap]: --> HOLD
+[INFO] [1792242436.742290164] [agv_map_lap]: HOLD pos (+0.56, -1.84) hdg  -87 |  1.0/17.5 m, off 0.20 m | next col S | lidar  0.98 | wheel +31.6 -> +36
+[INFO] [1792242437.742646564] [agv_map_lap]: HOLD pos (+0.62, -2.02) hdg  -83 |  1.0/17.5 m, off 0.20 m | next col S | lidar  0.76 | wheel +31.8 -> +36
+[INFO] [1792242438.792074216] [agv_map_lap]: HOLD pos (+0.63, -2.05) hdg  -83 |  1.0/17.5 m, off 0.20 m | next col S | lidar  0.73 | wheel +32.4 -> +36
+[INFO] [1792242439.792561482] [agv_map_lap]: HOLD pos (+0.63, -2.05) hdg  -83 |  1.0/17.5 m, off 0.20 m | next col S | lidar  0.73 | wheel +31.9 -> +36
+[WARN] [1792242440.741713352] [agv_map_lap]: REPLAN #1 (held 4 s by an obstacle)
+[INFO] [1792242440.742422091] [agv_map_lap]: --> PLAN
+[WARN] [1792242443.430459600] [agv_map_lap]: no plan (0.4 s) to: col S, col E, col N, col W, home
+[WARN] [1792242446.820676113] [agv_map_lap]: goal "col S" unreachable 2x — skipped
+[WARN] [1792242446.821394259] [agv_map_lap]: no plan (0.8 s) to: col E, col N, col W, home
+[WARN] [1792242449.685789392] [agv_map_lap]: goal "col E" unreachable 2x — skipped
+[WARN] [1792242449.686607372] [agv_map_lap]: no plan (0.6 s) to: col N, col W, home
+[WARN] [1792242452.597851839] [agv_map_lap]: goal "col N" unreachable 2x — skipped
+[WARN] [1792242452.598524653] [agv_map_lap]: no plan (0.5 s) to: col W, home
+[WARN] [1792242455.391597148] [agv_map_lap]: goal "col W" unreachable 2x — skipped
+[WARN] [1792242455.392305647] [agv_map_lap]: no plan (0.3 s) to: home
+[WARN] [1792242458.239002401] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242461.239498677] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242464.286859089] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242467.286634218] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242470.286743965] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242473.339183637] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242476.385376821] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242479.386194943] [agv_map_lap]: no plan (0.1 s) to: home
+[WARN] [1792242482.440159247] [agv_map_lap]: no plan (0.1 s) to: home

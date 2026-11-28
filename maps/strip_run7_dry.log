@@ -1,0 +1,15 @@
+======================================================================
+  AGV STRIP FOLLOW  5 m beside the strip | U-turn right | 4 m  [gpiochip4]
+  cross guard 250 px | stop <= 0.50 m | backstop 95 s | never reverses
+  *** DRY RUN — teach + route check, no motion ***
+======================================================================
+[INFO] [1793445927.694969963] [agv_strip_follow]: camera rectified via /home/sargunjit/aegis_agv/ubuntu_ros2/cam_mount.json: virtual camera +25.1 deg yaw, upright
+[WARN] [1793445927.766057579] [agv_strip_follow]: waiting for: /scan, /agv/status, /agv/imu
+[WARN] [1793445929.815284255] [agv_strip_follow]: waiting for: /agv/status, /agv/imu
+[INFO] [1793445930.615775154] [agv_strip_follow]: --> TEACH1  (heading +0.0, wheel -0.3)
+[WARN] [1793445936.615617082] [agv_strip_follow]: HALT: no strip on the left in view standing still (0 of 8 sightings, 116 frames)
+
+======================================================================
+RESULT: no strip on the left in view standing still (0 of 8 sightings, 116 frames)
+  strip sightings while driving 0 | frames processed 119
+======================================================================

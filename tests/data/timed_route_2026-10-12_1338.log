@@ -1,0 +1,19 @@
+13:38:30 start: agv_timed_route.py --legs 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 --turn-deg 90 --turn-dir left --wheel-deg 40 --steer-lock-deg 40 --stop-distance 0.2 --side-clear 0.2 --ignore-closer-than 0.15 --final-max 0 (bridge 1.60 V fwd) — 5 squares, 2 m straights
+======================================================================
+  AGV TIMED ROUTE  (no halls, forward only — never reverses)
+  legs [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] m at 0.27 m/s | left 90 deg after each (IMU), wheel 40 deg | then straight to an object (max 0 m)
+  stop <= 0.20 m ahead | NO stall detection | limit 600 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[WARN] [1791792513.894064994] [agv_timed_route]: waiting for: /scan (sllidar_ros2), /agv/status steering angle (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1791792514.219353662] [agv_timed_route]: PLAN 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s, 2 m = 7.4 s | left 90 deg after each by IMU, wheel 40 deg (radius about 1.1 m) | then straight to an object (max 0 m) | now: lidar ahead 12.95 m, wheel +8.2 deg, drive 1.6 V
+[INFO] [1791792514.219917972] [agv_timed_route]: --> STRAIGHT (leg 1)
+[INFO] [1791792514.270701229] [agv_timed_route]: STRAIGHT lidar 12.95 | leg 1/21  0.0 s (~0.0 m) | heading   +0 want   +0 | wheel  +8.2 -> +0
+[INFO] [1791792514.770860680] [agv_timed_route]: STRAIGHT lidar 12.91 | leg 1/21  0.5 s (~0.1 m) | heading   +0 want   +0 | wheel  +7.9 -> +0
+[INFO] [1791792515.271114331] [agv_timed_route]: STRAIGHT lidar 12.81 | leg 1/21  1.0 s (~0.3 m) | heading   +1 want   +0 | wheel  +8.2 -> +0
+[WARN] [1791792515.818952785] [agv_timed_route]: HALT: steering not responding — commanded right for 1.5 s, wheel still at +8.1 deg. Check the 24 V supply and the steering BTS7960.
+
+RESULT: steering not responding — commanded right for 1.5 s, wheel still at +8.1 deg. Check the 24 V supply and the steering BTS7960.  (0 stops)
+  reached leg 1 of 21 | 2 s of driving (~0.4 m at 0.27 m/s) | heading +1 deg

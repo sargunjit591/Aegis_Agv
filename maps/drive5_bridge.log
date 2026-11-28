@@ -1,0 +1,44 @@
+[INFO] [1792843031.752875393] [agv_motor_bridge]:   gpiochip0: 'gpio-brcmstb@107d508500' (32 lines)
+[INFO] [1792843031.753560838] [agv_motor_bridge]:   gpiochip1: 'gpio-brcmstb@107d508520' (4 lines)
+[INFO] [1792843031.754099801] [agv_motor_bridge]:   gpiochip2: 'gpio-brcmstb@107d517c00' (15 lines)
+[INFO] [1792843031.754582357] [agv_motor_bridge]:   gpiochip3: 'gpio-brcmstb@107d517c20' (6 lines)
+[INFO] [1792843031.755072672] [agv_motor_bridge]:   gpiochip4: 'pinctrl-rp1' (54 lines)
+[INFO] [1792843031.755562339] [agv_motor_bridge]:   gpiochip5: 'cp210x' (7 lines)
+[INFO] [1792843031.756045209] [agv_motor_bridge]:   gpiochip6: 'cp210x' (7 lines)
+[INFO] [1792843031.756529191] [agv_motor_bridge]: 40-pin header = gpiochip4 (by label)
+[INFO] [1792843031.759029081] [agv_motor_bridge]: AS5600 OK — centre raw 3791, now +1.5 deg
+[INFO] [1792843031.781679222] [agv_motor_bridge]: AGV motor bridge REV5 — steering OPEN-loop, drive fwd 1.60 V / rev 1.38 V, dir relay GPIO5 (LOW=forward), brake GPIO6 LOW=APPLIED, watchdog 0.5s
+[INFO] [1792843137.322310018] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843139.342121735] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843139.342957527] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843259.922154039] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843261.941970307] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843261.942517598] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843491.498664197] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843493.502130984] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843493.502814769] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843559.485254247] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843561.502074764] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843561.502786546] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843566.078419942] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843568.082087358] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843568.082841455] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843572.659397943] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843574.662032421] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843574.662785777] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843579.322700917] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843581.342038445] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843581.342771542] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843586.406208670] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843588.422041794] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843588.422774687] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843593.044491920] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843595.062184222] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843595.062911171] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843601.946092637] [agv_motor_bridge]: brake -> AUTO
+[INFO] [1792843842.042143541] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843844.062129656] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843844.062860084] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792843846.242157380] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792843848.262115560] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792843848.262910856] [agv_motor_bridge]: brake auto-released after 2.0s limit

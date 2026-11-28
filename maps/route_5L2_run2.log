@@ -1,0 +1,61 @@
+======================================================================
+  AGV TIMED ROUTE  (no halls, forward only — never reverses)
+  legs [5.0] m at 0.37 m/s | left 90 deg after each (IMU), wheel 30 deg | then straight to an object (max 2 m)
+  stop <= 0.50 m ahead | NO stall detection | limit 600 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[WARN] [1793436327.534910151] [agv_timed_route]: waiting for: /scan (sllidar_ros2), /agv/status steering angle (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[WARN] [1793436329.563545757] [agv_timed_route]: waiting for: /scan (sllidar_ros2), /agv/status steering angle (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1793436330.213762946] [agv_timed_route]: PLAN 5 m = 13.5 s | left 90 deg after each by IMU, wheel 30 deg (radius about 1.6 m) | then straight to an object (max 2 m) | now: lidar ahead 8.81 m, wheel -1.2 deg, drive 1.6 V
+[INFO] [1793436330.214427198] [agv_timed_route]: --> STRAIGHT (leg 1)
+[INFO] [1793436330.264842123] [agv_timed_route]: STRAIGHT lidar  8.81 | leg 1/2  0.0 s (~0.0 m) | heading   +0 want   +0 | wheel  -1.2 -> +0
+[INFO] [1793436330.814736868] [agv_timed_route]: STRAIGHT lidar  8.79 | leg 1/2  0.6 s (~0.2 m) | heading   -0 want   +0 | wheel  -1.1 -> +0
+[INFO] [1793436331.364842324] [agv_timed_route]: STRAIGHT lidar  8.66 | leg 1/2  1.1 s (~0.4 m) | heading   -1 want   +0 | wheel  -1.2 -> +0
+[INFO] [1793436331.864922491] [agv_timed_route]: STRAIGHT lidar  8.46 | leg 1/2  1.6 s (~0.6 m) | heading   -2 want   +0 | wheel  -1.2 -> +0
+[INFO] [1793436332.414849422] [agv_timed_route]: STRAIGHT lidar  8.23 | leg 1/2  2.2 s (~0.8 m) | heading   -3 want   +0 | wheel  +2.6 -> +5
+[INFO] [1793436332.914856742] [agv_timed_route]: STRAIGHT lidar  8.00 | leg 1/2  2.7 s (~1.0 m) | heading   -3 want   +0 | wheel  +2.7 -> +5
+[INFO] [1793436333.464782258] [agv_timed_route]: STRAIGHT lidar  7.77 | leg 1/2  3.2 s (~1.2 m) | heading   -3 want   +0 | wheel  +2.8 -> +5
+[INFO] [1793436333.965102958] [agv_timed_route]: STRAIGHT lidar  7.58 | leg 1/2  3.7 s (~1.4 m) | heading   -2 want   +0 | wheel  +2.8 -> +0
+[INFO] [1793436334.514746025] [agv_timed_route]: STRAIGHT lidar  7.38 | leg 1/2  4.3 s (~1.6 m) | heading   -2 want   +0 | wheel  +2.8 -> +0
+[INFO] [1793436335.015092488] [agv_timed_route]: STRAIGHT lidar  7.21 | leg 1/2  4.8 s (~1.8 m) | heading   -2 want   +0 | wheel  +2.8 -> +0
+[INFO] [1793436335.564912851] [agv_timed_route]: STRAIGHT lidar  7.01 | leg 1/2  5.3 s (~2.0 m) | heading   -2 want   +0 | wheel  +2.9 -> +0
+[INFO] [1793436336.114997717] [agv_timed_route]: STRAIGHT lidar  6.79 | leg 1/2  5.9 s (~2.2 m) | heading   -2 want   +0 | wheel  +2.9 -> +0
+[INFO] [1793436336.664864446] [agv_timed_route]: STRAIGHT lidar  6.60 | leg 1/2  6.4 s (~2.4 m) | heading   -2 want   +0 | wheel  +2.9 -> +0
+[INFO] [1793436337.164882564] [agv_timed_route]: STRAIGHT lidar  6.43 | leg 1/2  6.9 s (~2.6 m) | heading   -2 want   +0 | wheel  +2.9 -> +0
+[INFO] [1793436337.714742238] [agv_timed_route]: STRAIGHT lidar  6.20 | leg 1/2  7.5 s (~2.8 m) | heading   -1 want   +0 | wheel  +2.9 -> +0
+[INFO] [1793436338.214870490] [agv_timed_route]: STRAIGHT lidar  6.02 | leg 1/2  8.0 s (~2.9 m) | heading   -1 want   +0 | wheel  +2.9 -> +0
+[INFO] [1793436338.764328634] [agv_timed_route]: STRAIGHT lidar  5.85 | leg 1/2  8.5 s (~3.1 m) | heading   -1 want   +0 | wheel  +3.1 -> +0
+[INFO] [1793436339.264852764] [agv_timed_route]: STRAIGHT lidar  5.66 | leg 1/2  9.0 s (~3.3 m) | heading   -1 want   +0 | wheel  +2.9 -> +0
+[INFO] [1793436339.764930770] [agv_timed_route]: STRAIGHT lidar  5.49 | leg 1/2  9.5 s (~3.5 m) | heading   -1 want   +0 | wheel  +3.0 -> +0
+[INFO] [1793436340.314753179] [agv_timed_route]: STRAIGHT lidar  5.27 | leg 1/2 10.1 s (~3.7 m) | heading   -0 want   +0 | wheel  +3.0 -> +0
+[INFO] [1793436340.814942157] [agv_timed_route]: STRAIGHT lidar  5.09 | leg 1/2 10.6 s (~3.9 m) | heading   -0 want   +0 | wheel  +3.0 -> +0
+[INFO] [1793436341.315002073] [agv_timed_route]: STRAIGHT lidar  4.91 | leg 1/2 11.1 s (~4.1 m) | heading   -0 want   +0 | wheel  +3.2 -> +0
+[INFO] [1793436341.864863556] [agv_timed_route]: STRAIGHT lidar  4.72 | leg 1/2 11.6 s (~4.3 m) | heading   +0 want   +0 | wheel  +3.0 -> +0
+[INFO] [1793436342.365202367] [agv_timed_route]: STRAIGHT lidar  4.54 | leg 1/2 12.1 s (~4.5 m) | heading   +0 want   +0 | wheel  +3.1 -> +0
+[INFO] [1793436342.915048920] [agv_timed_route]: STRAIGHT lidar  4.40 | leg 1/2 12.7 s (~4.7 m) | heading   +0 want   +0 | wheel  +3.1 -> +0
+[INFO] [1793436343.465039881] [agv_timed_route]: STRAIGHT lidar  4.20 | leg 1/2 13.2 s (~4.9 m) | heading   +1 want   +0 | wheel  +3.3 -> +0
+[INFO] [1793436343.813251664] [agv_timed_route]: --> TURN (leg 1)
+[INFO] [1793436343.865262011] [agv_timed_route]: TURN lidar  4.09 | leg 1/2  0.0 s (~0.0 m) | heading   +1 want  +90 | wheel  +3.1 -> +0
+[INFO] [1793436344.415468422] [agv_timed_route]: TURN lidar  3.84 | leg 1/2  0.6 s (~0.2 m) | heading   +3 want  +90 | wheel +22.4 -> +30
+[INFO] [1793436344.965048841] [agv_timed_route]: TURN lidar  2.95 | leg 1/2  1.1 s (~0.4 m) | heading  +13 want  +90 | wheel +31.2 -> +30
+[INFO] [1793436345.465176070] [agv_timed_route]: TURN lidar  2.81 | leg 1/2  1.6 s (~0.6 m) | heading  +21 want  +90 | wheel +31.4 -> +30
+[INFO] [1793436346.015273346] [agv_timed_route]: TURN lidar  2.57 | leg 1/2  2.2 s (~0.8 m) | heading  +27 want  +90 | wheel +31.0 -> +30
+[INFO] [1793436346.565268681] [agv_timed_route]: TURN lidar  2.34 | leg 1/2  2.7 s (~1.0 m) | heading  +33 want  +90 | wheel +31.0 -> +30
+[INFO] [1793436347.115364321] [agv_timed_route]: TURN lidar  2.64 | leg 1/2  3.3 s (~1.2 m) | heading  +40 want  +90 | wheel +30.9 -> +30
+[INFO] [1793436347.665264075] [agv_timed_route]: TURN lidar  2.32 | leg 1/2  3.8 s (~1.4 m) | heading  +46 want  +90 | wheel +31.1 -> +30
+[INFO] [1793436348.215257230] [agv_timed_route]: TURN lidar  2.19 | leg 1/2  4.4 s (~1.6 m) | heading  +52 want  +90 | wheel +30.8 -> +30
+[INFO] [1793436348.765041427] [agv_timed_route]: TURN lidar  1.96 | leg 1/2  4.9 s (~1.8 m) | heading  +58 want  +90 | wheel +30.8 -> +30
+[INFO] [1793436349.315072643] [agv_timed_route]: TURN lidar  1.76 | leg 1/2  5.5 s (~2.0 m) | heading  +65 want  +90 | wheel +31.1 -> +30
+[INFO] [1793436349.815157937] [agv_timed_route]: TURN lidar  1.77 | leg 1/2  6.0 s (~2.2 m) | heading  +71 want  +90 | wheel +30.9 -> +30
+[INFO] [1793436350.315445440] [agv_timed_route]: TURN lidar  6.45 | leg 1/2  6.5 s (~2.4 m) | heading  +76 want  +90 | wheel +30.8 -> +30
+[INFO] [1793436350.864953787] [agv_timed_route]: TURN lidar  6.17 | leg 1/2  7.0 s (~2.6 m) | heading  +83 want  +90 | wheel +31.2 -> +30
+[INFO] [1793436351.263271469] [agv_timed_route]: --> STRAIGHT (leg 2)
+[INFO] [1793436351.315022101] [agv_timed_route]: STRAIGHT lidar  6.03 | leg 2/2  0.0 s (~0.0 m) | heading  +88 want  +90 | wheel +30.8 -> +30
+[INFO] [1793436351.864889099] [agv_timed_route]: STRAIGHT lidar  5.85 | leg 2/2  0.5 s (~0.2 m) | heading  +94 want  +90 | wheel +30.7 -> -5
+[INFO] [1793436352.414823531] [agv_timed_route]: STRAIGHT lidar  5.62 | leg 2/2  1.1 s (~0.4 m) | heading +101 want  +90 | wheel +30.8 -> -10
+[WARN] [1793436352.863389345] [agv_timed_route]: HALT: steering not responding — commanded right for 1.5 s, wheel still at +30.8 deg. Check the 24 V supply and the steering BTS7960.
+
+RESULT: steering not responding — commanded right for 1.5 s, wheel still at +30.8 deg. Check the 24 V supply and the steering BTS7960.  (0 stops)
+  reached leg 2 of 2 | 22 s of driving (~8.3 m at 0.37 m/s) | heading +105 deg

@@ -1,0 +1,42 @@
+waiting for: /scan_rear, /scan, /agv/status
+DRUM 0.361 m behind the rear lidar, +0.132 m right of it = +0.022 m right of the AGV centreline | diameter 0.510 m (20.1 in), fit rms 2.2 mm
+gripper: stop (must be fully OPEN) | wheel -5.0 deg | relay reverse
+plan (ideal kinematics) to drum centre 0.361 m behind the lidar, -0.023 m left, +-15 mm:
+  -> grip  rem +0.000 m  ey -1 mm
+STEP 1: drum 0.361 m behind, +0.133 m right (dia 0.505) | rem +0.000 m, ey -0 mm -> grip
+GRIP: closing
+gripped: drum 0.361 m behind, +0.133 m right (moved 0 mm while closing, 5.0 s)
+relay prime: forward pulse + idle
+FORWARD: /home/sargunjit/aegis_agv/ubuntu_ros2/agv_drive_distance.py --distance 3 --ignore-closer-than 0.25 --yes
+======================================================================
+  AGV DRIVE DISTANCE  forward 3.000 m, never reverses  [gpiochip4]
+  rev sensor GPIO26, C 1.541 m, 160 hall counts/turn | lidar stop 0.80 m | backstop 32 s
+======================================================================
+waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+waiting for: /agv/imu (agv_imu_node.py)
+PLAN forward 3.000 m (coarse stop at 1.500 m, then creep to +-0.03 m) | rev sensor off the target — start offset from halls/time | lidar ahead 2.94 m | wheel -5.0 deg | drive 1.6 V
+something 2.94 m ahead — the run will stop for it at 0.80 m
+--> DRIVE
+DRIVE dist  0.000 m [hall] | turns 0 | lidar  2.94 | heading  +0.0 | wheel  -5.0
+DRIVE dist  0.000 m [hall] | turns 0 | lidar  2.86 | heading  -0.6 | wheel  -0.3
+DRIVE dist  0.000 m [hall] | turns 0 | lidar  2.68 | heading  -1.8 | wheel  -0.7
+DRIVE dist  0.000 m [hall] | turns 0 | lidar  1.98 | heading  -2.8 | wheel  +1.7
+DRIVE dist  0.010 m [hall] | turns 0 | lidar  1.79 | heading  -2.5 | wheel  +4.0
+DRIVE dist  0.010 m [hall] | turns 0 | lidar  1.61 | heading  -2.7 | wheel  +0.1
+DRIVE dist  0.010 m [hall] | turns 0 | lidar  1.37 | heading  -2.6 | wheel  +3.7
+DRIVE dist  0.010 m [hall] | turns 0 | lidar  1.23 | heading  -2.5 | wheel  +1.8
+DRIVE dist  0.010 m [hall] | turns 0 | lidar  1.07 | heading  -2.7 | wheel  +2.0
+DRIVE dist  0.010 m [hall] | turns 0 | lidar  0.92 | heading  -3.0 | wheel  +1.8
+HALT: object 0.78 m ahead — dist  0.010 m [hall] | turns 0 | lidar  0.78 | heading  -3.1 | wheel  +1.8
+
+======================================================================
+RESULT: object 0.78 m ahead — dist  0.010 m [hall] | turns 0 | lidar  0.78 | heading  -3.1 | wheel  +1.8
+  final distance  : 0.010 m  (target 3.000 m, error -2.990 m, after 4 s coast watch)
+  turns 0  crossings 1  mode hall  speed 0.270 m/s  start offset 0.010 m
+  hall counts per turn (last) None  short turns 0  hall-only 0.000 m
+      2.55s  first     0.010 m  counts None  [hall]
+======================================================================
+
+======================================================================
+RESULT: DONE — drum gripped and carried forward (agv_drive_distance exit 0)
+======================================================================

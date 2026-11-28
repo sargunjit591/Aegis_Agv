@@ -1,0 +1,227 @@
+[INFO] [1792237509.129933459] [agv_motor_bridge]:   gpiochip0: 'gpio-brcmstb@107d508500' (32 lines)
+[INFO] [1792237509.131174766] [agv_motor_bridge]:   gpiochip1: 'gpio-brcmstb@107d508520' (4 lines)
+[INFO] [1792237509.132252710] [agv_motor_bridge]:   gpiochip2: 'gpio-brcmstb@107d517c00' (15 lines)
+[INFO] [1792237509.133291254] [agv_motor_bridge]:   gpiochip3: 'gpio-brcmstb@107d517c20' (6 lines)
+[INFO] [1792237509.134456335] [agv_motor_bridge]:   gpiochip4: 'pinctrl-rp1' (54 lines)
+[INFO] [1792237509.135551359] [agv_motor_bridge]:   gpiochip5: 'cp210x' (7 lines)
+[INFO] [1792237509.136605611] [agv_motor_bridge]:   gpiochip6: 'cp210x' (7 lines)
+[INFO] [1792237509.137688335] [agv_motor_bridge]: 40-pin header = gpiochip4 (by label)
+[INFO] [1792237509.141147011] [agv_motor_bridge]: AS5600 OK — centre raw 3791, now +10.5 deg
+[WARN] [1792237509.142814628] [agv_motor_bridge]: startup wheel angle is +10.5 deg, not ~0 — straighten the wheel, or re-home via /agv/steer_home if the wheel IS straight
+[INFO] [1792237509.266798776] [agv_motor_bridge]: AGV motor bridge REV5 — steering OPEN-loop, drive fwd 1.60 V / rev 1.38 V, dir relay GPIO5 (LOW=forward), brake GPIO6 LOW=APPLIED, watchdog 0.5s
+[WARN] [1792237741.486992990] [agv_motor_bridge]: steering limit (left) — holding at +29.2 deg (rate +133 deg/s, lead 0.12s)
+[WARN] [1792237743.506684447] [agv_motor_bridge]: steering limit (left) — holding at +46.7 deg (rate -0 deg/s, lead 0.12s)
+[WARN] [1792237745.526646008] [agv_motor_bridge]: steering limit (left) — holding at +47.1 deg (rate -2 deg/s, lead 0.12s)
+[WARN] [1792237747.546889172] [agv_motor_bridge]: steering limit (left) — holding at +47.0 deg (rate -0 deg/s, lead 0.12s)
+[WARN] [1792237749.566527484] [agv_motor_bridge]: steering limit (left) — holding at +46.9 deg (rate -2 deg/s, lead 0.12s)
+[WARN] [1792237751.566627503] [agv_motor_bridge]: steering limit (left) — holding at +46.8 deg (rate +4 deg/s, lead 0.12s)
+[WARN] [1792237751.866629945] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237751.867299064] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237752.506654219] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237755.326888693] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237755.327667035] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237756.486871246] [agv_motor_bridge]: steering limit (left) — holding at +47.6 deg (rate +2 deg/s, lead 0.12s)
+[INFO] [1792237757.346717512] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237757.347395226] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237758.506876954] [agv_motor_bridge]: steering limit (left) — holding at +47.5 deg (rate +0 deg/s, lead 0.12s)
+[WARN] [1792237761.166724170] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237762.446930071] [agv_motor_bridge]: steering limit (left) — holding at +32.3 deg (rate +134 deg/s, lead 0.12s)
+[WARN] [1792237763.606975284] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237765.047386279] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237765.086665354] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237767.947007220] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237767.947900530] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237768.226565589] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237768.706935713] [agv_motor_bridge]: steering limit (left) — holding at +30.2 deg (rate +127 deg/s, lead 0.12s)
+[INFO] [1792237769.507423243] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237770.426548352] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237770.926871113] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237770.927640716] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237770.946571985] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237772.486696213] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237772.986878406] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237773.666358815] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237774.167194951] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237774.186442715] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237775.446584403] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237775.506602989] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237776.006684758] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237776.007281793] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237776.026468014] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237777.866734159] [agv_motor_bridge]: steering limit (left) — holding at +30.8 deg (rate +129 deg/s, lead 0.12s)
+[INFO] [1792237777.927258872] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237777.986741489] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237778.506876509] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237778.507605160] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237778.626541273] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237780.086578914] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237780.586888903] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237781.206541800] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237781.707491317] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237781.726545453] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237784.446745814] [agv_motor_bridge]: steering limit (left) — holding at +32.3 deg (rate +134 deg/s, lead 0.12s)
+[WARN] [1792237785.006874721] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237785.007649233] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237786.846661287] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237788.846878163] [agv_motor_bridge]: steering limit (left) — holding at +31.7 deg (rate +128 deg/s, lead 0.12s)
+[WARN] [1792237789.606754385] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237789.607524415] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237789.966462850] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237790.467231030] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237791.886709642] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237793.546936180] [agv_motor_bridge]: steering limit (left) — holding at +31.2 deg (rate +128 deg/s, lead 0.12s)
+[WARN] [1792237794.346943366] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237794.347736712] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237794.586555457] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237795.087555258] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237795.106505794] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237795.566673281] [agv_motor_bridge]: steering limit (left) — holding at +48.2 deg (rate -1 deg/s, lead 0.12s)
+[WARN] [1792237797.586809372] [agv_motor_bridge]: steering limit (left) — holding at +47.9 deg (rate +4 deg/s, lead 0.12s)
+[WARN] [1792237799.606698254] [agv_motor_bridge]: steering limit (left) — holding at +48.1 deg (rate +4 deg/s, lead 0.12s)
+[WARN] [1792237801.126680493] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237801.127429631] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237801.926719422] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237801.927572042] [agv_motor_bridge]: steering limit (left) — holding at +47.9 deg (rate -5 deg/s, lead 0.12s)
+[INFO] [1792237802.427311627] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237803.026633003] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237804.786877673] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237804.787770458] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237805.106773669] [agv_motor_bridge]: steering limit (left) — holding at +48.3 deg (rate +10 deg/s, lead 0.12s)
+[INFO] [1792237806.806607291] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237806.807312742] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237809.066607407] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237809.067197809] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237811.086706275] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237811.087466827] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237811.486881718] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237814.046746739] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237814.047475085] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237814.406744344] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237814.907407938] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237814.926550820] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237816.506978744] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237816.507771169] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237816.726583322] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237817.847447495] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237819.086941559] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237819.866668603] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237819.867331578] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237820.846877385] [agv_motor_bridge]: steering limit (left) — holding at +31.0 deg (rate +130 deg/s, lead 0.12s)
+[WARN] [1792237822.966675352] [agv_motor_bridge]: steering limit (left) — holding at +42.0 deg (rate +34 deg/s, lead 0.12s)
+[WARN] [1792237823.386883465] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237823.387644856] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237823.486675114] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237824.966685854] [agv_motor_bridge]: steering limit (left) — holding at +48.3 deg (rate -1 deg/s, lead 0.12s)
+[WARN] [1792237826.986734124] [agv_motor_bridge]: steering limit (left) — holding at +47.8 deg (rate -7 deg/s, lead 0.12s)
+[WARN] [1792237828.988989824] [agv_motor_bridge]: steering limit (left) — holding at +47.8 deg (rate -5 deg/s, lead 0.12s)
+[WARN] [1792237831.006672791] [agv_motor_bridge]: steering limit (left) — holding at +48.1 deg (rate -4 deg/s, lead 0.12s)
+[WARN] [1792237832.346764457] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237832.347483588] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237834.086624036] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237834.087499672] [agv_motor_bridge]: steering limit (left) — holding at +49.5 deg (rate -0 deg/s, lead 0.12s)
+[WARN] [1792237836.106640581] [agv_motor_bridge]: steering limit (left) — holding at +48.9 deg (rate +1 deg/s, lead 0.12s)
+[WARN] [1792237838.106726257] [agv_motor_bridge]: steering limit (left) — holding at +49.1 deg (rate +5 deg/s, lead 0.12s)
+[WARN] [1792237838.426749607] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237838.427502227] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237840.446745196] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237840.447536777] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237840.606737974] [agv_motor_bridge]: steering limit (left) — holding at +30.2 deg (rate +127 deg/s, lead 0.12s)
+[WARN] [1792237841.606855569] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237842.626898567] [agv_motor_bridge]: steering limit (left) — holding at +29.8 deg (rate +131 deg/s, lead 0.12s)
+[INFO] [1792237844.066492263] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237844.566952497] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237846.086715688] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237846.087461414] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792237848.006437038] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237848.506911900] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237849.126538917] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237850.466445347] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237850.966564805] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237852.486692769] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237852.487459616] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237853.046883439] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237854.167049852] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237854.186598280] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237857.386909331] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237857.387759252] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237859.406667874] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237859.407390543] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237871.586948533] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237872.847519110] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237872.906539141] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237874.646985399] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237874.647908444] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237875.146644538] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237878.506709902] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237878.507725433] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237879.346556725] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237879.847410332] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237879.906583213] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237880.506765699] [agv_motor_bridge]: steering limit (right) — holding at -38.6 deg (rate -86 deg/s, lead 0.12s)
+[WARN] [1792237881.087035747] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237881.087809454] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237881.106569077] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237882.247482178] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237883.906599044] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237884.406977708] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237884.407836230] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237886.426605252] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237886.427338342] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237892.606780437] [agv_motor_bridge]: steering limit (right) — holding at -40.2 deg (rate -42 deg/s, lead 0.12s)
+[WARN] [1792237894.966670387] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237897.847003944] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237898.966973454] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237898.986620402] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237899.566732991] [agv_motor_bridge]: steering limit (right) — holding at -41.1 deg (rate -64 deg/s, lead 0.12s)
+[INFO] [1792237899.707540782] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237900.106551241] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237901.247013978] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237901.247804087] [agv_motor_bridge]: brake APPLIED
+[WARN] [1792237902.806697282] [agv_motor_bridge]: steering limit (right) — holding at -49.0 deg (rate +5 deg/s, lead 0.12s)
+[INFO] [1792237903.266420126] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237903.266928466] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237908.586927727] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237910.926848619] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237917.506908081] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237917.507770789] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237918.946734769] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237919.447495749] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237919.466459147] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237921.506838306] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237921.507620420] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237922.606574386] [agv_motor_bridge]: brake RELEASED
+[WARN] [1792237924.086904766] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237924.087624442] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237926.106634485] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237926.107363872] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237926.426786213] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237927.266585750] [agv_motor_bridge]: steering limit (right) — holding at -40.9 deg (rate -41 deg/s, lead 0.12s)
+[WARN] [1792237928.786872012] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[WARN] [1792237931.406945299] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237931.407768071] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237931.986718351] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237933.407494926] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237935.426610394] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237935.427332919] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792237941.486879443] [agv_motor_bridge]: cmd_vel watchdog — stopping
+[INFO] [1792237941.487739794] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792237943.506632959] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792237943.507267764] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792238802.566643238] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792238804.586503604] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792238804.587031261] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792238911.826627541] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792238913.846662986] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792238913.847428912] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792239003.806556797] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792239005.826698988] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792239005.827412211] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792239014.946798268] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792239016.966722416] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792239016.967469511] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792239026.106526993] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792239028.126736057] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792239028.127521134] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792239087.346656154] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792239089.366691700] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792239089.367381434] [agv_motor_bridge]: brake auto-released after 2.0s limit

@@ -1,0 +1,771 @@
+[INFO] [launch]: All log files can be found below /home/sargunjit/.ros/log/2026-11-06-15-49-04-404637-sargunjit-desktop-4088
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [4142]
+[component_container-1] [INFO] [1793960345.542488279] [oak_container]: Load Library: /opt/ros/jazzy/lib/librobot_state_publisher_node.so
+[component_container-1] [INFO] [1793960345.598013903] [oak_container]: Found class: rclcpp_components::NodeFactoryTemplate<robot_state_publisher::RobotStatePublisher>
+[component_container-1] [INFO] [1793960345.598089371] [oak_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<robot_state_publisher::RobotStatePublisher>
+[component_container-1] [INFO] [1793960345.650765616] [oak_state_publisher]: Robot initialized
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/oak_state_publisher' in container '/oak_container'
+[component_container-1] [INFO] [1793960345.666504919] [oak_container]: Load Library: /opt/ros/jazzy/lib/libdepthai_ros_driver.so
+[component_container-1] [INFO] [1793960345.935198081] [oak_container]: Found class: rclcpp_components::NodeFactoryTemplate<depthai_ros_driver::Camera>
+[component_container-1] [INFO] [1793960345.935283603] [oak_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<depthai_ros_driver::Camera>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/oak' in container '/oak_container'
+[component_container-1] [INFO] [1793960345.947278608] [oak_container]: Load Library: /opt/ros/jazzy/lib/librectify.so
+[component_container-1] [INFO] [1793960345.957631970] [oak_container]: Found class: rclcpp_components::NodeFactoryTemplate<image_proc::RectifyNode>
+[component_container-1] [INFO] [1793960345.957708475] [oak_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<image_proc::RectifyNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/rectify_color_node' in container '/oak_container'
+[component_container-1] [INFO] [1793960346.948915848] [oak]: Starting camera.
+[component_container-1] [INFO] [1793960346.972832152] [oak]: No ip/mxid specified, connecting to the next available device.
+[component_container-1] [INFO] [1793960349.652558304] [oak]: Camera with MXID: 19443010E1D0E05900 and Name: 4.1.1.1 connected!
+[component_container-1] [INFO] [1793960349.653792181] [oak]: USB SPEED: HIGH
+[component_container-1] [INFO] [1793960349.700487926] [oak]: Device type: OAK-D-LITE
+[component_container-1] [INFO] [1793960349.703161684] [oak]: Pipeline type: RGBD
+[component_container-1] [INFO] [1793960350.156364052] [oak]: NN Family: mobilenet
+[component_container-1] [INFO] [1793960350.352983844] [oak]: NN input size: 300 x 300. Resizing input image in case of different dimensions.
+[component_container-1] [INFO] [1793960350.956625523] [oak]: Finished setting up pipeline.
+[component_container-1] [19443010E1D0E05900] [4.1.1.1] [3.639] [SpatialDetectionNetwork(9)] [warning] Network compiled for 6 shaves, maximum available 10, compiling for 5 shaves likely will yield in better performance
+[component_container-1] [INFO] [1793960353.176259513] [oak]: Camera ready!
+[component_container-1] [ERROR] [1793960413.393494513] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960413.393888315] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960414.393544965] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960414.393919545] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960415.393572785] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960415.393963847] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960416.393610506] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960416.394059807] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960417.393561719] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960417.393904042] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960418.393536787] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960418.393897480] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960419.393546720] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960419.393891266] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960420.393546980] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960420.393887656] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960421.393519773] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960421.393845265] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960422.393529615] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960422.393846348] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960423.393547040] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960423.393925216] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960424.393608023] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960424.394023902] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960425.393560184] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960425.393916287] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960426.393551796] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960426.393919233] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960427.393566799] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960427.393961531] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960428.393571932] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960428.393996276] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960429.393561701] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960429.393920898] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960430.393557551] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960430.393901508] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960431.393541699] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960431.393879952] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960432.393540494] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960432.393880341] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960433.393548019] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960433.393897847] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960434.393537243] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960434.393890830] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960435.393575059] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960435.393989275] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960436.393586009] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960436.393986838] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960437.393550268] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960437.393914893] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960438.393560229] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960438.393911225] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960439.393557602] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960439.393901635] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960440.393550022] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960440.393891649] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960441.393540590] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960441.393912697] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960442.393572944] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960442.393956645] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960443.393565943] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960443.393933255] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960444.393758350] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960444.394505493] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960445.393548455] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960445.394047323] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960446.393553781] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960446.393936927] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960447.393572280] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960447.393975222] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960448.393577665] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960448.393981533] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960449.393557533] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960449.393974179] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960450.393596492] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960450.394020287] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960451.393577806] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960451.393979360] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960452.393575816] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960452.393935557] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960453.393573810] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960453.393919272] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960454.393541313] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960454.393882054] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960455.393543432] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960455.393872265] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960456.393539427] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960456.393885205] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960457.393541613] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960457.393877076] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960458.393540769] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960458.393897196] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960459.393562950] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960459.393953285] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960460.393576903] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960460.393959904] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960461.393571673] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960461.393927026] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960462.393570864] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960462.393931217] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960463.393610932] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960463.394041100] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960464.393539958] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960464.393890812] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960465.393554529] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960465.393975106] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960466.393575119] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960466.393958325] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960467.393567420] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960467.393925330] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960468.393565598] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960468.393925989] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960469.393569343] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960469.393950920] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960470.393549799] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960470.393908728] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960471.393573384] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960471.393960535] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960472.393572682] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960472.393963519] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960473.393544631] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960473.393910523] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960474.393567985] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960474.393995933] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960475.393578808] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960475.394007794] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960476.393578426] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960476.393935801] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960477.393548930] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960477.393991065] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960478.393604386] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960478.394262690] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960479.393603303] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960479.393982530] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960480.393569658] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960480.393930736] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960481.393560537] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960481.393919078] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960482.393566415] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960482.393932438] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960483.393575621] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960483.393962126] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960484.393569128] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960484.393928966] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960485.393557876] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960485.393916751] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960486.393546229] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960486.393906531] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960487.393586867] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960487.393957594] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960488.393540819] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960488.393868768] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960489.393533307] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960489.393910868] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960490.393589675] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960490.394006792] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960491.393597712] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960491.393983404] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960492.393563303] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960492.393934939] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960493.393571370] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960493.393952487] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960494.393565626] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960494.393914910] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960495.393560421] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960495.393924538] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960496.393571585] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960496.393932517] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960497.393567833] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960497.393958173] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960498.393572735] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960498.393959557] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960499.393575766] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960499.393926384] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960500.393541776] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960500.393873708] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960501.393534666] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960501.393904729] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960502.393560989] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960502.393922459] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960503.393567998] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960503.393930005] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960504.393553485] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960504.393921770] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960505.393566076] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960505.393897693] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960506.393489283] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960506.393810475] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960507.393527254] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960507.393870743] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960508.393542242] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960508.393864990] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960509.393494557] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960509.393832083] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960510.393534661] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960510.393860575] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960511.393538565] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960511.393867776] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960512.393556137] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960512.393886033] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960513.393553318] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960513.393901196] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960514.393548733] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960514.393896056] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960515.393533676] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960515.393873035] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960516.393544198] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960516.393892910] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960517.393536536] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960517.393876007] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960518.393609874] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960518.394037255] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960519.393506110] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960519.393837766] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960520.393546600] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960520.393871311] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960521.393528706] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960521.393889789] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960522.393557186] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960522.393953215] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960523.393560500] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960523.393933305] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960524.393560439] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960524.393954615] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960525.393569428] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960525.393992938] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960526.393606555] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960526.393998472] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960527.393566520] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960527.393927418] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960528.393571544] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960528.393929275] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960529.393562809] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960529.393929318] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960530.393559016] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960530.393880765] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960531.393529921] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960531.393860263] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960532.393525151] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960532.393873271] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960533.393540685] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960533.393866786] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960534.393529649] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960534.393862936] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960535.393556635] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960535.393890236] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960536.393552971] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960536.393887202] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960537.393546970] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960537.393889090] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960538.393540555] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960538.393881750] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960539.393562929] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960539.393897050] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960540.393531883] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960540.393857207] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960541.393546585] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960541.393875002] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960542.393530844] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960542.393855705] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960543.393537512] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960543.393875336] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960544.393540881] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960544.393875964] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960545.393533042] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960545.393864848] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960546.393543216] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960546.393878744] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960547.393539732] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960547.393907095] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960548.393561091] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960548.393934953] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960549.393553621] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960549.393892649] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960550.393493301] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960550.393782290] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960551.393498039] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960551.393851253] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960552.393553853] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960552.393914345] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960553.393564144] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960553.393925655] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960554.393566375] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960554.393910588] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960555.393554228] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960555.393909664] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960556.393591481] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960556.393981900] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960557.393557500] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960557.393885991] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960558.393539173] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960558.393908666] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960559.393568612] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960559.393908678] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960560.393517477] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960560.393828857] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960561.393544345] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960561.393894874] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960562.393543026] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960562.393864073] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960563.393531574] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960563.393890640] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960564.393567730] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960564.393958928] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960565.393565158] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960565.394003134] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960566.393599190] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960566.393979127] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960567.393538987] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960567.393898813] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960568.393567906] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960568.393988104] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960569.393571145] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960569.393956119] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960570.393563480] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960570.393923936] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960571.393569189] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960571.393936701] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960572.393560844] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960572.393925411] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960573.393639372] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960573.394148407] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960574.393559838] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960574.393895923] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960575.393541878] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960575.393919519] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960576.393560729] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960576.393920685] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960577.393550518] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960577.393911733] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960578.393565264] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960578.393930627] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960579.393538463] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960579.393881956] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960580.393539672] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960580.393882480] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960581.393526111] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960581.393860640] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960582.393530167] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960582.393876900] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960583.393539914] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960583.393911296] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960584.393539868] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960584.393907028] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960585.393613123] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960585.394063675] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960586.393536653] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960586.393882942] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960587.393547556] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960587.393907882] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960588.393572736] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960588.393910784] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960589.393530579] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960589.393864831] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960590.393509475] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960590.393844042] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960591.393526961] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960591.393862046] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960592.393538366] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960592.393879507] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960593.393525508] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960593.393876555] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960594.393561353] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960594.393970299] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960595.393572174] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960595.393954695] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960596.393590047] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960596.394025215] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960597.393546853] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960597.393883127] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960598.393555287] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960598.393892066] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960599.393524912] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960599.393854186] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960600.393534030] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960600.393855596] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960601.393551954] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960601.393885789] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960602.393533650] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960602.393857779] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960603.393496395] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960603.393827706] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960604.393541321] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960604.393867383] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960605.393524765] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960605.393892918] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960606.393563124] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960606.393924067] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960607.393543873] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960607.393925135] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960608.393547777] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960608.393881425] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960609.393533909] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960609.393900788] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960610.393536571] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960610.393877573] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960611.393512846] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960611.393873389] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960612.393547992] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960612.393919548] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960613.393583090] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960613.393962051] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960614.393557408] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960614.393904200] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960615.393562023] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960615.393954668] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960616.393558135] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960616.393927250] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960617.393558044] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960617.393909494] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960618.393548115] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960618.393925287] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960619.393546550] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960619.393916381] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960620.393543056] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960620.393902105] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960621.393542903] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960621.393928377] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960622.393573484] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960622.393988939] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960623.393574428] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960623.393932100] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960624.393520518] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960624.393887502] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960625.393560591] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960625.393930152] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960626.393562158] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960626.393919769] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960627.393573345] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960627.393982419] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960628.393571692] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960628.393964283] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960629.393560925] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960629.393908647] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960630.393546905] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960630.393910063] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960631.393566366] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960631.393954898] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960632.393560881] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960632.393930209] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960633.393565020] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960633.393969234] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960634.393577074] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960634.393972741] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960635.393562322] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960635.393914154] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960636.393546174] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960636.393911259] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960637.393561932] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960637.393919729] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960638.393565757] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960638.393915451] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960639.393549078] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960639.393878715] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960640.393535283] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960640.393911318] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960641.393546266] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960641.393885236] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960642.393542666] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960642.393882841] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960643.393530354] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960643.393865387] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960644.393544296] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960644.393914217] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960645.393565432] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960645.393922475] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960646.393568309] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960646.393974586] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960647.393562818] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960647.393925456] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960648.393566113] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960648.393915373] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960649.393549776] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960649.393903592] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960650.393556591] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960650.393905357] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960651.393557015] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960651.393920238] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960652.393569549] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960652.393934237] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960653.393553697] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960653.393914629] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960654.393572360] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960654.393973829] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960655.393565992] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960655.393923784] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960656.393571513] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960656.393929695] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960657.393576842] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960657.393951907] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960658.393571082] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960658.393963067] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960659.393543051] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960659.393895761] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960660.393557870] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960660.393924261] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960661.393564139] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960661.393915170] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960662.393539915] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960662.393899592] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960663.393542193] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960663.393986517] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960664.393565605] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960664.393931136] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960665.393561472] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960665.393906662] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960666.393527178] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960666.393865188] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960667.393526660] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960667.393871428] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960668.393520664] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960668.393861529] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960669.393540554] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960669.393882494] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960670.393537933] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960670.393869342] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960671.393541498] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960671.393903599] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960672.393578085] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960672.393985262] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960673.393582304] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960673.393980135] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960674.393571698] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960674.393923142] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960675.393546535] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960675.393903424] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960676.393555105] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960676.393929562] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960677.393567424] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960677.393925334] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960678.393539003] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960678.393880070] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960679.393535846] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960679.393878543] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960680.393536738] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960680.393905037] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960681.393558885] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960681.393908768] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960682.393538462] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960682.393873926] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960683.393536257] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960683.393893084] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960684.393532514] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960684.393882050] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960685.393545420] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960685.393905268] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960686.393565079] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960686.393970171] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960687.393568359] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960687.393931431] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960688.393563320] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960688.393963325] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960689.393578148] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960689.393988188] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960690.393568784] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960690.393933637] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960691.393562355] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960691.393928987] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960692.393548893] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960692.393905438] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960693.393612800] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960693.394085029] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960694.393569148] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960694.393987193] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960695.393596784] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960695.393989765] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960696.393563879] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960696.393955583] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960697.393563045] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960697.393989221] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960698.393544842] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960698.393911076] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960699.393561752] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960699.393973010] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960700.393562707] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960700.394006993] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960701.393559638] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960701.394009239] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960702.393550989] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960702.393888404] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960703.393548292] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960703.394067541] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960704.393559901] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960704.393912554] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960705.393565329] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960705.393935385] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960706.393576542] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960706.393974442] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960707.393534897] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960707.393870355] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960708.393538709] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960708.394083977] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960709.393602537] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960709.393954381] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960710.393538261] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960710.393871759] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960711.393538261] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960711.393912600] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960712.393541750] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960712.393863587] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960713.393534520] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960713.393920339] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960714.393568388] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960714.393962669] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960715.393765339] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960715.394309137] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960716.393711144] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960716.394499321] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960717.393733332] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960717.394175233] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960718.393585792] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960718.394070794] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960719.393549238] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960719.393888687] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960720.393523028] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960720.393844371] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960721.393533487] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960721.393870123] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960722.393522388] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960722.393858414] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960723.393533906] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960723.393873340] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960724.393534938] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960724.393884148] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960725.393524245] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960725.393845943] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960726.393580105] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960726.394144745] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960727.393569016] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960727.393921949] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960728.393544893] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960728.393930689] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960729.393543249] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960729.393966074] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960730.393506380] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960730.393882791] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960731.393567610] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960731.393923157] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960732.393557040] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960732.393915086] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960733.393553544] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960733.393911536] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960734.393566202] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960734.393918233] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960735.393567114] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960735.393900687] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960736.393531208] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960736.393863559] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960737.393537431] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960737.393895148] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960738.393562909] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960738.393933198] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960739.393586210] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960739.393962294] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960740.393557149] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960740.393899371] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960741.393547664] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960741.393898884] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960742.393547303] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960742.393909356] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960743.393584257] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960743.393967806] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960744.393559592] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960744.393956768] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960745.393594332] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960745.394048108] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960746.393572180] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960746.393959655] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960747.393569926] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960747.393922298] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960748.393558144] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960748.393892502] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960749.393550823] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960749.393923414] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960750.393556848] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960750.394036456] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960751.393492562] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960751.393850380] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960752.393562050] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960752.393894891] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960753.393521816] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960753.393879839] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960754.393516382] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960754.393860111] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960755.393539824] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960755.393893478] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960756.393511948] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960756.393831794] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960757.393501959] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960757.393832656] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960758.393539016] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960758.393953197] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960759.393591307] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960759.394003378] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960760.393564682] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960760.393934927] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960761.393594908] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960761.393909794] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960762.393547954] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960762.393933124] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960763.393571679] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960763.393923244] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960764.393535607] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960764.393892580] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960765.393548274] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960765.393901099] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960766.393566852] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960766.394000756] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960767.393556719] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960767.393925284] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960768.393556757] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960768.393903992] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960769.393571132] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960769.393979801] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960770.393568776] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960770.394004533] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960771.393562170] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960771.394041827] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960772.393537687] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960772.393927176] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960773.393550153] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960773.393923163] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960774.393566094] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960774.393959731] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960775.393530004] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960775.393885481] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960776.393534905] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960776.393898622] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960777.393515942] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960777.393888676] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960778.393534699] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960778.393858775] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960779.393533448] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960779.393873725] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960780.393566054] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960780.393899444] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [ERROR] [1793960781.393536795] [oak]: No data on logger queue!
+[component_container-1] [ERROR] [1793960781.393879813] [oak]: Camera diagnostics error: Communication exception - possible device error/misconfiguration. Original message 'Couldn't read data from stream: 'sys_logger_queue' (X_LINK_ERROR)'
+[component_container-1] [INFO] [1793960782.092573730] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container-1]: sending signal 'SIGINT' to process[component_container-1]
+[component_container-1] [19443010E1D0E05900] [4.1.1.1] [1793960784.002] [host] [warning] Device crashed, but no crash dump could be extracted.
+[component_container-1] [INFO] [1793960785.500649392] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [component_container-1]: process has finished cleanly [pid 4142]

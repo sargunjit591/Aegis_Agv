@@ -1,0 +1,27 @@
+waiting for: /scan_rear, /scan, /agv/status
+DRUM 1.442 m behind the rear lidar, +0.122 m right of it = +0.012 m right of the AGV centreline | diameter 0.477 m (18.8 in), fit rms 3.6 mm
+gripper: stop (must be fully OPEN) | wheel -3.5 deg | relay forward
+plan (ideal kinematics) to drum centre 0.457 m behind the lidar, 0.044 m left, +-15 mm:
+  step  1: wheel  -6 deg, reverse 0.30 m  (rem 0.98 m, ey +56 mm)
+  step  2: wheel  -2 deg, reverse 0.27 m  (rem 0.68 m, ey +15 mm)
+  step  3: wheel  -2 deg, reverse 0.16 m  (rem 0.41 m, ey +6 mm)
+  step  4: wheel  -2 deg, reverse 0.10 m  (rem 0.25 m, ey +2 mm)
+  step  5: wheel  +0 deg, reverse 0.06 m  (rem 0.15 m, ey -0 mm)
+  step  6: wheel  +0 deg, reverse 0.04 m  (rem 0.09 m, ey -0 mm)
+  step  7: wheel  +0 deg, reverse 0.04 m  (rem 0.05 m, ey -0 mm)
+  -> grip  rem +0.008 m  ey -0 mm
+STEP 1: drum 1.442 m behind, +0.122 m right (dia 0.481) | rem +0.985 m, ey +56 mm -> move, wheel -6, reverse 0.30 m
+relay prime: reverse pulse + idle
+STEP 2: drum 1.442 m behind, +0.122 m right (dia 0.485) | rem +0.985 m, ey +56 mm -> move, wheel -6, reverse 0.30 m
+  pulse 0.15 s: reversed 0.002 m (lidar) / 0.010 m (halls 0 -> -1), 2.2 s incl. settle
+STEP 3: drum 1.440 m behind, +0.123 m right (dia 0.478) | rem +0.983 m, ey +57 mm -> move, wheel -6, reverse 0.30 m
+  pulse 0.21 s: reversed 0.096 m (lidar) / 0.000 m (halls -1 -> -1), 2.2 s incl. settle
+STEP 4: drum 1.343 m behind, +0.094 m right (dia 0.484) | rem +0.886 m, ey +28 mm -> move, wheel -4, reverse 0.30 m
+  pulse 0.66 s: reversed 0.241 m (lidar) / -0.010 m (halls -1 -> 0), 2.7 s incl. settle
+STEP 5: drum 1.103 m behind, +0.063 m right (dia 0.497) | rem +0.646 m, ey -3 mm -> move, wheel +0, reverse 0.26 m
+  pulse 0.82 s: reversed 0.463 m (lidar) / 0.010 m (halls 0 -> -1), 3.3 s incl. settle
+STEP 6: drum 0.643 m behind, +0.100 m right (dia 0.517) | rem +0.186 m, ey +34 mm -> move, wheel -10, reverse 0.07 m
+
+======================================================================
+RESULT: overrun: drum centre 0.410 m behind the lidar
+======================================================================

@@ -1,0 +1,21 @@
+[INFO] [1792846559.938627093] [agv_motor_bridge]:   gpiochip0: 'gpio-brcmstb@107d508500' (32 lines)
+[INFO] [1792846559.939353252] [agv_motor_bridge]:   gpiochip1: 'gpio-brcmstb@107d508520' (4 lines)
+[INFO] [1792846559.943412457] [agv_motor_bridge]:   gpiochip2: 'gpio-brcmstb@107d517c00' (15 lines)
+[INFO] [1792846559.943895581] [agv_motor_bridge]:   gpiochip3: 'gpio-brcmstb@107d517c20' (6 lines)
+[INFO] [1792846559.944365226] [agv_motor_bridge]:   gpiochip4: 'pinctrl-rp1' (54 lines)
+[INFO] [1792846559.944845166] [agv_motor_bridge]:   gpiochip5: 'cp210x' (7 lines)
+[INFO] [1792846559.945345992] [agv_motor_bridge]:   gpiochip6: 'cp210x' (7 lines)
+[INFO] [1792846559.945912103] [agv_motor_bridge]: 40-pin header = gpiochip4 (by label)
+[INFO] [1792846559.948533210] [agv_motor_bridge]: AS5600 OK — centre raw 3791, now +5.4 deg
+[INFO] [1792846559.968243869] [agv_motor_bridge]: AGV motor bridge REV5 — steering OPEN-loop, drive fwd 1.60 V / rev 1.38 V, dir relay GPIO5 (LOW=forward), brake GPIO6 LOW=APPLIED, watchdog 0.5s
+[INFO] [1792846619.908259301] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792846621.928360230] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792846621.929038406] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792846749.768696229] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792846751.788451730] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792846751.789175432] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792846753.808236936] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792846755.828340128] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792846755.829050609] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792846992.857206238] [agv_motor_bridge]: shutting down — motors idle, brake released
+Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423

@@ -1,0 +1,19 @@
+17:32:57 === ROUND 1/10
+17:33:05   gripper open 4 s
+17:33:38   forward 4.45 m -> 4.45 m (done)
+17:33:43   drum 5.36 m behind, +0.191 m right of centreline
+17:34:00   reverse 3.46 m -> 4.28 m (done)
+17:34:29   pickup: DONE — drum gripped (no forward drive asked) | gripped at 0.372 m
+17:35:06   forward 5.00 m -> 4.79 m (done)
+17:35:06 === ROUND 2/10
+17:35:28   reverse 5.00 m -> 5.14 m (done)
+17:35:38   gripper open 4 s
+17:36:14   forward 5.14 m -> 4.97 m (done)
+17:36:19   drum 5.33 m behind, +0.129 m right of centreline
+17:36:35   reverse 3.43 m -> 3.42 m (done)
+17:37:28   pickup: drum position unsteady over 6 scans (spread 0.033 / 0.007 m)
+17:37:44   pickup: DONE — drum gripped (no forward drive asked) | gripped at 0.367 m
+17:38:21   forward 5.00 m -> 4.79 m (done)
+17:38:21 === ROUND 3/10
+17:38:38   reverse 5.00 m -> 2.40 m (heading drifted +10.1)
+17:38:38 LOOP STOPPED: reverse stopped: heading drifted +10.1 after 2.40 m

@@ -1,0 +1,140 @@
+20:16:23 start: --legs 6,2,3 --turn-deg 90 --turn-dir left --radius 1.4 --camera off --imu-sign right --max-run 540
+======================================================================
+  AGV ROUTE  (reverses BLIND when blocked — keep clear behind)
+  legs [6.0, 2.0, 3.0] m | left 90 deg after each, radius 1.4 m | then straight to an object (max 15 m)
+  stop <= 1.20 m ahead | camera off | off-path limit 1.0 m | limit 540 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[INFO] [1791038787.298921007] [agv_column_lap]: --> FIND
+[INFO] [1791038787.327706094] [agv_column_lap]: PLAN legs [6.0, 2.0, 3.0] m, left 90 deg after each (radius 1.4 m), route 17.6 m to the last leg, which starts at x +1.60 y +3.35 m | now: lidar ahead 9.83 m, camera ahead --, nearest scan point to the route 0.83 m
+[INFO] [1791038787.328387595] [agv_column_lap]: --> FOLLOW
+[INFO] [1791038787.377961809] [agv_column_lap]: FOLLOW lidar 15.30 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038787.878182294] [agv_column_lap]: FOLLOW lidar 15.30 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038788.427605371] [agv_column_lap]: FOLLOW lidar 13.40 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038788.928357091] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038789.429002996] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038789.978463409] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038790.527640248] [agv_column_lap]: FOLLOW lidar   --  cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038791.027944569] [agv_column_lap]: FOLLOW lidar 13.21 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038791.528034656] [agv_column_lap]: FOLLOW lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038792.028087993] [agv_column_lap]: FOLLOW lidar 15.32 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038792.577559700] [agv_column_lap]: FOLLOW lidar 15.31 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[WARN] [1791038792.877316462] [agv_column_lap]: not moving forward (wheel did not turn in 5 s, wheel +2.5 deg) — lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m
+[INFO] [1791038792.878126581] [agv_column_lap]: --> HOLD
+[INFO] [1791038792.926735988] [agv_column_lap]: HOLD lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m
+[INFO] [1791038793.976641830] [agv_column_lap]: HOLD lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m
+[INFO] [1791038794.977065355] [agv_column_lap]: HOLD lidar   --  cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038795.924963951] [agv_column_lap]: --> ALIGN
+[WARN] [1791038795.975452901] [agv_column_lap]: backing up 3.0 s (BLIND, relay prime first) — wheel +2.5 deg
+[INFO] [1791038795.976011074] [agv_column_lap]: --> REVERSE
+[INFO] [1791038799.027227654] [agv_column_lap]: REVERSE lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038799.527626901] [agv_column_lap]: REVERSE lidar 15.30 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038800.077203112] [agv_column_lap]: REVERSE lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038800.577391217] [agv_column_lap]: REVERSE lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[WARN] [1791038800.876669596] [agv_column_lap]: not moving back (wheel did not turn in 1.5 s) — something behind; going forward instead
+[INFO] [1791038800.879558078] [agv_column_lap]: attempt 1/4: trying the same path again — lidar 13.37 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038800.880159830] [agv_column_lap]: --> TURN
+[INFO] [1791038803.124963350] [agv_column_lap]: --> FOLLOW
+[INFO] [1791038803.177879563] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038803.728263273] [agv_column_lap]: FOLLOW lidar 13.18 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038804.277956296] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038804.827641253] [agv_column_lap]: FOLLOW lidar 13.38 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038805.328370258] [agv_column_lap]: FOLLOW lidar  9.84 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038805.877607098] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038806.378543401] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038806.928229875] [agv_column_lap]: FOLLOW lidar 15.30 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038807.477576659] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038808.027593230] [agv_column_lap]: FOLLOW lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038808.527684826] [agv_column_lap]: FOLLOW lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[WARN] [1791038808.677195461] [agv_column_lap]: not moving forward (wheel did not turn in 5 s, wheel +2.5 deg) — lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038808.677946173] [agv_column_lap]: --> HOLD
+[INFO] [1791038808.726318512] [agv_column_lap]: HOLD lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038809.726718867] [agv_column_lap]: HOLD lidar  9.81 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038810.726862920] [agv_column_lap]: HOLD lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038811.724952523] [agv_column_lap]: --> ALIGN
+[WARN] [1791038811.775742560] [agv_column_lap]: backing up 3.0 s (BLIND, relay prime first) — wheel +2.4 deg
+[INFO] [1791038811.776455379] [agv_column_lap]: --> REVERSE
+[INFO] [1791038814.826567939] [agv_column_lap]: REVERSE lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038815.376373674] [agv_column_lap]: REVERSE lidar 15.30 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038815.877177969] [agv_column_lap]: REVERSE lidar  9.81 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038816.427215186] [agv_column_lap]: REVERSE lidar 15.32 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m
+[WARN] [1791038816.676681513] [agv_column_lap]: not moving back (wheel did not turn in 1.5 s) — something behind; going forward instead
+[INFO] [1791038816.679419185] [agv_column_lap]: attempt 2/4: trying the same path again — lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   -0 | xte 0.00 left 32.6 m
+[INFO] [1791038816.679945301] [agv_column_lap]: --> TURN
+[INFO] [1791038818.925023597] [agv_column_lap]: --> FOLLOW
+[INFO] [1791038818.977826927] [agv_column_lap]: FOLLOW lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038819.527464846] [agv_column_lap]: FOLLOW lidar 15.31 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038820.028561445] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038820.578337862] [agv_column_lap]: FOLLOW lidar  9.81 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038821.127631656] [agv_column_lap]: FOLLOW lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038821.628025550] [agv_column_lap]: FOLLOW lidar   --  cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038822.178375960] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038822.727639573] [agv_column_lap]: FOLLOW lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038823.228243528] [agv_column_lap]: FOLLOW lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038823.777596447] [agv_column_lap]: FOLLOW lidar 15.31 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038824.278026331] [agv_column_lap]: FOLLOW lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[WARN] [1791038824.477418862] [agv_column_lap]: not moving forward (wheel did not turn in 5 s, wheel +2.5 deg) — lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038824.478219942] [agv_column_lap]: --> HOLD
+[INFO] [1791038824.526493946] [agv_column_lap]: HOLD lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038825.526648106] [agv_column_lap]: HOLD lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038826.577825179] [agv_column_lap]: HOLD lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038827.524978362] [agv_column_lap]: --> ALIGN
+[WARN] [1791038827.575610281] [agv_column_lap]: backing up 3.0 s (BLIND, relay prime first) — wheel +2.4 deg
+[INFO] [1791038827.576235773] [agv_column_lap]: --> REVERSE
+[INFO] [1791038830.627254106] [agv_column_lap]: REVERSE lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038831.127674696] [agv_column_lap]: REVERSE lidar  9.84 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038831.677231669] [agv_column_lap]: REVERSE lidar  9.79 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038832.227239370] [agv_column_lap]: REVERSE lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[WARN] [1791038832.476941508] [agv_column_lap]: not moving back (wheel did not turn in 1.5 s) — something behind; going forward instead
+[INFO] [1791038832.480268974] [agv_column_lap]: attempt 3/4: trying the same path again — lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038832.480987374] [agv_column_lap]: --> TURN
+[INFO] [1791038834.725176282] [agv_column_lap]: --> FOLLOW
+[INFO] [1791038834.777920265] [agv_column_lap]: FOLLOW lidar 15.31 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038835.278374281] [agv_column_lap]: FOLLOW lidar   --  cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038835.827939721] [agv_column_lap]: FOLLOW lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038836.328044145] [agv_column_lap]: FOLLOW lidar 15.30 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038836.878246525] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038837.428489355] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038837.977846234] [agv_column_lap]: FOLLOW lidar 15.29 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038838.477999668] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038839.028061055] [agv_column_lap]: FOLLOW lidar   --  cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038839.577392620] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038840.078192838] [agv_column_lap]: FOLLOW lidar 13.40 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[WARN] [1791038840.277476662] [agv_column_lap]: not moving forward (wheel did not turn in 5 s, wheel +2.5 deg) — lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038840.278313149] [agv_column_lap]: --> HOLD
+[INFO] [1791038840.326399546] [agv_column_lap]: HOLD lidar  9.81 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038841.326814013] [agv_column_lap]: HOLD lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038842.326979021] [agv_column_lap]: HOLD lidar 13.20 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038843.325068967] [agv_column_lap]: --> ALIGN
+[WARN] [1791038843.375500692] [agv_column_lap]: backing up 3.0 s (BLIND, relay prime first) — wheel +2.4 deg
+[INFO] [1791038843.376126433] [agv_column_lap]: --> REVERSE
+[INFO] [1791038846.426963138] [agv_column_lap]: REVERSE lidar  9.85 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038846.977141707] [agv_column_lap]: REVERSE lidar 15.31 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038847.477651884] [agv_column_lap]: REVERSE lidar 15.11 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038848.027527453] [agv_column_lap]: REVERSE lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[WARN] [1791038848.226739465] [agv_column_lap]: not moving back (wheel did not turn in 1.5 s) — something behind; going forward instead
+[INFO] [1791038848.229600206] [agv_column_lap]: attempt 4/4: trying the same path again — lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038848.230159620] [agv_column_lap]: --> TURN
+[INFO] [1791038850.474928460] [agv_column_lap]: --> FOLLOW
+[INFO] [1791038850.527451886] [agv_column_lap]: FOLLOW lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038851.028350058] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038851.577679223] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038852.078078644] [agv_column_lap]: FOLLOW lidar  9.81 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038852.627605395] [agv_column_lap]: FOLLOW lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038853.178305953] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038853.678541077] [agv_column_lap]: FOLLOW lidar  9.83 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038854.227880996] [agv_column_lap]: FOLLOW lidar 15.30 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[INFO] [1791038854.728267045] [agv_column_lap]: FOLLOW lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038855.277577452] [agv_column_lap]: FOLLOW lidar 13.21 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.4 -> +0
+[INFO] [1791038855.778079281] [agv_column_lap]: FOLLOW lidar 13.40 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m | wheel  +2.5 -> +0
+[WARN] [1791038856.027621822] [agv_column_lap]: not moving forward (wheel did not turn in 5 s, wheel +2.5 deg) — lidar  9.84 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038856.028439486] [agv_column_lap]: --> HOLD
+[INFO] [1791038856.076533129] [agv_column_lap]: HOLD lidar  9.84 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038857.076588022] [agv_column_lap]: HOLD lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[INFO] [1791038858.076626893] [agv_column_lap]: HOLD lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m
+[WARN] [1791038859.075031466] [agv_column_lap]: HALT: still stuck after 4 reverse attempts — lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m. Move the AGV by hand.
+
+RESULT: still stuck after 4 reverse attempts — lidar  9.82 cam   --  side   --  | pos +0.00 +0.00 yaw   +0 | xte 0.00 left 32.6 m. Move the AGV by hand.  (0 stops, 5 stalls, 4 reverses)
+  driven 0.00 m | end position +0.00 +0.00 m, heading +0 deg | max off-path 0.00 m | IMU sign + = right | hall edges 0, invalid 0, missed 0, peak 0 Hz

@@ -1,0 +1,27 @@
+======================================================================
+  AGV STRIP FOLLOW  5 m beside the strip | U-turn right | 4 m  [gpiochip4]
+  cross guard 250 px | stop <= 0.50 m | backstop 95 s | never reverses
+======================================================================
+[INFO] [1793446107.990519813] [agv_strip_follow]: camera rectified via /home/sargunjit/aegis_agv/ubuntu_ros2/cam_mount.json: virtual camera +25.1 deg yaw, upright
+[WARN] [1793446108.062671082] [agv_strip_follow]: waiting for: /scan, /agv/status, /agv/imu
+[WARN] [1793446110.112586102] [agv_strip_follow]: waiting for: /agv/status, /agv/imu
+[INFO] [1793446110.613624284] [agv_strip_follow]: --> TEACH1  (heading +0.0, wheel -0.3)
+[INFO] [1793446111.663169427] [agv_strip_follow]: TEACH1: strip at x 105 px on row 505 (slope -1.69), left side
+[INFO] [1793446111.665774333] [agv_strip_follow]: route: closest lidar return 1.30 m from the centre path at (5.6, -0.1) (straight 5 m, U-turn right R 1.56 m, back)
+[INFO] [1793446111.666580285] [agv_strip_follow]: --> ALIGN0  (heading +0.0, wheel -0.4)
+[INFO] [1793446111.713478667] [agv_strip_follow]: --> LEG1  (heading +0.0, wheel -0.3)
+[INFO] [1793446111.768069550] [agv_strip_follow]: LEG1 d  0.00 | lidar 11.02 | heading   +0.0 ref  +0.0 | strip  105 lat   +0 px | wheel  -0.3 -> +0
+[INFO] [1793446112.315337996] [agv_strip_follow]: LEG1 d  0.10 | lidar 10.56 | heading   -0.2 ref  -0.1 | strip  105 lat   +4 px | wheel  +0.2 -> +0
+[INFO] [1793446112.863762399] [agv_strip_follow]: LEG1 d  0.29 | lidar 10.80 | heading   -1.1 ref  -0.6 | strip  105 lat  +17 px | wheel  -0.1 -> +0
+[INFO] [1793446113.366227299] [agv_strip_follow]: LEG1 d  0.48 | lidar 10.58 | heading   -2.0 ref  -1.0 | strip  105 lat  +30 px | wheel  -0.2 -> +0
+[WARN] [1793446113.616815240] [agv_strip_follow]: strip not seen for 1.6 s — holding heading
+[INFO] [1793446113.915604561] [agv_strip_follow]: LEG1 d  0.70 | lidar 10.39 | heading   -3.0 ref  -1.2 | strip  105 lat  +44 px | wheel  -0.0 -> +0
+[INFO] [1793446114.466106891] [agv_strip_follow]: LEG1 d  0.91 | lidar 10.21 | heading   -3.9 ref  -1.2 | strip  105 lat  +58 px | wheel  -0.2 -> +5
+[WARN] [1793446114.617031998] [agv_strip_follow]: strip not seen for 2.6 s — holding heading
+[INFO] [1793446115.021996776] [agv_strip_follow]: LEG1 d  1.14 | lidar 10.02 | heading   -4.9 ref  -1.2 | strip  105 lat  +72 px | wheel  -0.2 -> +5
+[WARN] [1793446115.462146193] [agv_strip_follow]: HALT: steering not responding while driving
+
+======================================================================
+RESULT: steering not responding while driving
+  strip sightings while driving 2 | frames processed 136
+======================================================================

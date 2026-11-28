@@ -1,0 +1,6 @@
+17:27:23 === ROUND 1/10
+17:27:35   gripper open 6 s
+17:27:38   drum 0.70 m behind, +0.019 m right of centreline
+17:28:13   pickup: DONE — drum gripped (no forward drive asked) | gripped at 0.356 m
+17:28:38   forward 5.00 m -> 2.57 m (obstacle 0.80 m in the path)
+17:28:38 LOOP STOPPED: forward stopped: obstacle 0.80 m in the path after 2.57 m

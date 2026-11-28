@@ -1,0 +1,5 @@
+17:15:43 === ROUND 1/10
+17:15:48   drum 3.62 m behind, -0.000 m right of centreline
+17:16:02   reverse 1.72 m -> 1.54 m (done)
+17:16:07   pickup: wheel reading moves only 0 deg/s while steering (expect ~12): AS5600 not following the wheel? Reads +4.2 — check the wheel by eye
+17:16:07 LOOP STOPPED: pickup failed: wheel reading moves only 0 deg/s while steering (expect ~12): AS5600 not following the wheel? Reads +4.2 — check the wheel by eye

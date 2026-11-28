@@ -1,0 +1,79 @@
+======================================================================
+  AGV LEG-TURN-LEG  5 m | left 90 deg | 2 m  [gpiochip4]
+  stop <= 0.50 m ahead | coast lead 0.55 m | backstop 71 s | never reverses
+======================================================================
+[WARN] [1793436747.862064890] [agv_leg_turn_leg]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[WARN] [1793436749.886005344] [agv_leg_turn_leg]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1793436750.337194979] [agv_leg_turn_leg]: PLAN 5 m | stop | wheel +30 deg | left 90 deg (throttle off at 70, radius 1.56 m) | stop | align | 2 m | stop. coast lead 0.55 m | lidar ahead 8.53 m | wheel +3.7 deg
+[INFO] [1793436750.337816851] [agv_leg_turn_leg]: --> ALIGN0  (heading +0.0, wheel +3.7)
+[INFO] [1793436750.387697511] [agv_leg_turn_leg]: ALIGN0 d  0.00 m | lidar  8.53 | heading   +0.0 want   +0 | wheel  +3.7 -> +0
+[INFO] [1793436750.585749278] [agv_leg_turn_leg]: --> LEG1  (heading +0.0, wheel +3.0)
+[INFO] [1793436750.637735110] [agv_leg_turn_leg]: LEG1 d  0.00 m | lidar  8.51 | heading   -0.0 want   +0 | wheel  +2.3 -> +0
+[INFO] [1793436751.187506383] [agv_leg_turn_leg]: LEG1 d  0.07 m | lidar  8.42 | heading   +0.0 want   +0 | wheel  +1.9 -> +0
+[INFO] [1793436751.737526458] [agv_leg_turn_leg]: LEG1 d  0.23 m | lidar  8.33 | heading   -0.2 want   +0 | wheel  +1.7 -> +0
+[INFO] [1793436752.237761987] [agv_leg_turn_leg]: LEG1 d  0.39 m | lidar  8.17 | heading   -0.4 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436752.787322286] [agv_leg_turn_leg]: LEG1 d  0.59 m | lidar   --  | heading   -0.5 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436753.287465392] [agv_leg_turn_leg]: LEG1 d  0.76 m | lidar   --  | heading   -0.7 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436753.787847695] [agv_leg_turn_leg]: LEG1 d  0.92 m | lidar  7.69 | heading   -0.9 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436754.337813631] [agv_leg_turn_leg]: LEG1 d  1.12 m | lidar   --  | heading   -1.1 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436754.887633100] [agv_leg_turn_leg]: LEG1 d  1.32 m | lidar   --  | heading   -1.3 want   +0 | wheel  +1.7 -> +0
+[INFO] [1793436755.387800426] [agv_leg_turn_leg]: LEG1 d  1.50 m | lidar   --  | heading   -1.5 want   +0 | wheel  +1.6 -> +0
+[INFO] [1793436755.937477533] [agv_leg_turn_leg]: LEG1 d  1.71 m | lidar  6.88 | heading   -1.7 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436756.437562957] [agv_leg_turn_leg]: LEG1 d  1.90 m | lidar   --  | heading   -1.9 want   +0 | wheel  +1.7 -> +0
+[INFO] [1793436756.987522206] [agv_leg_turn_leg]: LEG1 d  2.11 m | lidar  6.51 | heading   -2.1 want   +0 | wheel  +1.7 -> +0
+[INFO] [1793436757.487603227] [agv_leg_turn_leg]: LEG1 d  2.29 m | lidar  6.32 | heading   -2.3 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436757.987689749] [agv_leg_turn_leg]: LEG1 d  2.48 m | lidar  6.15 | heading   -2.5 want   +0 | wheel  +1.8 -> +0
+[INFO] [1793436758.537743758] [agv_leg_turn_leg]: LEG1 d  2.71 m | lidar  5.92 | heading   -2.3 want   +0 | wheel  +4.0 -> +0
+[INFO] [1793436759.087268245] [agv_leg_turn_leg]: LEG1 d  2.98 m | lidar  5.62 | heading   -2.6 want   +0 | wheel  +1.8 -> +5
+[INFO] [1793436759.587348829] [agv_leg_turn_leg]: LEG1 d  3.19 m | lidar  5.41 | heading   -2.6 want   +0 | wheel  +2.4 -> +5
+[INFO] [1793436760.087471720] [agv_leg_turn_leg]: LEG1 d  3.38 m | lidar  5.22 | heading   -2.4 want   +0 | wheel  +2.6 -> +0
+[INFO] [1793436760.637569084] [agv_leg_turn_leg]: LEG1 d  3.57 m | lidar  5.04 | heading   -2.3 want   +0 | wheel  +2.6 -> +0
+[INFO] [1793436761.187770856] [agv_leg_turn_leg]: LEG1 d  3.78 m | lidar  4.84 | heading   -2.2 want   +0 | wheel  +2.5 -> +0
+[INFO] [1793436761.737619967] [agv_leg_turn_leg]: LEG1 d  3.98 m | lidar  4.69 | heading   -2.1 want   +0 | wheel  +2.7 -> +0
+[INFO] [1793436762.287117133] [agv_leg_turn_leg]: LEG1 d  4.17 m | lidar  4.43 | heading   -2.0 want   +0 | wheel  +2.7 -> +0
+[INFO] [1793436762.787441791] [agv_leg_turn_leg]: LEG1 d  4.35 m | lidar  4.26 | heading   -1.9 want   +0 | wheel  +2.6 -> +0
+[INFO] [1793436763.086951750] [agv_leg_turn_leg]: throttle off at 4.459 m
+[INFO] [1793436763.087953087] [agv_leg_turn_leg]: --> SETTLE  (heading -1.9, wheel +2.7)
+[INFO] [1793436765.536793784] [agv_leg_turn_leg]: stood: leg 1 4.719 m, heading -1.7
+[INFO] [1793436765.537442022] [agv_leg_turn_leg]: --> STEER  (heading -1.7, wheel +2.6)
+[INFO] [1793436765.587223065] [agv_leg_turn_leg]: STEER d  4.72 m | lidar  3.86 | heading   -1.7 want   +0 | wheel  +2.7 -> +0
+[INFO] [1793436766.137220552] [agv_leg_turn_leg]: STEER d  4.72 m | lidar  3.85 | heading   -1.7 want   +0 | wheel +13.4 -> +30
+[INFO] [1793436766.435776233] [agv_leg_turn_leg]: --> TURN  (heading -1.6, wheel +29.8)
+[INFO] [1793436766.487749624] [agv_leg_turn_leg]: TURN d  0.00 m | lidar  3.83 | heading   -1.6 want   +0 | wheel +30.6 -> +30
+[INFO] [1793436767.038300347] [agv_leg_turn_leg]: TURN d  0.09 m | lidar  3.82 | heading   -0.0 want   +0 | wheel +28.8 -> +30
+[INFO] [1793436767.587518651] [agv_leg_turn_leg]: TURN d  0.26 m | lidar  3.64 | heading   +5.3 want   +0 | wheel +29.7 -> +30
+[INFO] [1793436768.088193538] [agv_leg_turn_leg]: TURN d  0.44 m | lidar  3.69 | heading  +10.6 want   +0 | wheel +29.6 -> +30
+[INFO] [1793436768.637924879] [agv_leg_turn_leg]: TURN d  0.65 m | lidar  3.30 | heading  +16.5 want   +0 | wheel +29.5 -> +30
+[INFO] [1793436769.187693998] [agv_leg_turn_leg]: TURN d  0.85 m | lidar  2.76 | heading  +22.4 want   +0 | wheel +29.5 -> +30
+[INFO] [1793436769.687922721] [agv_leg_turn_leg]: TURN d  1.03 m | lidar  2.62 | heading  +27.8 want   +0 | wheel +29.7 -> +30
+[INFO] [1793436770.237711861] [agv_leg_turn_leg]: TURN d  1.22 m | lidar  2.41 | heading  +33.9 want   +0 | wheel +29.5 -> +30
+[INFO] [1793436770.738097879] [agv_leg_turn_leg]: TURN d  1.42 m | lidar  2.15 | heading  +39.4 want   +0 | wheel +29.6 -> +30
+[INFO] [1793436771.287783215] [agv_leg_turn_leg]: TURN d  1.63 m | lidar  1.99 | heading  +45.4 want   +0 | wheel +29.5 -> +30
+[INFO] [1793436771.838128552] [agv_leg_turn_leg]: TURN d  1.84 m | lidar  1.81 | heading  +51.7 want   +0 | wheel +29.4 -> +30
+[INFO] [1793436772.387665068] [agv_leg_turn_leg]: TURN d  2.04 m | lidar  1.56 | heading  +57.8 want   +0 | wheel +29.2 -> +30
+[INFO] [1793436772.887774261] [agv_leg_turn_leg]: TURN d  2.22 m | lidar  1.54 | heading  +63.4 want   +0 | wheel +29.5 -> +30
+[INFO] [1793436773.337480453] [agv_leg_turn_leg]: throttle off at 70.2 deg turned
+[INFO] [1793436773.338686842] [agv_leg_turn_leg]: --> SETTLE  (heading +68.6, wheel +30.0)
+[INFO] [1793436775.786681631] [agv_leg_turn_leg]: stood: turn 2.764 m, heading +80.2
+[INFO] [1793436775.787385622] [agv_leg_turn_leg]: --> ALIGN1  (heading +80.2, wheel +29.9)
+[INFO] [1793436775.837084334] [agv_leg_turn_leg]: ALIGN1 d  2.76 m | lidar  5.96 | heading  +80.2 want  +88 | wheel +29.9 -> +30
+[INFO] [1793436776.337378198] [agv_leg_turn_leg]: ALIGN1 d  2.76 m | lidar  5.96 | heading  +80.2 want  +88 | wheel +16.8 -> +0
+[INFO] [1793436776.836058121] [agv_leg_turn_leg]: --> LEG2  (heading +80.1, wheel +2.7)
+[INFO] [1793436776.887274583] [agv_leg_turn_leg]: LEG2 d  0.00 m | lidar  5.96 | heading  +80.1 want  +88 | wheel  +2.5 -> +0
+[INFO] [1793436777.387791801] [agv_leg_turn_leg]: LEG2 d  0.12 m | lidar  5.89 | heading  +80.8 want  +88 | wheel  +7.6 -> +10
+[INFO] [1793436777.887893232] [agv_leg_turn_leg]: LEG2 d  0.31 m | lidar  5.73 | heading  +82.3 want  +88 | wheel  +6.9 -> +5
+[INFO] [1793436778.437539081] [agv_leg_turn_leg]: LEG2 d  0.54 m | lidar  5.53 | heading  +83.9 want  +88 | wheel  +7.0 -> +5
+[INFO] [1793436778.987523857] [agv_leg_turn_leg]: LEG2 d  0.75 m | lidar  5.30 | heading  +85.4 want  +88 | wheel  +7.1 -> +5
+[INFO] [1793436779.537506509] [agv_leg_turn_leg]: LEG2 d  0.98 m | lidar  5.10 | heading  +86.8 want  +88 | wheel  +3.5 -> +0
+[INFO] [1793436780.087600550] [agv_leg_turn_leg]: LEG2 d  1.25 m | lidar  4.79 | heading  +86.6 want  +88 | wheel  +1.7 -> +0
+[INFO] [1793436780.537012198] [agv_leg_turn_leg]: throttle off at 1.464 m
+[INFO] [1793436780.537997812] [agv_leg_turn_leg]: --> SETTLE  (heading +86.5, wheel +1.9)
+[INFO] [1793436782.987646176] [agv_leg_turn_leg]: stood: leg 2 1.830 m, heading +86.3
+[WARN] [1793436782.988950670] [agv_leg_turn_leg]: HALT: DONE — 5 m, left 90, 2 m
+
+======================================================================
+RESULT: DONE — 5 m, left 90, 2 m
+  leg 1         4.719 m   heading change   -1.7   heading   -1.7
+  turn          2.764 m   heading change  +81.8   heading  +80.2
+  leg 2         1.830 m   heading change   +6.1   heading  +86.3
+======================================================================

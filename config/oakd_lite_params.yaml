@@ -1,0 +1,28 @@
+# depthai_ros_driver (2.12, Jazzy) params for the OAK-D Lite FF.
+# The Lite has no IR projector; IMU is off (heading comes from the BNO085).
+/**:
+  ros__parameters:
+    camera:
+      i_pipeline_type: RGBD
+      i_nn_type: none
+      i_enable_imu: false
+      i_enable_ir: false
+      i_usb_speed: SUPER
+    rgb:
+      i_resolution: '1080P'
+      i_fps: 15.0
+      i_width: 1280
+      i_height: 720
+      i_interleaved: false
+    left:
+      i_resolution: '480P'
+      i_fps: 15.0
+    right:
+      i_resolution: '480P'
+      i_fps: 15.0
+    stereo:
+      i_align_depth: true
+      i_lr_check: true
+      i_subpixel: false
+      i_left_rect_publish_topic: true
+      i_right_rect_publish_topic: true

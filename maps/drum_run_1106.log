@@ -1,0 +1,18 @@
+waiting for: /scan_rear, /scan, /agv/status
+DRUM 1.443 m behind the rear lidar, +0.124 m right of it = +0.014 m right of the AGV centreline | diameter 0.476 m (18.8 in), fit rms 3.6 mm
+gripper: stop (must be fully OPEN) | wheel -17.8 deg | relay forward
+plan (ideal kinematics) to drum centre 0.457 m behind the lidar, 0.044 m left, +-15 mm:
+  step  1: wheel  -7 deg, reverse 0.30 m  (rem 0.99 m, ey +58 mm)
+  step  2: wheel  -2 deg, reverse 0.27 m  (rem 0.69 m, ey +10 mm)
+  step  3: wheel  +0 deg, reverse 0.16 m  (rem 0.41 m, ey +1 mm)
+  step  4: wheel  +0 deg, reverse 0.10 m  (rem 0.25 m, ey +1 mm)
+  step  5: wheel  -2 deg, reverse 0.06 m  (rem 0.15 m, ey +1 mm)
+  step  6: wheel  +0 deg, reverse 0.04 m  (rem 0.09 m, ey +0 mm)
+  step  7: wheel  +0 deg, reverse 0.04 m  (rem 0.05 m, ey +0 mm)
+  -> grip  rem +0.009 m  ey +0 mm
+STEP 1: drum 1.442 m behind, +0.124 m right (dia 0.480) | rem +0.985 m, ey +58 mm -> move, wheel -6, reverse 0.30 m
+relay prime: reverse pulse + idle
+
+======================================================================
+RESULT: front lidar: something 0.24 m from the AGV
+======================================================================

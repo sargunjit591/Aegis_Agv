@@ -1,0 +1,22 @@
+======================================================================
+  AGV LEG-TURN-LEG  5 m | left 90 deg | 2 m  [gpiochip4]
+  stop <= 0.50 m ahead | coast lead 0.55 m | backstop 71 s | never reverses
+======================================================================
+[WARN] [1793437109.042086247] [agv_leg_turn_leg]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1793437110.217840853] [agv_leg_turn_leg]: PLAN 5 m | stop | wheel +30 deg | left 90 deg (throttle off at 70, radius 1.56 m) | stop | align | 2 m | stop. coast lead 0.55 m | lidar ahead 8.97 m | wheel -0.0 deg
+[INFO] [1793437110.218507199] [agv_leg_turn_leg]: --> ALIGN0  (heading +0.0, wheel -0.0)
+[INFO] [1793437110.267411219] [agv_leg_turn_leg]: --> LEG1  (heading +0.0, wheel -0.0)
+[INFO] [1793437110.319459890] [agv_leg_turn_leg]: LEG1 d  0.00 m | lidar  8.99 | heading   -0.0 want   +0 | wheel  -0.0 -> +0
+[INFO] [1793437110.819627655] [agv_leg_turn_leg]: LEG1 d  0.06 m | lidar  8.95 | heading   -0.1 want   +0 | wheel  +0.3 -> +0
+[INFO] [1793437111.319790569] [agv_leg_turn_leg]: LEG1 d  0.23 m | lidar  8.81 | heading   -0.8 want   +0 | wheel  -0.0 -> +0
+[INFO] [1793437111.869344678] [agv_leg_turn_leg]: LEG1 d  0.42 m | lidar  8.62 | heading   -1.6 want   +0 | wheel  -0.1 -> +0
+[INFO] [1793437112.419289476] [agv_leg_turn_leg]: LEG1 d  0.64 m | lidar  8.41 | heading   -2.4 want   +0 | wheel  -0.1 -> +0
+[INFO] [1793437112.969248340] [agv_leg_turn_leg]: LEG1 d  0.83 m | lidar  8.19 | heading   -3.2 want   +0 | wheel  -0.0 -> +5
+[INFO] [1793437113.470097073] [agv_leg_turn_leg]: LEG1 d  1.01 m | lidar  7.87 | heading   -3.9 want   +0 | wheel  -0.1 -> +5
+[INFO] [1793437114.019951868] [agv_leg_turn_leg]: LEG1 d  1.21 m | lidar  7.64 | heading   -4.7 want   +0 | wheel  -0.1 -> +5
+[WARN] [1793437114.067329763] [agv_leg_turn_leg]: HALT: steering not responding while driving
+
+======================================================================
+RESULT: steering not responding while driving
+  leg 1         1.570 m   (phase cut short)
+======================================================================

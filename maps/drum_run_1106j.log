@@ -1,0 +1,56 @@
+waiting for: /scan_rear, /scan
+DRUM 1.980 m behind the rear lidar, +0.092 m right of it = -0.018 m right of the AGV centreline | diameter 0.465 m (18.3 in), fit rms 5.8 mm
+gripper: stop (must be fully OPEN) | wheel +3.3 deg | relay reverse
+plan (ideal kinematics) to drum centre 0.362 m behind the lidar, -0.006 m left, +-15 mm:
+  step  1: wheel  +2 deg, reverse 0.30 m  (rem 1.62 m, ey -24 mm)
+  step  2: wheel  +0 deg, reverse 0.30 m  (rem 1.32 m, ey -5 mm)
+  step  3: wheel  +0 deg, reverse 0.30 m  (rem 1.02 m, ey -5 mm)
+  step  4: wheel  +0 deg, reverse 0.29 m  (rem 0.72 m, ey -5 mm)
+  step  5: wheel  +2 deg, reverse 0.17 m  (rem 0.43 m, ey -5 mm)
+  step  6: wheel  +0 deg, reverse 0.10 m  (rem 0.26 m, ey -1 mm)
+  step  7: wheel  +2 deg, reverse 0.06 m  (rem 0.16 m, ey -1 mm)
+  step  8: wheel  +0 deg, reverse 0.04 m  (rem 0.09 m, ey +0 mm)
+  step  9: wheel  +0 deg, reverse 0.04 m  (rem 0.05 m, ey +0 mm)
+  step 10: wheel  +0 deg, reverse 0.01 m  (rem 0.01 m, ey +0 mm)
+  -> grip  rem -0.000 m  ey +0 mm
+STEP 1: drum 1.980 m behind, +0.092 m right (dia 0.470) | rem +1.618 m, ey -24 mm -> move, wheel +2, reverse 0.30 m
+  pulse 0.15 s: reversed 0.002 m (lidar) / 0.010 m (halls 0 -> -1), 2.2 s incl. settle
+STEP 2: drum 1.979 m behind, +0.091 m right (dia 0.470) | rem +1.617 m, ey -25 mm -> move, wheel +2, reverse 0.30 m
+  pulse 0.21 s: reversed 0.012 m (lidar) / 0.000 m (halls -1 -> -1), 2.2 s incl. settle
+STEP 3: drum 1.967 m behind, +0.092 m right (dia 0.460) | rem +1.605 m, ey -24 mm -> move, wheel +2, reverse 0.30 m
+  pulse 0.40 s: reversed 0.125 m (lidar) / -0.010 m (halls -1 -> 0), 2.5 s incl. settle
+STEP 4: drum 1.843 m behind, +0.097 m right (dia 0.467) | rem +1.481 m, ey -19 mm -> move, wheel +2, reverse 0.30 m
+  pulse 0.40 s: reversed 0.133 m (lidar) / 0.010 m (halls 0 -> -1), 2.5 s incl. settle
+STEP 5: drum 1.710 m behind, +0.104 m right (dia 0.471) | rem +1.348 m, ey -12 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.40 s: reversed 0.137 m (lidar) / -0.010 m (halls -1 -> 0), 2.5 s incl. settle
+STEP 6: drum 1.572 m behind, +0.110 m right (dia 0.476) | rem +1.210 m, ey -6 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.40 s: reversed 0.145 m (lidar) / 0.000 m (halls 0 -> 0), 2.5 s incl. settle
+STEP 7: drum 1.428 m behind, +0.112 m right (dia 0.486) | rem +1.066 m, ey -4 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.40 s: reversed 0.130 m (lidar) / 0.010 m (halls 0 -> -1), 2.4 s incl. settle
+STEP 8: drum 1.297 m behind, +0.117 m right (dia 0.487) | rem +0.935 m, ey +1 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.40 s: reversed 0.133 m (lidar) / -0.010 m (halls -1 -> 0), 2.5 s incl. settle
+STEP 9: drum 1.164 m behind, +0.121 m right (dia 0.484) | rem +0.802 m, ey +5 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.40 s: reversed 0.160 m (lidar) / 0.000 m (halls 0 -> 0), 2.5 s incl. settle
+STEP 10: drum 1.005 m behind, +0.124 m right (dia 0.500) | rem +0.643 m, ey +8 mm -> move, wheel -2, reverse 0.26 m
+  pulse 0.40 s: reversed 0.126 m (lidar) / 0.010 m (halls 0 -> -1), 2.4 s incl. settle
+STEP 11: drum 0.879 m behind, +0.122 m right (dia 0.499) | rem +0.517 m, ey +6 mm -> move, wheel -2, reverse 0.21 m
+  pulse 0.40 s: reversed 0.126 m (lidar) / 0.000 m (halls -1 -> -1), 2.5 s incl. settle
+STEP 12: drum 0.754 m behind, +0.120 m right (dia 0.508) | rem +0.392 m, ey +4 mm -> move, wheel -2, reverse 0.16 m
+  pulse 0.40 s: reversed 0.137 m (lidar) / 0.000 m (halls -1 -> -1), 2.6 s incl. settle
+STEP 13: drum 0.617 m behind, +0.118 m right (dia 0.523) | rem +0.255 m, ey +2 mm -> move, wheel -2, reverse 0.10 m
+  pulse 0.40 s: reversed 0.192 m (lidar) / -0.010 m (halls -1 -> 0), 2.4 s incl. settle
+STEP 14: drum 0.426 m behind, +0.124 m right (dia 0.502) | rem +0.064 m, ey +8 mm -> move, wheel +0, reverse 0.04 m
+  pulse 0.21 s: reversed 0.024 m (lidar) / 0.010 m (halls 0 -> -1), 2.2 s incl. settle
+STEP 15: drum 0.403 m behind, +0.124 m right (dia 0.527) | rem +0.041 m, ey +8 mm -> move, wheel +0, reverse 0.04 m
+  pulse 0.35 s: reversed -0.075 m (lidar) / -0.010 m (halls -1 -> 0), 2.8 s incl. settle
+STEP 16: drum 0.477 m behind, +0.130 m right (dia 0.515) | rem +0.115 m, ey +14 mm -> move, wheel +0, reverse 0.05 m
+  pulse 0.40 s: reversed 0.080 m (lidar) / 0.010 m (halls 0 -> -1), 2.5 s incl. settle
+STEP 17: drum 0.397 m behind, +0.129 m right (dia 0.530) | rem +0.035 m, ey +13 mm -> move, wheel +0, reverse 0.04 m
+  pulse 0.23 s: reversed 0.029 m (lidar) / -0.010 m (halls -1 -> 0), 2.3 s incl. settle
+STEP 18: drum 0.369 m behind, +0.129 m right (dia 0.577) | rem +0.007 m, ey +13 mm -> grip
+GRIP: closing
+gripped: drum 0.369 m behind, +0.130 m right (moved 2 mm while closing, 5.0 s)
+
+======================================================================
+RESULT: DONE — drum gripped (no forward drive asked)
+======================================================================

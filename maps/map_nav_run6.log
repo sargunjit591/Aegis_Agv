@@ -1,0 +1,43 @@
+======================================================================
+  AGV MAP NAV  (SLAM pose, live re-planning, reverses out of dead ends)
+  round (+5.30, +1.64) r 1.8 m anticlockwise, then home
+  stop <= 0.30 m ahead | re-plan: blocked path / held 4 s / off path 0.6 m | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[INFO] [1792242849.832288094] [agv_map_lap]: agv_map_nav
+[WARN] [1792242849.834286088] [agv_map_lap]: waiting for: /scan (scan merger), /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o), /map
+[INFO] [1792242851.623259369] [agv_map_lap]: START base_link (+0.57, -2.06) heading -85 deg | wheel +31.9 deg | map pose age 0.54 s | goals: col S (+5.30,-0.41), col E (+7.35,+1.64), col N (+5.30,+3.69), col W (+3.25,+1.64), home (+0.57,-2.06)
+[WARN] [1792242852.082592032] [agv_map_lap]: no plan (0.5 s) to: col S, col E, col N, col W, home
+[WARN] [1792242852.083405167] [agv_map_lap]: no route yet — re-trying every 3 s for up to 60 s
+[INFO] [1792242852.083950430] [agv_map_lap]: --> PLAN
+[WARN] [1792242852.085932961] [agv_map_lap]: HALT: shutdown
+
+RESULT: shutdown  (0 stops, 0 re-plans, 0 stall restarts)
+  end pose (+0.57, -2.06) heading -85 deg | driven 0.0 m | max off path 0.00 m
+Traceback (most recent call last):
+  File "/home/sargunjit/aegis_agv/ubuntu_ros2/agv_map_nav.py", line 1070, in <module>
+    main()
+  File "/home/sargunjit/aegis_agv/ubuntu_ros2/agv_map_nav.py", line 1053, in main
+    rclpy.spin_once(node, timeout_sec=0.1)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+    await call_coroutine()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+    await await_or_execute(tmr.callback)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+    return callback(*args)
+           ^^^^^^^^^^^^^^^
+  File "/home/sargunjit/aegis_agv/ubuntu_ros2/agv_map_nav.py", line 800, in tick
+    f'{trk.s[trk.idx]:4.1f}/{trk.s[-1]:.1f} m, off {trk.xte:.2f} m | next '
+       ^^^^^
+AttributeError: 'NoneType' object has no attribute 's'

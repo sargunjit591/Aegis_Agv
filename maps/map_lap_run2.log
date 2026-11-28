@@ -1,0 +1,20 @@
+======================================================================
+  AGV MAP LAP  (SLAM pose, forward only — never reverses)
+  column (+5.30, +1.64) map | radius 1.8 m anticlockwise | exit 1.5 m | back to the start
+  stop <= 1.00 m ahead | no off-path halt | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[WARN] [1792238907.294842393] [agv_map_lap]: waiting for: /scan (scan merger), /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o), /map
+[WARN] [1792238909.317842908] [agv_map_lap]: waiting for: /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o)
+[INFO] [1792238910.864105159] [agv_map_lap]: START base_link (+2.02, -0.61) heading +2 deg (map) | column (+5.30, +1.64) = 3.35 m ahead, 2.14 m LEFT of the front lidar
+[INFO] [1792238910.865005680] [agv_map_lap]: PLAN 16.2 m (~60 s at 0.27 m/s): radius 1.8 m round the column (anticlockwise), exit turn 1.5 m, ends facing -159 deg | first leg +5 deg off the heading | footprint clearance to the map 0.78 m (at 6.4 m along) | lidar ahead 8.30 m | wheel +16.1 deg | map pose age 0.14 s
+[INFO] [1792238910.865554224] [agv_map_lap]: --> ALIGN
+[INFO] [1792238911.167818518] [agv_map_lap]: --> FOLLOW
+[INFO] [1792238911.219665503] [agv_map_lap]: FOLLOW pos (+2.02, -0.61) hdg   +2 |  0.0/16.2 m along, off path 0.00 m | lidar  8.30 | wheel  +4.0 -> +0
+[INFO] [1792238911.770199350] [agv_map_lap]: FOLLOW pos (+2.02, -0.61) hdg   +2 |  0.0/16.2 m along, off path 0.00 m | lidar  8.28 | wheel  +8.8 -> +6
+[WARN] [1792238911.817478833] [agv_map_lap]: HALT: map pose stale (0.642983292 s)
+
+RESULT: map pose stale (0.642983292 s)  (0 stops, 0 stall restarts)
+  end pose (+2.02, -0.61) heading +2 deg | driven 0.0 m | max off path 0.00 m

@@ -307,3 +307,14 @@
    position or heading on its own.
  - Wheels off the ground and a dry run before any live test.
 ================================================================================
+
+2026-11-06 (Claude session summary)
+- Gripper rewired: GPIO24=open, GPIO25=close (bridge, console, CLAUDE.md updated).
+- Halls stopped counting; distance now from 9 pads on the GPIO26 wheel prox sensor (~0.171 m/pad).
+- Auto brake pulsing blocked driving -> run with /agv/brake release (manual). Polarity likely inverted.
+- Motor controller ignores first throttle after a direction-relay change -> relay prime (0.5 s pulse + 2.5 s idle).
+- New tools in ~/aegis_agv/tools: pad_drive.py, drum_loop.py, steer_to.py, pad_handpush.py.
+- Drum shuttle loop: 2 clean rounds done; stopped by steering driver BTS7960 #2 latching (overtemp/current
+  limit on fast reversals). Needs dead-time + soft start, EN on GPIO for reset, or a better driver (RoboClaw 2x30A).
+- agv_drum_pickup.py: front side-clear only uses points with x > 0 (AGV structure beside the front lidar tripped it).
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              

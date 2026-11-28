@@ -1,0 +1,23 @@
+START drum 4.421 m | GPIO26 1 | push now (180 s)
+ 27.73s  fall  moved -4.299 m
+ 34.10s  RISE  moved -4.294 m
+ 34.23s  fall  moved -4.294 m
+ 34.92s  RISE  moved -4.303 m
+ 43.67s  fall  moved -4.251 m
+ 45.41s  RISE  moved -4.295 m
+Traceback (most recent call last):
+  File "/home/sargunjit/aegis_agv/tools/pad_handpush.py", line 40, in <module>
+    rclpy.spin_once(n, timeout_sec=0.05)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 781, in _wait_for_ready_callbacks
+    wait_set.wait(timeout_nsec)
+KeyboardInterrupt

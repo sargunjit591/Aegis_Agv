@@ -1,0 +1,22 @@
+start: drum face 0.08 m behind (y +0.12) | front clear 8.08 m | wheel +3.8 | brake released (manual)
+  0.1s  d  0.00 m  drum  0.08  yaw  +0.0  wheel  +3.8  throttle 0.8  front 8.10
+  0.6s  d  0.11 m  drum  0.11  yaw  -0.1  wheel  +3.9  throttle 1.6  front 8.04
+  1.1s  d  0.23 m  drum  0.27  yaw  -0.3  wheel  +3.7  throttle 1.6  front 7.92
+  1.6s  d  0.34 m  drum  0.45  yaw  -0.5  wheel  +3.7  throttle 1.6  front 7.71
+  2.1s  d  0.45 m  drum  0.63  yaw  -0.8  wheel  +3.8  throttle 1.6  front 7.53
+  2.7s  d  0.57 m  drum  0.84  yaw  -1.1  wheel  +3.8  throttle 1.6  front 7.36
+  3.2s  d  0.69 m  drum  1.02  yaw  -1.3  wheel  +3.8  throttle 1.6  front 7.13
+  3.7s  d  0.80 m  drum  1.19  yaw  -1.6  wheel  +3.8  throttle 1.6  front 6.96
+  4.2s  d  0.91 m  drum  1.37  yaw  -1.8  wheel  +3.9  throttle 1.6  front 6.78
+  4.7s  d  1.04 m  drum  1.58  yaw  -2.1  wheel  +3.8  throttle 1.6  front 6.54
+  5.3s  d  1.16 m  drum  1.75  yaw  -2.4  wheel  +3.7  throttle 1.6  front 6.37
+  5.8s  d  1.27 m  drum  1.92  yaw  -2.6  wheel  +3.7  throttle 1.6  front 6.20
+  6.3s  d  1.39 m  drum  2.10  yaw  -2.9  wheel  +4.0  throttle 1.6  front 6.03
+  6.8s  d  1.50 m  drum  2.27  yaw  -3.2  wheel  +3.8  throttle 1.6  front 5.58
+  7.3s  d  1.61 m  drum  2.47  yaw  -3.4  wheel  +4.0  throttle 1.6  front 5.67
+  7.8s  d  1.72 m  drum  2.66  yaw  -4.0  wheel  +7.2  throttle 1.6  front 2.35
+  8.4s  d  1.85 m  drum  2.82  yaw  -5.4  wheel  +7.2  throttle 1.6  front 2.12
+  8.9s  d  1.97 m  drum  3.03  yaw  -6.7  wheel  +7.2  throttle 1.6  front 1.60
+  9.5s  d  2.10 m  drum  3.19  yaw  -7.9  wheel  +7.2  throttle 1.6  front 1.44
+ 10.0s  d  2.21 m  drum  3.36  yaw  -9.0  wheel  +7.2  throttle 1.6  front 1.10
+STOP (heading drifted -10.1) | 9.3 s at drive voltage = ~2.32 m of 5.0 | drum 3.83 m behind | yaw -11.7

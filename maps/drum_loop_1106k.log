@@ -1,0 +1,15 @@
+17:58:43 === ROUND 1/8
+17:58:52   gripper open 6 s
+17:58:55   drum 3.66 m behind, +0.097 m right of centreline
+17:59:12   reverse 1.76 m -> 1.54 m (done)
+18:00:04   pickup: DONE — drum gripped (no forward drive asked) | gripped at 0.355 m
+18:00:43   forward 5.00 m -> 4.79 m (done)
+18:00:43 === ROUND 2/8
+18:01:07   reverse 5.00 m -> 4.79 m (done)
+18:01:14   gripper open 4 s
+18:01:52   forward 4.79 m -> 4.79 m (done)
+18:02:01   drum 5.62 m behind, -0.872 m right of centreline
+18:02:18   reverse 3.72 m -> 4.62 m (done)
+18:02:37   pickup: drum position unsteady over 6 scans (spread 0.046 / 0.025 m)
+18:02:50   pickup: front lidar: something 0.25 m from the AGV
+18:02:50 LOOP STOPPED: pickup failed: front lidar: something 0.25 m from the AGV

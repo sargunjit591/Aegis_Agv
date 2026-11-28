@@ -75,6 +75,13 @@ PULSE_MAX_S = 2.5
 CREEP_AIM = 0.8             # aim each pulse at this fraction of what is left
 
 
+def min_push(pulses, prior):
+    """Smallest distance a creep push is known to move: the least any push
+    that moved has moved this run, else the prior."""
+    moved = [s for _, s in pulses if s >= 0.01]
+    return min(moved) if moved else prior
+
+
 def next_pulse(remaining, last_t, last_s):
     """Creep pulse length (s) for `remaining` metres, from the last pulse
     (last_t s moved last_s m). Constant-acceleration model: travel ~ t^2.
@@ -201,6 +208,10 @@ class DriveDistance(Node):
 
     # ================= output =================
     def drive(self, lin, ang=0.0):
+        if ang == 0.0:
+            # no steering commanded: the dead-steering check must not keep
+            # timing a command that was replaced by a stop (SETTLE false halt)
+            self.steer_ang = 0.0
         m = Twist()
         if not self.a.dry_run:
             m.linear.x = float(lin)
@@ -372,6 +383,11 @@ class DriveDistance(Node):
             if r <= a.tolerance:
                 self.halt(f'DONE at {d:.3f} m (target {a.distance:.3f}, '
                           f'{len(self.pulses)} creep pulses)'); return
+            step = min_push(self.pulses, a.min_creep_m)
+            if r < step:
+                # any push would overshoot by more than we are short (never reverses)
+                self.halt(f'DONE SHORT at {d:.3f} m, {r:.3f} m short — the smallest '
+                          f'push moves ~{step:.2f} m ({len(self.pulses)} creep pulses)'); return
             if len(self.pulses) >= MAX_CREEP_PULSES:
                 self.halt(f'{MAX_CREEP_PULSES} creep pulses used, at {d:.3f} m'); return
             t_p = next_pulse(r, self.last_t, self.last_s)
@@ -386,7 +402,8 @@ class DriveDistance(Node):
         if self.state == 'CREEP':
             if now - self.t_state >= self.pulse_t or d >= a.distance - a.tolerance:
                 self.to_settle(); return
-            self.drive(a.speed, self.steer(trim(-self.heading)))
+            # small linear.x selects the bridge's creep voltage (drive_volts_creep)
+            self.drive(a.creep_speed, self.steer(trim(-self.heading)))
             self.drive_t += dt
             self.get_logger().info(f'CREEP {seen}', throttle_duration_sec=0.25)
             return
@@ -445,6 +462,12 @@ def build_parser():
     p.add_argument('--steer-rearm-deg', type=float, default=5.0)
     p.add_argument('--speed', type=float, default=0.5,
                    help='cmd_vel linear.x (fixed-speed bridge: only the sign matters)')
+    p.add_argument('--creep-speed', type=float, default=0.10,
+                   help='cmd_vel linear.x for creep pushes; <= the bridge creep_linear_max '
+                        '(0.15) selects its gentler drive_volts_creep')
+    p.add_argument('--min-creep-m', type=float, default=0.15,
+                   help='assumed smallest push travel until a push is measured; '
+                        'finish short instead of pushing when less than this is left')
     p.add_argument('--forward-bearing', type=float, default=-180.0)
     p.add_argument('--ignore-closer-than', type=float, default=0.12)
     p.add_argument('--noise-reject', type=int, default=2)
@@ -459,6 +482,8 @@ def main():
     a = p.parse_args()
     if a.distance <= 0.0 or a.distance > 20.0:
         p.error('--distance must be 0..20 m')
+    if not 0.02 < a.creep_speed <= a.speed:
+        p.error('--creep-speed must be above the bridge deadband (0.02) and <= --speed')
     if a.max_drive_s is None:
         a.max_drive_s = 2.0 * a.distance / a.speed_mps + 10.0
 

@@ -1,0 +1,21 @@
+======================================================================
+  AGV TIMED ROUTE  (no halls, forward only — never reverses)
+  legs [5.0] m at 0.37 m/s | left 90 deg after each (IMU), wheel 30 deg | then straight to an object (max 2 m)
+  stop <= 0.50 m ahead | NO stall detection | limit 600 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[WARN] [1793436265.720273692] [agv_timed_route]: waiting for: /scan (sllidar_ros2), /agv/status steering angle (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1793436267.148869364] [agv_timed_route]: PLAN 5 m = 13.5 s | left 90 deg after each by IMU, wheel 30 deg (radius about 1.6 m) | then straight to an object (max 2 m) | now: lidar ahead 7.52 m, wheel -1.1 deg, drive 1.6 V
+[INFO] [1793436267.149480052] [agv_timed_route]: --> STRAIGHT (leg 1)
+[INFO] [1793436267.200065915] [agv_timed_route]: STRAIGHT lidar  7.52 | leg 1/2  0.0 s (~0.0 m) | heading   +0 want   +0 | wheel  -1.1 -> +0
+[INFO] [1793436267.750160979] [agv_timed_route]: STRAIGHT lidar  8.49 | leg 1/2  0.5 s (~0.2 m) | heading   -0 want   +0 | wheel  -1.0 -> +0
+[INFO] [1793436268.300034134] [agv_timed_route]: STRAIGHT lidar  8.28 | leg 1/2  1.1 s (~0.4 m) | heading   -1 want   +0 | wheel  -1.2 -> +0
+[INFO] [1793436268.850058231] [agv_timed_route]: STRAIGHT lidar  8.08 | leg 1/2  1.6 s (~0.6 m) | heading   -3 want   +0 | wheel  -1.2 -> +5
+[INFO] [1793436269.400040193] [agv_timed_route]: STRAIGHT lidar  7.90 | leg 1/2  2.2 s (~0.8 m) | heading   -4 want   +0 | wheel  -1.1 -> +5
+[INFO] [1793436269.950040931] [agv_timed_route]: STRAIGHT lidar  7.70 | leg 1/2  2.7 s (~1.0 m) | heading   -5 want   +0 | wheel  -1.2 -> +5
+[WARN] [1793436270.348250498] [agv_timed_route]: HALT: steering not responding — commanded left for 1.5 s, wheel still at -1.2 deg. Check the 24 V supply and the steering BTS7960.
+
+RESULT: steering not responding — commanded left for 1.5 s, wheel still at -1.2 deg. Check the 24 V supply and the steering BTS7960.  (0 stops)
+  reached leg 1 of 2 | 3 s of driving (~1.2 m at 0.37 m/s) | heading -6 deg

@@ -7,8 +7,10 @@ Run on the Pi, open http://<pi-ip>:8000 from any phone/laptop.
 NEVER run this and the ROS2 motor bridge at the same time.
 
 HARDWARE MAP  (must match ubuntu_ros2/agv_motor_bridge.py)
-  Steering : BTS7960 #2  GPIO19=RPWM(right) GPIO16=LPWM(left)  active HIGH
-  Gripper  : BTS7960 #1  GPIO13=RPWM(open)  GPIO12=LPWM(close) active LOW
+  Steering : Cytron MD20A (since 2026-11-14)  GPIO19=PWM  GPIO16=DIR
+             PWM active HIGH (LOW = stopped); DIR HIGH = RIGHT, LOW = LEFT.
+             DIR is only changed while PWM is LOW.
+  Gripper  : BTS7960 #1  GPIO24=RPWM(open)  GPIO25=LPWM(close) active LOW
   Dir relay: relay IN1   GPIO5   LOW = FORWARD, HIGH = REVERSE
   BRAKE    : relay IN2   GPIO6   24 V self-opening actuator;
                                  the relay shorts its two wires
@@ -83,14 +85,15 @@ from flask import Flask, request, jsonify, Response
 
 GPIOCHIP = -1            # -1 = auto-detect the 40-pin header by label
 
-# ---- steering: BTS7960 #2 ----
-STEER_RPWM = 19          # right
-STEER_LPWM = 16          # left
-STEER_ACTIVE_LOW = False
+# ---- steering: Cytron MD20A ----
+STEER_PWM = 19           # PWM: HIGH = motor runs, LOW = stopped
+STEER_DIR = 16           # DIR: alone never moves the motor
+STEER_DIR_RIGHT_LEVEL = 1     # DIR HIGH = RIGHT (verified 2026-11-14)
+STEER_REVERSE_DEAD_S = 0.3    # motor off this long before a reversal
 
 # ---- gripper: BTS7960 #1 ----
-GRIP_RPWM = 13           # open
-GRIP_LPWM = 12           # close
+GRIP_RPWM = 24           # open
+GRIP_LPWM = 25           # close
 GRIP_ACTIVE_LOW = True
 
 # ---- drive direction: relay IN1 ----
@@ -257,6 +260,9 @@ class Hardware:
         self._steer_since = None         # when the motor last started
         self._prev_abs_err = None        # go-to runaway guard
         self._worsening = 0
+        self._steer_off_at = 0.0         # when the motor last stopped
+        self._steer_last_dir = None      # last direction it actually ran
+        self._steer_pending = None       # reversal waiting out the dead time
         self._mock_angle = 0.0
         self._mock_rate = 0.0
         self._mock_coast_until = 0.0
@@ -266,8 +272,8 @@ class Hardware:
 
         if not MOCK:
             self.h = lgpio.gpiochip_open(find_header_chip(GPIOCHIP))
-            lgpio.gpio_claim_output(self.h, STEER_RPWM, 1 if STEER_ACTIVE_LOW else 0)
-            lgpio.gpio_claim_output(self.h, STEER_LPWM, 1 if STEER_ACTIVE_LOW else 0)
+            lgpio.gpio_claim_output(self.h, STEER_PWM, 0)          # stopped
+            lgpio.gpio_claim_output(self.h, STEER_DIR, STEER_DIR_RIGHT_LEVEL)
             lgpio.gpio_claim_output(self.h, GRIP_RPWM, 1 if GRIP_ACTIVE_LOW else 0)
             lgpio.gpio_claim_output(self.h, GRIP_LPWM, 1 if GRIP_ACTIVE_LOW else 0)
             lgpio.gpio_claim_output(self.h, RELAY_DIR_PIN, FORWARD_RELAY_LEVEL)
@@ -404,14 +410,61 @@ class Hardware:
 
     # ---------- steering ----------
     def _steer_hw(self, cmd):
-        """The ONLY place the steering pins are written."""
+        """Steering command entry point. _steer_off/_steer_start are the
+        ONLY places the steering pins are written.
+        MD20A: PWM LOW first, DIR only changed while PWM is LOW, then PWM
+        HIGH. A reversal waits STEER_REVERSE_DEAD_S with the motor off;
+        tick() starts it once the dead time has passed."""
         self.action_token["steer"] += 1
-        if cmd in ("left", "right") and self.steer_state != cmd:
-            self._steer_since = time.monotonic()
-        self._pin(STEER_RPWM, cmd == "right", STEER_ACTIVE_LOW)
-        self._pin(STEER_LPWM, cmd == "left", STEER_ACTIVE_LOW)
-        self.steer_state = cmd
+        now = time.monotonic()
+        self._steer_pending = None
+        if cmd not in ("left", "right"):
+            self._steer_off(now)
+            return self.action_token["steer"]
+        if self.steer_state == cmd:
+            return self.action_token["steer"]
+        self._steer_off(now)                    # PWM LOW before any DIR change
+        if (self._steer_last_dir not in (None, cmd)
+                and now - self._steer_off_at < STEER_REVERSE_DEAD_S):
+            self._steer_pending = cmd           # tick() starts it later
+            self._steer_log(f"{cmd} deferred {STEER_REVERSE_DEAD_S}s (reversal dead time)")
+        else:
+            self._steer_start(cmd, now)
         return self.action_token["steer"]
+
+    def _steer_log(self, msg):
+        a = self.angle_deg
+        print(f"[STEER] {msg}  angle={'--' if a is None else f'{a:+.1f}'} "
+              f"rate={self.steer_rate_dps:+.0f}dps", flush=True)
+
+    def _steer_off(self, now, why="stop"):
+        self._pin(STEER_PWM, False, False)
+        if self.steer_state in ("left", "right"):
+            self._steer_off_at = now
+            self._steer_log(f"OFF ({why}) after "
+                            f"{now - (self._steer_since or now):.2f}s {self.steer_state}")
+        self.steer_state = "stop"
+
+    def _steer_start(self, cmd, now):
+        """Caller guarantees PWM is LOW (steer_state == 'stop')."""
+        right = cmd == "right"
+        self._pin(STEER_DIR, right == bool(STEER_DIR_RIGHT_LEVEL), False)
+        self._pin(STEER_PWM, True, False)
+        self._steer_log(f"ON {cmd}")
+        self._steer_since = now
+        self._steer_last_dir = cmd
+        self.steer_state = cmd
+
+    def _steer_pending_tick(self, now):
+        cmd = self._steer_pending
+        if cmd is None:
+            return
+        if self.estopped or self.steer_state != "stop":
+            self._steer_pending = None
+            return
+        if now - self._steer_off_at >= STEER_REVERSE_DEAD_S:
+            self._steer_pending = None
+            self._steer_start(cmd, now)
 
     def steer(self, cmd):
         with self.lock:
@@ -419,6 +472,7 @@ class Hardware:
                 return self.action_token["steer"]
             self.seek_target = None          # manual overrides a seek
             if cmd != "stop" and self.at_limit(cmd):
+                self._steer_log(f"REFUSED {cmd}: at limit (look-ahead)")
                 cmd = "stop"
             return self._steer_hw(cmd)
 
@@ -533,8 +587,8 @@ class Hardware:
                 self._worsening = 0
             if self._worsening >= STEER_RUNAWAY_TICKS:
                 self._seek_done("RUNAWAY — angle moved away from target. "
-                                "Flip AS5600_CCW_POSITIVE or swap "
-                                "STEER_RPWM/STEER_LPWM.")
+                                "Flip AS5600_CCW_POSITIVE or "
+                                "STEER_DIR_RIGHT_LEVEL.")
                 return
         self._prev_abs_err = abs_err
 
@@ -548,9 +602,11 @@ class Hardware:
             return
         if self.at_limit(self.steer_state):
             self.seek_target = None
+            self._steer_log(f"LIMIT reached going {self.steer_state}")
             self._steer_hw("stop")
         elif now - self._steer_since > STEER_MAX_RUN_S:
             self.seek_target = None
+            self._steer_log(f"MAX RUN {STEER_MAX_RUN_S}s backstop")
             self._steer_hw("stop")
             self.steer_fault = (f"Steering ran {STEER_MAX_RUN_S:.1f} s "
                                 f"continuously — stopped.")
@@ -695,6 +751,7 @@ class Hardware:
         with self.lock:
             now_t = time.monotonic()
             self._update_angle(a, now_t)
+            self._steer_pending_tick(now_t)
             if not self.estopped:
                 self._seek_tick(now_t)
             self._steer_guard(now_t)
@@ -1095,7 +1152,7 @@ font-family:"Courier New",monospace;letter-spacing:.08em;}
   </section>
 
   <section class="module" id="m-steer">
-    <h2>Steering <span class="tag">BTS#2 · GPIO19/16 · AS5600</span></h2>
+    <h2>Steering <span class="tag">MD20A · PWM19 DIR16 · AS5600</span></h2>
     <div class="readout" id="angleReadout">
       <span class="big" id="angle">--</span><span class="unit"> °</span>
       <div class="sub" id="angleSub">encoder</div>
@@ -1129,7 +1186,7 @@ font-family:"Courier New",monospace;letter-spacing:.08em;}
   </section>
 
   <section class="module" id="m-grip">
-    <h2>Gripper <span class="tag">BTS#1 · GPIO13/12</span></h2>
+    <h2>Gripper <span class="tag">BTS#1 · GPIO24/25</span></h2>
     <div class="hold-col">
       <button class="hold-btn" data-group="grip" data-cmd="open">⊃⊂ Open</button>
       <button class="hold-btn" data-group="grip" data-cmd="close">⊂⊃ Close</button>
@@ -1333,8 +1390,8 @@ if __name__ == "__main__":
     print("=" * 64)
     print("  PROJECT AEGIS — AGV OPERATOR CONSOLE  [REV 5]")
     print(f"  Mode          : {'MOCK (no hardware)' if MOCK else 'LIVE HARDWARE'}")
-    print(f"  Steering      : BTS#2 GPIO{STEER_RPWM}/{STEER_LPWM} "
-          f"(active {'LOW' if STEER_ACTIVE_LOW else 'HIGH'}), "
+    print(f"  Steering      : MD20A PWM=GPIO{STEER_PWM} DIR=GPIO{STEER_DIR} "
+          f"(DIR {'HIGH' if STEER_DIR_RIGHT_LEVEL else 'LOW'} = right), "
           f"limit +/-{STEER_MAX_DEG:.0f} deg, max run {STEER_MAX_RUN_S:.0f} s")
     print(f"  Gripper       : BTS#1 GPIO{GRIP_RPWM}/{GRIP_LPWM} "
           f"(active {'LOW' if GRIP_ACTIVE_LOW else 'HIGH'})")

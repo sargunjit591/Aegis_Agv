@@ -1,0 +1,27 @@
+[WARN] [1793448064.274684544] [agv_drum_pickup]: waiting for: /scan_rear, /scan, /agv/status
+[WARN] [1793448066.301802147] [agv_drum_pickup]: waiting for: /scan_rear, /agv/status
+[INFO] [1793448069.503752268] [agv_drum_pickup]: DRUM 3.777 m behind the rear lidar, +0.549 m right | diameter 0.522 m (20.5 in), fit rms 8.0 mm
+[INFO] [1793448069.504806781] [agv_drum_pickup]: gripper: stop (must be fully OPEN) | wheel +0.9 deg | relay forward
+[INFO] [1793448069.506905676] [agv_drum_pickup]: plan (ideal kinematics) to drum centre 0.457 m behind the lidar, 0.044 m left, +-15 mm:
+[INFO] [1793448069.508714729] [agv_drum_pickup]:   step  1: wheel -22 deg, reverse 0.30 m  (rem 3.32 m, ey +593 mm)
+[INFO] [1793448069.510449325] [agv_drum_pickup]:   step  2: wheel  -5 deg, reverse 0.30 m  (rem 3.06 m, ey +118 mm)
+[INFO] [1793448069.512218197] [agv_drum_pickup]:   step  3: wheel  +0 deg, reverse 0.30 m  (rem 2.76 m, ey +23 mm)
+[INFO] [1793448069.513991790] [agv_drum_pickup]:   step  4: wheel  +0 deg, reverse 0.30 m  (rem 2.46 m, ey +23 mm)
+[INFO] [1793448069.515353236] [agv_drum_pickup]:   step  5: wheel  -2 deg, reverse 0.30 m  (rem 2.16 m, ey +23 mm)
+[INFO] [1793448069.516648300] [agv_drum_pickup]:   step  6: wheel  +0 deg, reverse 0.30 m  (rem 1.86 m, ey -4 mm)
+[INFO] [1793448069.517890017] [agv_drum_pickup]:   step  7: wheel  +0 deg, reverse 0.30 m  (rem 1.56 m, ey -4 mm)
+[INFO] [1793448069.519116513] [agv_drum_pickup]:   step  8: wheel  +0 deg, reverse 0.30 m  (rem 1.26 m, ey -4 mm)
+[INFO] [1793448069.520336750] [agv_drum_pickup]:   step  9: wheel  +0 deg, reverse 0.30 m  (rem 0.96 m, ey -4 mm)
+[INFO] [1793448069.521533582] [agv_drum_pickup]:   step 10: wheel  +0 deg, reverse 0.26 m  (rem 0.66 m, ey -4 mm)
+[INFO] [1793448069.522819147] [agv_drum_pickup]:   step 11: wheel  +2 deg, reverse 0.16 m  (rem 0.40 m, ey -4 mm)
+[INFO] [1793448069.524043847] [agv_drum_pickup]:   step 12: wheel  +0 deg, reverse 0.10 m  (rem 0.24 m, ey -0 mm)
+[INFO] [1793448069.525180333] [agv_drum_pickup]:   step 13: wheel  +0 deg, reverse 0.06 m  (rem 0.14 m, ey -0 mm)
+[INFO] [1793448069.525909653] [agv_drum_pickup]:   step 14: wheel  +0 deg, reverse 0.04 m  (rem 0.09 m, ey -0 mm)
+[INFO] [1793448069.526663527] [agv_drum_pickup]:   step 15: wheel  +0 deg, reverse 0.04 m  (rem 0.05 m, ey -0 mm)
+[INFO] [1793448069.527376071] [agv_drum_pickup]:   -> grip  rem +0.006 m  ey -0 mm
+
+======================================================================
+RESULT: dry run — drum found, plan printed, no motion
+======================================================================
+terminate called without an active exception
+timeout: the monitored command dumped core

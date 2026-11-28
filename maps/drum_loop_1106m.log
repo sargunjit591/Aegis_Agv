@@ -1,0 +1,6 @@
+18:06:06 === ROUND 1/8
+18:06:16   gripper open 6 s
+18:06:18   drum 2.75 m behind, -0.159 m right of centreline
+18:06:26   reverse 0.85 m -> 0.17 m (done)
+18:06:47   pickup: front lidar: something 0.25 m from the AGV
+18:06:47 LOOP STOPPED: pickup failed: front lidar: something 0.25 m from the AGV

@@ -1,0 +1,14 @@
+start: 255 scan points | standing self-match 3 mm, -0.0 deg, inliers 99%, rms 30 mm | wheel +3.9 | rev 1.33 V | drum face 0.08829796652035098
+  0.0s  d  0.00 m  side +0.00  yaw  +0.0  wheel  +3.8  match 99%/30mm  drum 0.08822458440774757
+  0.5s  d  0.00 m  side -0.00  yaw  -0.0  wheel  +3.9  match 99%/19mm  drum 0.08897864222132684
+  1.0s  d  0.00 m  side -0.00  yaw  +0.0  wheel  +3.8  match 99%/18mm  drum 0.08822458440774757
+  1.6s  d -0.00 m  side -0.00  yaw  +0.0  wheel  +3.8  match 99%/25mm  drum 0.08813298563339174
+  2.1s  d -0.00 m  side +0.00  yaw  +0.0  wheel  +3.8  match 98%/33mm  drum 0.08813298563339174
+  2.6s  d  0.00 m  side -0.01  yaw  -0.0  wheel  +3.9  match 97%/40mm  drum 0.08761054786905745
+  3.1s  d -0.00 m  side -0.00  yaw  -0.0  wheel  +3.8  match 96%/29mm  drum 0.08813298563339174
+  3.6s  d -0.00 m  side -0.00  yaw  -0.0  wheel  +3.9  match 97%/35mm  drum 0.08829796652035098
+  4.1s  d -0.00 m  side -0.00  yaw  -0.0  wheel  +3.8  match 94%/29mm  drum 0.08829796652035098
+  4.6s  d -0.00 m  side -0.00  yaw  -0.0  wheel  +3.9  match 94%/21mm  drum 0.08747052659416829
+  5.2s  d -0.00 m  side -0.00  yaw  +0.0  wheel  +3.8  match 94%/23mm  drum 0.08835301163927657
+  5.7s  d -0.00 m  side -0.00  yaw  -0.0  wheel  +3.8  match 96%/40mm  drum 0.08822458440774757
+STOP (no progress for 6 s at -0.01 m) | travelled 0.00 m of 2.0 (side -0.00 m, yaw +0.0) | drum face 0.08897864222132684

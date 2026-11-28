@@ -1,0 +1,27 @@
+START drum 0.481 m | GPIO26 1 | push now (180 s)
+ 18.17s  fall  moved -0.242 m
+ 23.79s  RISE  moved -0.064 m
+ 23.91s  fall  moved -0.058 m
+ 28.20s  RISE  moved -0.188 m
+ 29.24s  fall  moved -0.183 m
+ 29.35s  RISE  moved -0.184 m
+ 29.44s  fall  moved -0.183 m
+ 29.52s  RISE  moved -0.183 m
+ 32.12s  fall  moved -0.188 m
+ 59.35s  RISE  moved -0.380 m
+ 66.76s  fall  moved -0.115 m
+ 67.25s  RISE  moved -0.112 m
+ 67.26s  fall  moved -0.112 m
+ 67.29s  RISE  moved -0.112 m
+ 68.08s  fall  moved -0.111 m
+ 68.75s  RISE  moved -0.112 m
+ 70.00s  fall  moved -0.111 m
+ 70.17s  RISE  moved -0.107 m
+ 72.54s  fall  moved +0.015 m
+ 74.35s  RISE  moved -0.077 m
+ 75.55s  fall  moved -0.033 m
+ 77.24s  RISE  moved -0.144 m
+ 77.44s  fall  moved -0.140 m
+ 77.80s  RISE  moved -0.137 m
+ 78.02s  fall  moved -0.151 m
+ 79.54s  RISE  moved -0.218 m

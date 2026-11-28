@@ -1,0 +1,7 @@
+[INFO] [1793961010.391303156] [sllidar_rear]: SLLidar running on ROS2 package SLLidar.ROS2 SDK Version:1.0.1, SLLIDAR SDK Version:2.1.0
+[INFO] [1793961010.905591878] [sllidar_rear]: SLLidar S/N: FA64FC8BC6E598D1B59598F979C65762
+[INFO] [1793961010.905677881] [sllidar_rear]: Firmware Ver: 1.02
+[INFO] [1793961010.905704105] [sllidar_rear]: Hardware Rev: 18
+[INFO] [1793961010.908299087] [sllidar_rear]: SLLidar health status : 0
+[INFO] [1793961010.908340051] [sllidar_rear]: SLLidar health status : OK.
+[INFO] [1793961011.150545094] [sllidar_rear]: current scan mode: DenseBoost, sample rate: 5 Khz, max_distance: 40.0 m, scan frequency:10.0 Hz, 

@@ -1,0 +1,18 @@
+======================================================================
+  AGV LEG-TURN-LEG  5 m | left 90 deg | 2 m  [gpiochip4]
+  stop <= 0.50 m ahead | coast lead 0.55 m | backstop 71 s | never reverses
+======================================================================
+[WARN] [1793437179.456997603] [agv_leg_turn_leg]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[WARN] [1793437181.483129965] [agv_leg_turn_leg]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1793437182.183250737] [agv_leg_turn_leg]: PLAN 5 m | stop | wheel +30 deg | left 90 deg (throttle off at 70, radius 1.56 m) | stop | align | 2 m | stop. coast lead 0.55 m | lidar ahead 9.30 m | wheel -6.8 deg
+[INFO] [1793437182.183885366] [agv_leg_turn_leg]: --> ALIGN0  (heading +0.0, wheel -6.8)
+[INFO] [1793437182.232766319] [agv_leg_turn_leg]: --> LEG1  (heading +0.0, wheel -6.8)
+[INFO] [1793437182.284688773] [agv_leg_turn_leg]: LEG1 d  0.00 m | lidar  9.31 | heading   +0.0 want   +0 | wheel  -6.8 -> +0
+[INFO] [1793437182.784747015] [agv_leg_turn_leg]: LEG1 d  0.07 m | lidar  9.28 | heading   -0.7 want   +0 | wheel  -6.8 -> +0
+[INFO] [1793437183.284866638] [agv_leg_turn_leg]: LEG1 d  0.22 m | lidar  9.14 | heading   -3.5 want   +0 | wheel  -6.8 -> +5
+[WARN] [1793437183.832824085] [agv_leg_turn_leg]: HALT: steering not responding while driving
+
+======================================================================
+RESULT: steering not responding while driving
+  leg 1         0.722 m   (phase cut short)
+======================================================================

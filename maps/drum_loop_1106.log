@@ -1,0 +1,5 @@
+17:12:54 === ROUND 1/10
+17:13:18   reverse 5.00 m -> 4.97 m (done)
+17:13:26   gripper open 4 s
+17:13:55   forward 4.97 m -> 3.60 m (obstacle 0.79 m in the path)
+17:13:55 LOOP STOPPED: forward stopped: obstacle 0.79 m in the path after 3.60 m

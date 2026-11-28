@@ -69,7 +69,7 @@ aegis_agv/
 │   ├── agv_imu_node.py         BNO085 → /agv/imu
 │   ├── agv_drive_turn.py       mission: drive N m, turn N° of heading
 │   ├── agv_obstacle_guard.py   demo: drive, stop for obstacle front or rear
-│   └── hall_odometry.py        BLDC hall wheel-odometry tool (untested)
+│   └── hall_odometry.py        BLDC hall wheel-odometry tool (check + calibrate verified)
 ├── rpi_os_console/           Raspberry Pi OS — the web console
 │   ├── agv_console_angle.py    Flask operator console, port 8000
 │   └── agv-console.service     systemd unit (starts the console on boot)
@@ -105,7 +105,7 @@ Front-steer **tricycle** (bicycle model). Wheelbase ≈ 0.9 m, track ≈ 0.8 m, 
 | Throttle | Waveshare AD/DA HAT, DAC8532 ch A, SPI |
 | Direction / brake | 4-ch active-LOW relay module, IN1 / IN2 |
 | Brake | 24 V **self-opening** actuator — relay shorts its wires to apply |
-| Steering | 24 V wiper motor via BTS7960 #2 |
+| Steering | 24 V wiper motor via Cytron MD20A (replaced BTS7960 #2 on 2026-11-14) |
 | Gripper | linear actuator via BTS7960 #1 |
 | Steering angle | AS5600, **1:1 on the pivot** (ratio 1.002 measured) |
 | Heading | **BNO085**, UART-RVC |
@@ -117,17 +117,18 @@ Front-steer **tricycle** (bicycle model). Wheelbase ≈ 0.9 m, track ≈ 0.8 m, 
 
 | Function | Pin | Notes |
 |---|---|---|
-| Steering RPWM (right) | GPIO19 | active **HIGH** |
-| Steering LPWM (left) | GPIO16 | active **HIGH** |
-| Gripper RPWM (**open**) | GPIO13 | active **LOW** |
-| Gripper LPWM (**close**) | GPIO12 | active **LOW** |
+| Steering MD20A PWM (pin 35) | GPIO19 | active **HIGH** = motor runs, LOW = stopped |
+| Steering MD20A DIR (pin 36) | GPIO16 | **HIGH = RIGHT**, LOW = LEFT (verified 2026-11-14); DIR alone never moves it; only change DIR with PWM LOW |
+| Gripper RPWM (**open**) | GPIO24 | active **LOW** |
+| Gripper LPWM (**close**) | GPIO25 | active **LOW** |
 | Direction relay IN1 | GPIO5 | **LOW = forward** |
 | Brake relay IN2 | GPIO6 | **LOW = applied** — polarity unverified |
 | DAC chip select | GPIO23 | SPI0 dev1, mode 1, 20 MHz |
 | AS5600 | I2C1 0x36 | GPIO2/3 |
 | BNO085 | UART0 RX GPIO15 | `/dev/ttyAMA0`, 115200 |
-| Halls A/B/C (planned) | GPIO17/27/22 | via BSS138 level shifter |
-| Free | GPIO4, 18, 20, 21, 24, 25, 26 | |
+| Halls A/B/C | GPIO17/27/22 | yellow/green/blue via BSS138 (HV = Pi 5 V, LV = 3.3 V); forward counts up |
+| Wheel rev sensor | GPIO26 (pin 37) | 24 V prox → optocoupler, HIGH on target, rear-right wheel, 1 target/rev, rolling circ 1.541 m (= 160 B/C counts, hub on rear axle) — `wheel_distance.py` fusion, `agv_drive_distance.py` — 5 m run tape-verified 5.03 m (2026-10-24) |
+| Free | GPIO4, 18, 20, 21, 24, 25 | |
 
 BTS7960 R_EN/L_EN/VCC → 3.3 V. Star ground (logic and power rails meet at one point).
 
@@ -144,6 +145,8 @@ BTS7960 R_EN/L_EN/VCC → 3.3 V. Star ground (logic and power rails meet at one 
 | AS5600 sign | **`as5600_ccw_positive = false`** (left must read positive) |
 | Lidar forward bearing | **−180°** in the raw scan |
 | BNO085 resting forward accel | +2.95 m/s² → mounted ~17° off level |
+| Hall odometry | **0.006421 m/count** (778/780/778 counts over 5.00 m, hand-pushed, 300 µs debounce) |
+| Hall odometry, missions | **0.0096315 m/count**, halls B/C only (`HallCounterBC`, 4 counts/cycle). Hall A (GPIO17) drops pulses under motor power: the 3-hall count read 0.45 m where B/C read 1.06 m (2026-10-03). 3-hall decoder is for `--check` only. |
 
 ---
 
@@ -171,7 +174,7 @@ distance and correct turn angle.
 
 **Written, untested ⚠️** — the straighten fix in `agv_drive_turn.py` (stop on zero-crossing
 or inside ±6°; bridge status raised 5→20 Hz). The previous run swung the wheel through
-centre to the far limit. **Test this first.** Also `hall_odometry.py` (halls not wired).
+centre to the far limit. **Test this first.** `agv_wheel_odom.py` (design + mock test only; hall constant now measured, not wired in).
 
 **Unusable ❌** — IMU distance (drifts as t²; never use it). Lidar yaw during rotation.
 Lidar distance in large spaces (pose drift) — wheel odometry is the fix.
@@ -228,8 +231,23 @@ single-turn seam — stop and re-home.
 2. **Bake verified values into defaults** — bridge and console: `as5600_unwrap` False,
    centre 3791, `ccw_positive` False. Port gpiochip auto-detect and the look-ahead into
    the console. Clean rewrite, then the long launch flags go away.
-3. **Hall odometry** once the BSS138 module arrives: halls → GPIO17/27/22,
-   `hall_odometry.py --check` (all 6 states), then `--calibrate --distance 5.0`.
+3. **Hall odometry** — wired and calibrated 2026-10-03 (0.006421 m/count). 3 m hand
+   cross-check: +2.992 m forward, −2.999 m reverse (replayed from raw logs after the
+   decoder fix: a 2-step ring jump counts ±2). Known quirk: one hall A (yellow) edge
+   per electrical cycle arrives late, exactly on B's falling edge, so reverse passes
+   through 111 (`invalid` > 0 in reverse is expected; `missed` must stay 0). Cause not
+   found. Every transition also bounces ±1 a few ms later when hand-pushed (cancels).
+   **Superseded 2026-10-03 evening: under sustained motor power (~0.18 m/s) hall A
+   drops pulses and the 3-hall count under-reads >2x; missions now count on B/C
+   (`HallCounterBC`). B/C distance under power is NOT yet checked against a tape.
+   Hardware fix pending: re-make the yellow tap / move it to the spare BSS138 channel.**
+   Live hand re-test passed (3 m out, 0 m back). **Verified under motor power** by the
+   user's own measurement (roam run 2026-10-03: halls +0.25 m forward, −0.16 m reverse
+   were correct; the lidar range ahead changed 0.91 m / 0.60 m and was WRONG). Never
+   judge distance travelled from lidar range. That run ended at 63 s because the AGV
+   really moved only ~0.25 m per forward leg and stopped: the fixed 1.50 V / 1.28 V
+   drive is too weak to keep it rolling. `agv_roam.py --halls on` (default) uses the
+   halls for stall / wrong-direction; `--hall-log FILE` records raw edges.
 4. **Wheel odometry node:** hall distance + AS5600 angle → bicycle model
    (`Δθ = d·tan(δ)/L`, L = 0.9 m) → `/odom` + `odom → base_link` TF, retiring the static
    identity. Restore slam_toolbox `minimum_travel_distance` ≈ 0.2 / heading ≈ 0.17.

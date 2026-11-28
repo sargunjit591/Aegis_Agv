@@ -1,0 +1,27 @@
+[WARN] [1793449898.918212987] [agv_drum_pickup]: waiting for: /scan_rear, /scan, /agv/status
+[INFO] [1793449899.883170662] [agv_drum_pickup]: DRUM 4.467 m behind the rear lidar, +0.383 m right of it = +0.273 m right of the AGV centreline | diameter 0.546 m (21.5 in), fit rms 9.4 mm
+[INFO] [1793449899.884174845] [agv_drum_pickup]: gripper: stop (must be fully OPEN) | wheel +0.1 deg | relay forward
+[INFO] [1793449899.885248075] [agv_drum_pickup]: plan (ideal kinematics) to drum centre 0.457 m behind the lidar, 0.044 m left, +-15 mm:
+[INFO] [1793449899.886598981] [agv_drum_pickup]:   step  1: wheel -10 deg, reverse 0.30 m  (rem 4.01 m, ey +317 mm)
+[INFO] [1793449899.887853570] [agv_drum_pickup]:   step  2: wheel  -2 deg, reverse 0.30 m  (rem 3.72 m, ey +70 mm)
+[INFO] [1793449899.889182429] [agv_drum_pickup]:   step  3: wheel  +0 deg, reverse 0.30 m  (rem 3.42 m, ey +25 mm)
+[INFO] [1793449899.890505344] [agv_drum_pickup]:   step  4: wheel  +0 deg, reverse 0.30 m  (rem 3.12 m, ey +25 mm)
+[INFO] [1793449899.891833610] [agv_drum_pickup]:   step  5: wheel  +0 deg, reverse 0.30 m  (rem 2.82 m, ey +25 mm)
+[INFO] [1793449899.893196400] [agv_drum_pickup]:   step  6: wheel  -2 deg, reverse 0.30 m  (rem 2.52 m, ey +25 mm)
+[INFO] [1793449899.894288420] [agv_drum_pickup]:   step  7: wheel  +0 deg, reverse 0.30 m  (rem 2.22 m, ey -6 mm)
+[INFO] [1793449899.895307671] [agv_drum_pickup]:   step  8: wheel  +0 deg, reverse 0.30 m  (rem 1.92 m, ey -6 mm)
+[INFO] [1793449899.896261706] [agv_drum_pickup]:   step  9: wheel  +0 deg, reverse 0.30 m  (rem 1.62 m, ey -6 mm)
+[INFO] [1793449899.897184196] [agv_drum_pickup]:   step 10: wheel  +0 deg, reverse 0.30 m  (rem 1.32 m, ey -6 mm)
+[INFO] [1793449899.898129105] [agv_drum_pickup]:   step 11: wheel  +0 deg, reverse 0.30 m  (rem 1.02 m, ey -6 mm)
+[INFO] [1793449899.899072162] [agv_drum_pickup]:   step 12: wheel  +0 deg, reverse 0.29 m  (rem 0.72 m, ey -6 mm)
+[INFO] [1793449899.899996670] [agv_drum_pickup]:   step 13: wheel  +2 deg, reverse 0.17 m  (rem 0.43 m, ey -6 mm)
+[INFO] [1793449899.900992744] [agv_drum_pickup]:   step 14: wheel  +2 deg, reverse 0.10 m  (rem 0.26 m, ey -2 mm)
+[INFO] [1793449899.901919604] [agv_drum_pickup]:   step 15: wheel  +0 deg, reverse 0.06 m  (rem 0.16 m, ey +0 mm)
+[INFO] [1793449899.902682820] [agv_drum_pickup]:   step 16: wheel  +0 deg, reverse 0.04 m  (rem 0.09 m, ey +0 mm)
+[INFO] [1793449899.903496870] [agv_drum_pickup]:   step 17: wheel  +0 deg, reverse 0.04 m  (rem 0.05 m, ey +0 mm)
+[INFO] [1793449899.904265251] [agv_drum_pickup]:   -> grip  rem +0.013 m  ey +0 mm
+[INFO] [1793449900.602712733] [agv_drum_pickup]: STEP 1: drum 4.466 m behind, +0.377 m right (dia 0.553) | rem +4.009 m, ey +311 mm -> move, wheel -10, reverse 0.30 m
+
+======================================================================
+RESULT: wheel reading moves only 0 deg/s while steering (expect ~12): AS5600 not following the wheel? Reads +0.1 — check the wheel by eye
+======================================================================

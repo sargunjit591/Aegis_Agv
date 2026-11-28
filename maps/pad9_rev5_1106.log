@@ -1,0 +1,19 @@
+start: 9 pads -> 0.171 m/pad, 29.2 pads for 5.0 m | GPIO26 now 1 | front 2.17 rear 5.94 m | wheel +4.0 | brake released (manual) | rev 1.33 V
+relay prime: reverse pulse 0.5 s + 2.5 s idle (relay was forward)
+  0.1s  pads 0  d 0.00 m  yaw  -0.0  wheel  +4.0  V 0.8  rear 5.95
+  0.6s  pads 1  d 0.24 m  yaw  -0.1  wheel  +4.0  V 1.33  rear 5.88
+  1.1s  pads 3  d 0.59 m  yaw  -0.4  wheel  +4.4  V 1.33  rear 5.65
+  1.6s  pads 5  d 0.89 m  yaw  -0.8  wheel  +4.1  V 1.33  rear 5.38
+  2.1s  pads 6  d 1.18 m  yaw  -1.1  wheel  +4.1  V 1.33  rear 5.11
+  2.6s  pads 8  d 1.48 m  yaw  -1.4  wheel  +4.0  V 1.33  rear 4.82
+  3.1s  pads 9  d 1.71 m  yaw  -1.8  wheel  +4.1  V 1.33  rear 4.52
+  3.6s  pads 11  d 1.99 m  yaw  -2.2  wheel  +4.0  V 1.33  rear 4.23
+  4.1s  pads 13  d 2.35 m  yaw  -2.0  wheel  +0.5  V 1.33  rear 3.93
+  4.7s  pads 15  d 2.74 m  yaw  -0.3  wheel  +0.6  V 1.33  rear 3.53
+  5.2s  pads 17  d 3.08 m  yaw  +0.8  wheel  +3.5  V 1.33  rear 3.20
+  5.7s  pads 19  d 3.31 m  yaw  +0.3  wheel  +4.0  V 1.33  rear 2.85
+  6.2s  pads 21  d 3.71 m  yaw  -0.2  wheel  +4.4  V 1.33  rear 2.54
+  6.7s  pads 23  d 4.03 m  yaw  -0.6  wheel  +4.3  V 1.33  rear 2.24
+  7.2s  pads 25  d 4.31 m  yaw  -1.0  wheel  +4.2  V 1.33  rear 1.96
+  7.7s  pads 26  d 4.62 m  yaw  -1.5  wheel  +4.3  V 1.33  rear 1.68
+STOP (done) | pads 31 = 5.31 m (incl. coast) of 5.0 | yaw(+left) -2.7 | pad gaps s [0.31, 0.29, 0.28, 0.3, 0.29, 0.33, 0.26, 0.35, 0.4, 0.28, 0.26, 0.24, 0.24, 0.24, 0.28, 0.23, 0.3, 0.33, 0.24, 0.23, 0.25, 0.28, 0.28, 0.32, 0.26, 0.35, 0.42, 0.34, 0.38, 0.53]

@@ -1,0 +1,34 @@
+======================================================================
+  AGV DRIVE DISTANCE  forward 5.000 m, never reverses  [gpiochip4]
+  rev sensor GPIO26, C 1.541 m, 160 hall counts/turn | lidar stop 0.80 m | backstop 47 s
+======================================================================
+[WARN] [1793436070.373466216] [agv_drive_distance]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[WARN] [1793436072.400246241] [agv_drive_distance]: waiting for: /scan (front lidar)
+[INFO] [1793436072.450419192] [agv_drive_distance]: PLAN forward 5.000 m (coarse stop at 3.500 m, then creep to +-0.03 m) | rev sensor off the target — start offset from halls/time | lidar ahead 7.34 m | wheel +6.4 deg | drive 1.6 V
+[INFO] [1793436072.450986649] [agv_drive_distance]: --> DRIVE
+[INFO] [1793436072.501746543] [agv_drive_distance]: DRIVE dist  0.000 m [hall] | turns 0 | lidar  7.34 | heading  +0.0 | wheel  +6.4
+[INFO] [1793436073.001855572] [agv_drive_distance]: DRIVE dist  0.116 m [hall] | turns 0 | lidar  7.27 | heading  +0.0 | wheel  +3.1
+[INFO] [1793436073.502306023] [agv_drive_distance]: DRIVE dist  0.299 m [hall] | turns 0 | lidar  7.09 | heading  +0.1 | wheel  +2.9
+[INFO] [1793436074.051254413] [agv_drive_distance]: DRIVE dist  0.501 m [hall] | turns 0 | lidar  6.87 | heading  +0.3 | wheel  +2.9
+[INFO] [1793436074.551806303] [agv_drive_distance]: DRIVE dist  0.684 m [hall] | turns 0 | lidar  6.69 | heading  +0.5 | wheel  +2.9
+[INFO] [1793436075.102230571] [agv_drive_distance]: DRIVE dist  0.886 m [hall] | turns 0 | lidar  5.85 | heading  +0.6 | wheel  +2.9
+[INFO] [1793436075.651959336] [agv_drive_distance]: DRIVE dist  1.098 m [hall] | turns 0 | lidar  5.76 | heading  +0.7 | wheel  +2.9
+[INFO] [1793436076.201998082] [agv_drive_distance]: DRIVE dist  1.291 m [hall] | turns 0 | lidar  5.64 | heading  +0.9 | wheel  +3.0
+[INFO] [1793436076.751781951] [agv_drive_distance]: DRIVE dist  1.502 m [hall] | turns 0 | lidar  5.44 | heading  +1.1 | wheel  +3.0
+[INFO] [1793436077.252224748] [agv_drive_distance]: DRIVE dist  1.676 m [hall] | turns 0 | lidar  5.26 | heading  +1.2 | wheel  +3.0
+[INFO] [1793436077.801823248] [agv_drive_distance]: DRIVE dist  1.888 m [hall] | turns 0 | lidar  5.09 | heading  +1.4 | wheel  +3.0
+[INFO] [1793436078.351793268] [agv_drive_distance]: DRIVE dist  2.080 m [hall] | turns 0 | lidar  4.88 | heading  +1.6 | wheel  +2.9
+[INFO] [1793436078.902043221] [agv_drive_distance]: DRIVE dist  2.283 m [hall] | turns 0 | lidar  4.70 | heading  +1.8 | wheel  +2.8
+[INFO] [1793436079.451943092] [agv_drive_distance]: DRIVE dist  2.485 m [hall] | turns 0 | lidar  4.47 | heading  +2.0 | wheel  +3.3
+[INFO] [1793436080.001906549] [agv_drive_distance]: DRIVE dist  2.677 m [hall] | turns 0 | lidar  4.30 | heading  +2.1 | wheel  +3.0
+[INFO] [1793436080.501961202] [agv_drive_distance]: DRIVE dist  2.860 m [hall] | turns 0 | lidar  4.12 | heading  +2.3 | wheel  +3.0
+[INFO] [1793436081.002342122] [agv_drive_distance]: DRIVE dist  3.034 m [hall] | turns 0 | lidar  3.95 | heading  +2.5 | wheel  +3.0
+[INFO] [1793436081.552089600] [agv_drive_distance]: DRIVE dist  3.294 m [hall] | turns 0 | lidar  3.68 | heading  +1.6 | wheel  -1.9
+[WARN] [1793436081.800077852] [agv_drive_distance]: HALT: no rev-sensor crossing for ~2.5 m of driving (9.3 s): stalled, or the sensor / GPIO26 is not triggering — dist  3.429 m [hall] | turns 0 | lidar  3.55 | heading  +0.7 | wheel  -2.0
+
+======================================================================
+RESULT: no rev-sensor crossing for ~2.5 m of driving (9.3 s): stalled, or the sensor / GPIO26 is not triggering — dist  3.429 m [hall] | turns 0 | lidar  3.55 | heading  +0.7 | wheel  -2.0
+  final distance  : 3.987 m  (target 5.000 m, error -1.013 m, after 4 s coast watch)
+  turns 0  crossings 0  mode hall  speed 0.270 m/s  start offset 0.000 m
+  hall counts per turn (last) None  short turns 0  hall-only 3.987 m
+======================================================================

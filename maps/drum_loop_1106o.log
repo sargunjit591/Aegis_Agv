@@ -1,0 +1,6 @@
+18:09:07 === ROUND 1/8
+18:09:19   gripper open 6 s
+18:09:24   drum 2.28 m behind, +0.001 m right of centreline
+18:09:32   reverse 0.38 m -> 0.00 m (done)
+18:09:58   pickup: wheel not moving standing: +4.1, wanted +6
+18:09:58 LOOP STOPPED: pickup failed: wheel not moving standing: +4.1, wanted +6

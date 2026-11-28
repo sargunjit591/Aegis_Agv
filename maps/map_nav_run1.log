@@ -1,0 +1,18 @@
+======================================================================
+  AGV MAP NAV  (SLAM pose, live re-planning, forward only — never reverses)
+  round (+5.30, +1.64) r 1.8 m anticlockwise, then home
+  stop <= 1.00 m ahead | re-plan: blocked path / held 4 s / off path 0.6 m | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[INFO] [1792241536.812837789] [agv_map_lap]: agv_map_nav
+[WARN] [1792241536.831776269] [agv_map_lap]: waiting for: /scan (scan merger), /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o), /map
+[WARN] [1792241538.881760307] [agv_map_lap]: waiting for: map -> base_link TF (slam_toolbox + rf2o), /map
+[INFO] [1792241539.931438130] [agv_map_lap]: START base_link (+0.19, -0.59) heading -3 deg | wheel +10.3 deg | map pose age 0.18 s | goals: col S (+5.30,-0.41), col E (+7.35,+1.64), col N (+5.30,+3.69), col W (+3.25,+1.64), home (+0.05,-0.66)
+[INFO] [1792241540.810690359] [agv_map_lap]: PLAN 16.8 m in 0.9 s via col S -> col E -> col N -> col W -> home
+[INFO] [1792241540.811281753] [agv_map_lap]: --> FOLLOW
+[WARN] [1792241540.812530046] [agv_map_lap]: HALT: scan stale
+
+RESULT: scan stale  (0 stops, 0 re-plans, 0 stall restarts)
+  end pose (+0.19, -0.59) heading -3 deg | driven 0.0 m | max off path 0.00 m

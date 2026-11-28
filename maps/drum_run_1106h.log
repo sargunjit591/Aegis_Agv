@@ -1,0 +1,16 @@
+waiting for: /scan_rear, /scan
+DRUM 0.885 m behind the rear lidar, +0.140 m right of it = +0.030 m right of the AGV centreline | diameter 0.497 m (19.6 in), fit rms 2.0 mm
+gripper: stop (must be fully OPEN) | wheel +5.9 deg | relay forward
+plan (ideal kinematics) to drum centre 0.362 m behind the lidar, -0.006 m left, +-15 mm:
+  step  1: wheel  -8 deg, reverse 0.21 m  (rem 0.52 m, ey +24 mm)
+  step  2: wheel  -2 deg, reverse 0.13 m  (rem 0.31 m, ey +3 mm)
+  step  3: wheel  +0 deg, reverse 0.08 m  (rem 0.19 m, ey +1 mm)
+  step  4: wheel  +0 deg, reverse 0.05 m  (rem 0.11 m, ey +1 mm)
+  step  5: wheel  +0 deg, reverse 0.04 m  (rem 0.07 m, ey +1 mm)
+  step  6: wheel  +0 deg, reverse 0.03 m  (rem 0.03 m, ey +1 mm)
+  -> grip  rem +0.000 m  ey +1 mm
+STEP 1: drum 0.885 m behind, +0.140 m right (dia 0.495) | rem +0.523 m, ey +24 mm -> move, wheel -7, reverse 0.21 m
+
+======================================================================
+RESULT: wheel reading moves only 0 deg/s while steering (expect ~12): AS5600 not following the wheel? Reads +5.9 — check the wheel by eye
+======================================================================

@@ -1,0 +1,61 @@
+[INFO] [1792242792.861486215] [agv_motor_bridge]:   gpiochip0: 'gpio-brcmstb@107d508500' (32 lines)
+[INFO] [1792242792.862186570] [agv_motor_bridge]:   gpiochip1: 'gpio-brcmstb@107d508520' (4 lines)
+[INFO] [1792242792.862691813] [agv_motor_bridge]:   gpiochip2: 'gpio-brcmstb@107d517c00' (15 lines)
+[INFO] [1792242792.863189630] [agv_motor_bridge]:   gpiochip3: 'gpio-brcmstb@107d517c20' (6 lines)
+[INFO] [1792242792.863681391] [agv_motor_bridge]:   gpiochip4: 'pinctrl-rp1' (54 lines)
+[INFO] [1792242792.864159264] [agv_motor_bridge]:   gpiochip5: 'cp210x' (7 lines)
+[INFO] [1792242792.864620784] [agv_motor_bridge]:   gpiochip6: 'cp210x' (7 lines)
+[INFO] [1792242792.865122694] [agv_motor_bridge]: 40-pin header = gpiochip4 (by label)
+[INFO] [1792242792.867324833] [agv_motor_bridge]: AS5600 OK — centre raw 3791, now +31.9 deg
+[WARN] [1792242792.868368171] [agv_motor_bridge]: startup wheel angle is +31.9 deg, not ~0 — straighten the wheel, or re-home via /agv/steer_home if the wheel IS straight
+[INFO] [1792242792.880857466] [agv_motor_bridge]: AGV motor bridge REV5 — steering OPEN-loop, drive fwd 1.60 V / rev 1.38 V, dir relay GPIO5 (LOW=forward), brake GPIO6 LOW=APPLIED, watchdog 0.5s
+[INFO] [1792243078.761283347] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243080.781417645] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243080.782079172] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243084.121469250] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243086.141340997] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243086.142044265] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243095.161376393] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243097.181243513] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243097.181812094] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243106.721429643] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243108.741243757] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243108.741917858] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243113.261148967] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243115.281306941] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243115.281927152] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243169.861177698] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243171.881177157] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243171.881693608] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243175.921385703] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243177.941244359] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243177.941918628] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243187.321338308] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243189.341081388] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243189.341741916] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243219.721351769] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243221.741337397] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243221.742026796] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792243224.161631496] [agv_motor_bridge]: steering limit (left) — holding at +40.9 deg (rate +100 deg/s, lead 0.12s)
+[INFO] [1792243230.661353721] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243232.681260211] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243232.681849182] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243242.121322005] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243244.141338849] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243244.141958043] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243253.321282000] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243255.341215403] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243255.341863394] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243268.622129449] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243270.641267543] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243270.641943201] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243274.121277220] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243276.141425238] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243276.142122638] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[INFO] [1792243284.721345464] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243286.741326411] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243286.741992680] [agv_motor_bridge]: brake auto-released after 2.0s limit
+[WARN] [1792243295.241485677] [agv_motor_bridge]: steering limit (right) — holding at -4.2 deg (rate -374 deg/s, lead 0.12s)
+[INFO] [1792243311.521345532] [agv_motor_bridge]: brake APPLIED
+[INFO] [1792243313.541271005] [agv_motor_bridge]: brake RELEASED
+[INFO] [1792243313.541980349] [agv_motor_bridge]: brake auto-released after 2.0s limit

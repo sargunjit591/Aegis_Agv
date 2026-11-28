@@ -1,0 +1,30 @@
+======================================================================
+  AGV DRIVE DISTANCE  forward 0.600 m, never reverses  [gpiochip4]
+  rev sensor GPIO26, C 1.541 m, 160 hall counts/turn | lidar stop 0.80 m | backstop 14 s
+======================================================================
+[WARN] [1793445750.325317920] [agv_drive_distance]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1793445751.701452460] [agv_drive_distance]: PLAN forward 0.600 m (coarse stop at -0.900 m, then creep to +-0.03 m) | rev sensor off the target — start offset from halls/time | lidar ahead 10.82 m | wheel -0.4 deg | drive 1.6 V
+[INFO] [1793445751.702261900] [agv_drive_distance]: --> DRIVE
+[INFO] [1793445751.752004594] [agv_drive_distance]: coarse stop at 0.000 m
+[INFO] [1793445751.752875689] [agv_drive_distance]: --> SETTLE
+[INFO] [1793445754.202007205] [agv_drive_distance]: 0.600 m to go — creep pulse 0.60 s
+[INFO] [1793445754.202538756] [agv_drive_distance]: --> CREEP
+[INFO] [1793445754.253121222] [agv_drive_distance]: CREEP dist  0.000 m [hall] | turns 0 | lidar 10.80 | heading  +0.0 | wheel  -0.4
+[INFO] [1793445754.552328870] [agv_drive_distance]: CREEP dist  0.039 m [hall] | turns 0 | lidar 10.81 | heading  +0.1 | wheel  -0.4
+[INFO] [1793445754.850995525] [agv_drive_distance]: --> SETTLE
+[INFO] [1793445757.302664792] [agv_drive_distance]: creep pulse 0.60 s moved 0.231 m
+[INFO] [1793445757.305148343] [agv_drive_distance]: 0.369 m to go — creep pulse 0.68 s
+[INFO] [1793445757.305984266] [agv_drive_distance]: --> CREEP
+[INFO] [1793445757.352103503] [agv_drive_distance]: CREEP dist  0.231 m [hall] | turns 0 | lidar 10.62 | heading  -1.0 | wheel  -0.3
+[INFO] [1793445757.604187676] [agv_drive_distance]: CREEP dist  0.260 m [hall] | turns 0 | lidar 10.59 | heading  -1.0 | wheel  -0.4
+[INFO] [1793445757.902308138] [agv_drive_distance]: CREEP dist  0.308 m [hall] | turns 0 | lidar 10.56 | heading  -1.1 | wheel  -0.1
+[INFO] [1793445758.001046049] [agv_drive_distance]: --> SETTLE
+[INFO] [1793445760.452081955] [agv_drive_distance]: creep pulse 0.68 s moved 0.356 m
+[WARN] [1793445760.452754077] [agv_drive_distance]: HALT: DONE at 0.588 m (target 0.600, 2 creep pulses)
+
+======================================================================
+RESULT: DONE at 0.588 m (target 0.600, 2 creep pulses)
+  final distance  : 0.588 m  (target 0.600 m, error -0.012 m, after 4 s coast watch)
+  turns 0  crossings 0  mode hall  speed 0.270 m/s  start offset 0.000 m
+  hall counts per turn (last) None  short turns 0  hall-only 0.588 m
+======================================================================

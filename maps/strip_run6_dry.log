@@ -1,0 +1,13 @@
+======================================================================
+  AGV STRIP FOLLOW  5 m beside the strip | U-turn right | 4 m  [gpiochip4]
+  cross guard 250 px | stop <= 0.50 m | backstop 95 s | never reverses
+  *** DRY RUN — teach + route check, no motion ***
+======================================================================
+[WARN] [1793444780.223284511] [agv_strip_follow]: waiting for: /scan, /agv/status, /agv/imu
+[INFO] [1793444782.172636949] [agv_strip_follow]: --> TEACH1  (heading +0.0, wheel -0.4)
+[WARN] [1793444782.921383382] [agv_strip_follow]: HALT: strip position unsteady standing still: [522. 524. 133. 133. 518. 133.  45. 133.]
+
+======================================================================
+RESULT: strip position unsteady standing still: [522. 524. 133. 133. 518. 133.  45. 133.]
+  strip sightings while driving 0 | frames processed 37
+======================================================================

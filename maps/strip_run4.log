@@ -1,0 +1,20 @@
+======================================================================
+  AGV STRIP FOLLOW  5 m beside the strip | U-turn right | 4 m  [gpiochip4]
+  cross guard 250 px | stop <= 0.50 m | backstop 101 s | never reverses
+======================================================================
+[WARN] [1793441372.860854333] [agv_strip_follow]: waiting for: /scan, /agv/status, /agv/imu
+[WARN] [1793441374.885068602] [agv_strip_follow]: waiting for: /agv/imu
+[INFO] [1793441376.234981447] [agv_strip_follow]: --> TEACH1  (heading +0.0, wheel +5.0)
+[INFO] [1793441377.635565149] [agv_strip_follow]: TEACH1: strip at x -246 px on row 505 (slope -2.36), left side
+[INFO] [1793441377.637596889] [agv_strip_follow]: route: closest lidar return 1.22 m from the centre path at (4.6, -3.9) (straight 5 m, U-turn right R 1.93 m, back)
+[INFO] [1793441377.638053872] [agv_strip_follow]: --> ALIGN0  (heading +0.0, wheel +5.0)
+[INFO] [1793441377.685874447] [agv_strip_follow]: --> LEG1  (heading +0.0, wheel +5.0)
+[INFO] [1793441377.737544714] [agv_strip_follow]: LEG1 d  0.00 | lidar  9.36 | heading   +0.0 ref  +0.0 | strip -246 lat   +0 px | wheel  +5.0 -> +0
+[INFO] [1793441378.287288986] [agv_strip_follow]: LEG1 d  0.08 | lidar  9.29 | heading   +0.2 ref  +0.2 | strip -250 lat   -7 px | wheel  +4.7 -> +0
+[INFO] [1793441378.789837018] [agv_strip_follow]: LEG1 d  0.24 | lidar  9.20 | heading   +0.8 ref  +0.6 | strip -251 lat  -18 px | wheel  +5.0 -> +0
+[WARN] [1793441379.236684204] [agv_strip_follow]: HALT: steering not responding while driving
+
+======================================================================
+RESULT: steering not responding while driving
+  strip sightings while driving 8 | frames processed 134
+======================================================================

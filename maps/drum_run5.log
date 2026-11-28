@@ -1,0 +1,26 @@
+[WARN] [1793449565.747398613] [agv_drum_pickup]: waiting for: /scan_rear, /scan
+[INFO] [1793449568.735363205] [agv_drum_pickup]: DRUM 3.800 m behind the rear lidar, +0.108 m right of it = -0.002 m right of the AGV centreline | diameter 0.491 m (19.3 in), fit rms 5.6 mm
+[INFO] [1793449568.736479919] [agv_drum_pickup]: gripper: stop (must be fully OPEN) | wheel +2.5 deg | relay reverse
+[INFO] [1793449568.737514981] [agv_drum_pickup]: plan (ideal kinematics) to drum centre 0.457 m behind the lidar, 0.044 m left, +-15 mm:
+[INFO] [1793449568.738862562] [agv_drum_pickup]:   step  1: wheel  -2 deg, reverse 0.30 m  (rem 3.34 m, ey +42 mm)
+[INFO] [1793449568.740153898] [agv_drum_pickup]:   step  2: wheel  +0 deg, reverse 0.30 m  (rem 3.04 m, ey +1 mm)
+[INFO] [1793449568.741416325] [agv_drum_pickup]:   step  3: wheel  +0 deg, reverse 0.30 m  (rem 2.74 m, ey +1 mm)
+[INFO] [1793449568.742648751] [agv_drum_pickup]:   step  4: wheel  +0 deg, reverse 0.30 m  (rem 2.44 m, ey +1 mm)
+[INFO] [1793449568.743981145] [agv_drum_pickup]:   step  5: wheel  +0 deg, reverse 0.30 m  (rem 2.14 m, ey +1 mm)
+[INFO] [1793449568.745345856] [agv_drum_pickup]:   step  6: wheel  +0 deg, reverse 0.30 m  (rem 1.84 m, ey +1 mm)
+[INFO] [1793449568.746617729] [agv_drum_pickup]:   step  7: wheel  +0 deg, reverse 0.30 m  (rem 1.54 m, ey +1 mm)
+[INFO] [1793449568.747806670] [agv_drum_pickup]:   step  8: wheel  +0 deg, reverse 0.30 m  (rem 1.24 m, ey +1 mm)
+[INFO] [1793449568.748762412] [agv_drum_pickup]:   step  9: wheel  +0 deg, reverse 0.30 m  (rem 0.94 m, ey +1 mm)
+[INFO] [1793449568.749666022] [agv_drum_pickup]:   step 10: wheel  +0 deg, reverse 0.26 m  (rem 0.64 m, ey +1 mm)
+[INFO] [1793449568.750555742] [agv_drum_pickup]:   step 11: wheel  +0 deg, reverse 0.15 m  (rem 0.39 m, ey +1 mm)
+[INFO] [1793449568.751451147] [agv_drum_pickup]:   step 12: wheel  +0 deg, reverse 0.09 m  (rem 0.23 m, ey +1 mm)
+[INFO] [1793449568.752341830] [agv_drum_pickup]:   step 13: wheel  -2 deg, reverse 0.06 m  (rem 0.14 m, ey +1 mm)
+[INFO] [1793449568.753096819] [agv_drum_pickup]:   step 14: wheel  +0 deg, reverse 0.04 m  (rem 0.08 m, ey -0 mm)
+[INFO] [1793449568.753830308] [agv_drum_pickup]:   step 15: wheel  +0 deg, reverse 0.04 m  (rem 0.04 m, ey -0 mm)
+[INFO] [1793449568.754529812] [agv_drum_pickup]:   -> grip  rem +0.003 m  ey -0 mm
+[INFO] [1793449569.208459409] [agv_drum_pickup]: STEP 1: drum 3.800 m behind, +0.109 m right (dia 0.493) | rem +3.343 m, ey +43 mm -> move, wheel -2, reverse 0.30 m
+[INFO] [1793449573.840035983] [agv_drum_pickup]:   halls 0 -> -142 (+1.368 m reversed)
+
+======================================================================
+RESULT: drum not found (0 of 6 scans) near 3.80 m behind, +0.11 m right
+======================================================================

@@ -1,0 +1,40 @@
+======================================================================
+  AGV DRIVE DISTANCE  forward 5.000 m, never reverses  [gpiochip4]
+  rev sensor GPIO26, C 1.541 m, 160 hall counts/turn | lidar stop 0.80 m | backstop 47 s
+======================================================================
+[WARN] [1792846740.029275348] [agv_drive_distance]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[WARN] [1792846742.052475181] [agv_drive_distance]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py)
+[INFO] [1792846743.002514633] [agv_drive_distance]: PLAN forward 5.000 m (coarse stop at 3.500 m, then creep to +-0.03 m) | rev sensor off the target — start offset from halls/time | lidar ahead 9.79 m | wheel +4.0 deg | drive 1.6 V
+[INFO] [1792846743.003105289] [agv_drive_distance]: --> DRIVE
+[INFO] [1792846743.054500300] [agv_drive_distance]: DRIVE dist  0.000 m [hall] | turns 0 | lidar  9.79 | heading  +0.0 | wheel  +4.0
+[INFO] [1792846743.603971566] [agv_drive_distance]: DRIVE dist  0.135 m [hall] | turns 0 | lidar  9.72 | heading  -0.1 | wheel  +0.8
+[INFO] [1792846744.104494624] [agv_drive_distance]: DRIVE dist  0.308 m [hall] | turns 0 | lidar  9.55 | heading  -0.5 | wheel  +0.9
+[INFO] [1792846744.653711723] [agv_drive_distance]: DRIVE dist  0.501 m [hall] | turns 0 | lidar  9.41 | heading  -1.0 | wheel  +0.7
+[INFO] [1792846745.154006834] [agv_drive_distance]: DRIVE dist  0.674 m [hall] | turns 0 | lidar  9.21 | heading  -1.4 | wheel  +0.6
+[INFO] [1792846745.704023700] [agv_drive_distance]: DRIVE dist  0.867 m [hall] | turns 0 | lidar  9.00 | heading  -1.8 | wheel  +0.9
+[INFO] [1792846746.254408622] [agv_drive_distance]: DRIVE dist  1.069 m [hall] | turns 0 | lidar  8.82 | heading  -2.3 | wheel  +0.7
+[INFO] [1792846746.754571576] [agv_drive_distance]: DRIVE dist  1.271 m [hall] | turns 0 | lidar  8.79 | heading  -2.6 | wheel  +1.9
+[INFO] [1792846747.303773452] [agv_drive_distance]: DRIVE dist  1.618 m [hall] | turns 0 | lidar  8.37 | heading  -1.4 | wheel  +0.6
+[INFO] [1792846747.854865334] [agv_drive_distance]: DRIVE dist  2.032 m [hall] | turns 0 | lidar  7.93 | heading  -3.0 | wheel  +4.5
+[INFO] [1792846748.405182134] [agv_drive_distance]: DRIVE dist  2.417 m [hall] | turns 1 | lidar  7.53 | heading  -2.1 | wheel  +0.6
+[INFO] [1792846748.954032672] [agv_drive_distance]: DRIVE dist  2.832 m [hall] | turns 1 | lidar  7.19 | heading  -2.4 | wheel  +5.4
+[INFO] [1792846749.503168544] [agv_drive_distance]: DRIVE dist  3.294 m [hall] | turns 1 | lidar  6.70 | heading  -2.7 | wheel  -1.4
+[INFO] [1792846749.753899678] [agv_drive_distance]: coarse stop at 3.525 m
+[INFO] [1792846749.755065029] [agv_drive_distance]: --> SETTLE
+[INFO] [1792846753.253653264] [agv_drive_distance]: 0.193 m to go — creep pulse 0.60 s
+[INFO] [1792846753.254246716] [agv_drive_distance]: --> CREEP
+[INFO] [1792846753.303781919] [agv_drive_distance]: CREEP dist  4.807 m [hall] | turns 2 | lidar  5.06 | heading  +4.9 | wheel  +6.4
+[INFO] [1792846753.554798144] [agv_drive_distance]: CREEP dist  4.865 m [hall] | turns 2 | lidar  5.07 | heading  +5.1 | wheel  +3.1
+[INFO] [1792846753.802412919] [agv_drive_distance]: --> SETTLE
+[WARN] [1792846753.952223614] [agv_drive_distance]: HALT: OVERSHOT: 5.049 m (never reverses) — dist  5.049 m [hall] | turns 2 | lidar  4.89 | heading  +3.3 | wheel  -3.3
+
+======================================================================
+RESULT: OVERSHOT: 5.049 m (never reverses) — dist  5.049 m [hall] | turns 2 | lidar  4.89 | heading  +3.3 | wheel  -3.3
+  final distance  : 5.631 m  (target 5.000 m, error +0.631 m, after 4 s coast watch)
+  turns 3  crossings 4  mode hall  speed 0.332 m/s  start offset 0.799 m
+  hall counts per turn (last) 162  short turns 0  hall-only 5.654 m
+      2.52s  first     0.809 m  counts None  [hall]
+      5.29s  cross+    2.350 m  counts 160  [hall]
+      7.25s  cross+    3.896 m  counts 159  [hall]
+     11.89s  cross+    5.422 m  counts 162  [hall]
+======================================================================

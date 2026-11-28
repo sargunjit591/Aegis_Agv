@@ -1,0 +1,26 @@
+waiting for: /scan_rear, /scan, /agv/status
+DRUM 1.486 m behind the rear lidar, +0.106 m right of it = -0.004 m right of the AGV centreline | diameter 0.480 m (18.9 in), fit rms 3.7 mm
+gripper: stop (must be fully OPEN) | wheel +6.6 deg | relay forward
+plan (ideal kinematics) to drum centre 0.362 m behind the lidar, -0.006 m left, +-15 mm:
+  step  1: wheel  +0 deg, reverse 0.30 m  (rem 1.12 m, ey -10 mm)
+  step  2: wheel  +2 deg, reverse 0.30 m  (rem 0.82 m, ey -10 mm)
+  step  3: wheel  +0 deg, reverse 0.21 m  (rem 0.52 m, ey +0 mm)
+  step  4: wheel  +0 deg, reverse 0.13 m  (rem 0.31 m, ey +0 mm)
+  step  5: wheel  +0 deg, reverse 0.08 m  (rem 0.19 m, ey +0 mm)
+  step  6: wheel  +0 deg, reverse 0.05 m  (rem 0.11 m, ey +0 mm)
+  step  7: wheel  +0 deg, reverse 0.04 m  (rem 0.07 m, ey +0 mm)
+  step  8: wheel  +0 deg, reverse 0.03 m  (rem 0.03 m, ey +0 mm)
+  -> grip  rem +0.000 m  ey +0 mm
+STEP 1: drum 1.486 m behind, +0.105 m right (dia 0.481) | rem +1.124 m, ey -11 mm -> move, wheel +0, reverse 0.30 m
+relay prime: reverse pulse + idle
+STEP 2: drum 1.486 m behind, +0.105 m right (dia 0.477) | rem +1.124 m, ey -11 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.15 s: reversed 0.000 m (lidar) / 0.010 m (halls 0 -> -1), 2.2 s incl. settle
+STEP 3: drum 1.486 m behind, +0.106 m right (dia 0.478) | rem +1.124 m, ey -10 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.21 s: reversed 0.104 m (lidar) / 0.000 m (halls -1 -> -1), 2.3 s incl. settle
+STEP 4: drum 1.382 m behind, +0.115 m right (dia 0.492) | rem +1.020 m, ey -1 mm -> move, wheel +0, reverse 0.30 m
+  pulse 0.40 s: reversed 0.500 m (lidar) / 0.000 m (halls -1 -> -1), 3.2 s incl. settle
+STEP 5: drum 0.884 m behind, +0.140 m right (dia 0.496) | rem +0.522 m, ey +24 mm -> move, wheel -8, reverse 0.21 m
+
+======================================================================
+RESULT: wheel reading moves only 0 deg/s while steering (expect ~12): AS5600 not following the wheel? Reads +5.9 — check the wheel by eye
+======================================================================

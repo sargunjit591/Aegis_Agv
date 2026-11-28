@@ -1,0 +1,15 @@
+======================================================================
+  AGV STRIP FOLLOW  5 m beside the strip | U-turn right | 4 m  [gpiochip4]
+  cross guard 250 px | stop <= 0.50 m | backstop 95 s | never reverses
+======================================================================
+[WARN] [1793441307.125971228] [agv_strip_follow]: waiting for: /scan, /agv/status, /agv/imu
+[WARN] [1793441309.153402835] [agv_strip_follow]: waiting for: /agv/status, /agv/imu
+[INFO] [1793441310.053402490] [agv_strip_follow]: --> TEACH1  (heading +0.0, wheel +5.0)
+[INFO] [1793441310.953882233] [agv_strip_follow]: TEACH1: strip at x -243 px on row 505 (slope -2.35), left side
+[INFO] [1793441310.955961163] [agv_strip_follow]: route: closest lidar return 0.47 m from the centre path at (4.6, -3.1) (straight 5 m, U-turn right R 1.56 m, back)
+[WARN] [1793441310.956535290] [agv_strip_follow]: HALT: route blocked: lidar return 0.47 m from the centre path at (4.6, -3.1) (need 0.70)
+
+======================================================================
+RESULT: route blocked: lidar return 0.47 m from the centre path at (4.6, -3.1) (need 0.70)
+  strip sightings while driving 0 | frames processed 97
+======================================================================

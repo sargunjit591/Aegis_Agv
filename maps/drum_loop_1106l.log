@@ -1,0 +1,5 @@
+18:05:18 === ROUND 1/8
+18:05:29   gripper open 6 s
+18:05:33   drum 2.75 m behind, -0.158 m right of centreline
+18:05:48   reverse 0.85 m -> 0.00 m (no pad for 4.0 s of drive (stalled, or sensor/pads))
+18:05:48 LOOP STOPPED: reverse stopped: no pad for 4.0 s of drive (stalled, or sensor/pads) after 0.00 m

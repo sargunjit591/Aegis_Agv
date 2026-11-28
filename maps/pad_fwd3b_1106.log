@@ -1,0 +1,16 @@
+start: 4 pads -> 0.385 m/pad, 7.8 pads for 3.0 m | GPIO26 now 0 | front 99.00 rear 0.83 m | wheel +6.0 | brake released (manual) | rev 1.33 V
+  0.1s  pads 0  d 0.00 m  yaw  -0.0  wheel  +6.0  V 0.8  front 99.00
+  0.6s  pads 0  d 0.00 m  yaw  +0.2  wheel  +5.7  V 1.6  front 99.00
+  1.2s  pads 1  d 0.43 m  yaw  +1.0  wheel  +5.6  V 1.6  front 99.00
+  1.7s  pads 1  d 0.58 m  yaw  +1.6  wheel  +4.9  V 1.6  front 99.00
+  2.2s  pads 2  d 0.93 m  yaw  +1.4  wheel  +1.8  V 1.6  front 99.00
+  2.7s  pads 2  d 1.16 m  yaw  +1.0  wheel  +1.8  V 1.6  front 99.00
+  3.2s  pads 2  d 1.16 m  yaw  +0.6  wheel  +1.8  V 1.6  front 99.00
+  3.8s  pads 3  d 1.30 m  yaw  +0.3  wheel  +1.9  V 1.6  front 99.00
+  4.3s  pads 3  d 1.43 m  yaw  -0.1  wheel  +2.2  V 1.6  front 99.00
+  4.8s  pads 4  d 1.73 m  yaw  -0.5  wheel  +1.7  V 1.6  front 99.00
+  5.3s  pads 4  d 1.92 m  yaw  -0.8  wheel  +3.4  V 1.6  front 99.00
+  5.8s  pads 5  d 2.08 m  yaw  -0.6  wheel  +3.9  V 1.6  front 99.00
+  6.3s  pads 6  d 2.36 m  yaw  -0.3  wheel  +3.9  V 1.6  front 99.00
+  6.8s  pads 6  d 2.59 m  yaw  -0.1  wheel  +3.8  V 1.6  front 99.00
+STOP (done) | pads 6 = 2.31 m (incl. coast) of 3.0 | yaw(+left) +0.3 | pad gaps s [0.81, 1.41, 1.03, 1.1, 0.84]

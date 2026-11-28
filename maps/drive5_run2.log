@@ -1,0 +1,40 @@
+======================================================================
+  AGV DRIVE DISTANCE  forward 5.000 m, never reverses  [gpiochip4]
+  rev sensor GPIO26, C 1.541 m, 160 hall counts/turn | lidar stop 0.80 m | backstop 47 s
+======================================================================
+[WARN] [1792843249.489703835] [agv_drive_distance]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1792843249.565940646] [agv_drive_distance]: PLAN forward 5.000 m (stop command at 4.400 m) | rev sensor ON the target — exact start | lidar ahead 10.62 m | wheel +1.4 deg | drive 1.6 V
+[INFO] [1792843249.566621102] [agv_drive_distance]: rev sensor ON the target — exact start
+[INFO] [1792843249.567128282] [agv_drive_distance]: --> DRIVE
+[INFO] [1792843249.617353853] [agv_drive_distance]: DRIVE dist  0.000 m [hall] | turns 0 | lidar 10.62 | heading  +0.0 | wheel  +1.4
+[INFO] [1792843250.166614676] [agv_drive_distance]: DRIVE dist  0.087 m [hall] | turns 0 | lidar 10.75 | heading  +0.0 | wheel  +1.4
+[INFO] [1792843250.667047587] [agv_drive_distance]: DRIVE dist  0.260 m [hall] | turns 0 | lidar 10.44 | heading  -0.2 | wheel  +1.3
+[INFO] [1792843251.217216379] [agv_drive_distance]: DRIVE dist  0.453 m [hall] | turns 0 | lidar 10.41 | heading  -0.4 | wheel  +1.2
+[INFO] [1792843251.766874626] [agv_drive_distance]: DRIVE dist  0.645 m [hall] | turns 0 | lidar 10.22 | heading  -0.7 | wheel  +1.3
+[INFO] [1792843252.316710395] [agv_drive_distance]: DRIVE dist  0.838 m [hall] | turns 0 | lidar  9.92 | heading  -0.9 | wheel  +1.3
+[INFO] [1792843252.866884986] [agv_drive_distance]: DRIVE dist  1.031 m [hall] | turns 0 | lidar  9.84 | heading  -1.2 | wheel  +1.5
+[INFO] [1792843253.416822600] [agv_drive_distance]: DRIVE dist  1.233 m [hall] | turns 0 | lidar  9.52 | heading  -1.3 | wheel  +1.6
+[INFO] [1792843253.966889652] [agv_drive_distance]: DRIVE dist  1.425 m [hall] | turns 0 | lidar  9.43 | heading  -1.5 | wheel  +1.4
+[INFO] [1792843254.466939917] [agv_drive_distance]: DRIVE dist  1.569 m [hall] | turns 1 | lidar  9.15 | heading  -1.7 | wheel  +1.2
+[INFO] [1792843254.967170975] [agv_drive_distance]: DRIVE dist  1.749 m [hall] | turns 1 | lidar  9.11 | heading  -2.0 | wheel  +1.4
+[INFO] [1792843255.517297986] [agv_drive_distance]: DRIVE dist  1.938 m [hall] | turns 1 | lidar  8.92 | heading  -2.2 | wheel  +1.4
+[INFO] [1792843256.066842221] [agv_drive_distance]: DRIVE dist  2.137 m [hall] | turns 1 | lidar  8.70 | heading  -2.4 | wheel  +1.3
+[INFO] [1792843256.566852873] [agv_drive_distance]: DRIVE dist  2.335 m [hall] | turns 1 | lidar  8.50 | heading  -2.5 | wheel  +3.4
+[INFO] [1792843257.066884522] [agv_drive_distance]: DRIVE dist  2.638 m [hall] | turns 1 | lidar  8.22 | heading  -2.2 | wheel  +1.0
+[INFO] [1792843257.617369930] [agv_drive_distance]: DRIVE dist  2.987 m [hall] | turns 1 | lidar  7.81 | heading  -2.6 | wheel  +1.3
+[INFO] [1792843258.166731658] [agv_drive_distance]: DRIVE dist  3.342 m [hall] | turns 2 | lidar  7.57 | heading  -2.0 | wheel  -0.4
+[INFO] [1792843258.716643180] [agv_drive_distance]: DRIVE dist  3.679 m [hall] | turns 2 | lidar  7.08 | heading  -3.0 | wheel  +4.3
+[INFO] [1792843259.216877987] [agv_drive_distance]: DRIVE dist  4.007 m [hall] | turns 2 | lidar  6.82 | heading  -2.2 | wheel  +2.6
+[INFO] [1792843259.767271484] [agv_drive_distance]: DRIVE dist  4.315 m [hall] | turns 2 | lidar  6.51 | heading  -2.5 | wheel  +2.6
+[WARN] [1792843259.915459201] [agv_drive_distance]: HALT: reached 4.411 m — stop commanded
+
+======================================================================
+RESULT: reached 4.411 m — stop commanded
+  final distance  : 5.592 m  (target 5.000 m, error +0.592 m, after 4 s coast watch)
+  turns 3  crossings 4  mode hall  speed 0.623 m/s  start offset 0.029 m  (started on target)
+  hall counts per turn (last) 159  short turns 0  hall-only 5.605 m
+      0.32s  first     0.029 m  counts None  [hall]
+      4.89s  cross+    1.569 m  counts 163  [hall]
+      8.24s  cross+    3.111 m  counts 160  [hall]
+     10.72s  cross+    4.652 m  counts 159  [hall]
+======================================================================

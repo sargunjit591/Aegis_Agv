@@ -1,0 +1,10 @@
+[INFO] [launch]: All log files can be found below /home/sargunjit/.ros/log/2026-10-24-18-25-59-026854-sargunjit-desktop-4229
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sllidar_node-1]: process started with pid [4263]
+[sllidar_node-1] [INFO] [1792846559.244112575] [sllidar_node]: SLLidar running on ROS2 package SLLidar.ROS2 SDK Version:1.0.1, SLLIDAR SDK Version:2.1.0
+[sllidar_node-1] [INFO] [1792846559.767516764] [sllidar_node]: SLLidar S/N: AE57E18DC2E699D6C89792F454F4416E
+[sllidar_node-1] [INFO] [1792846559.767585326] [sllidar_node]: Firmware Ver: 1.02
+[sllidar_node-1] [INFO] [1792846559.767602768] [sllidar_node]: Hardware Rev: 18
+[sllidar_node-1] [INFO] [1792846559.770153424] [sllidar_node]: SLLidar health status : 0
+[sllidar_node-1] [INFO] [1792846559.770190548] [sllidar_node]: SLLidar health status : OK.
+[sllidar_node-1] [INFO] [1792846560.046195280] [sllidar_node]: current scan mode: Standard, sample rate: 5 Khz, max_distance: 16.0 m, scan frequency:10.0 Hz, 

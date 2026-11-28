@@ -21,11 +21,12 @@ CONSOLE = ROOT / 'rpi_os_console' / 'agv_console_angle.py'
 
 # console constant -> bridge parameter, and the verified value (CLAUDE.md §4)
 SHARED = [
-    ('STEER_RPWM', 'steer_rpwm_pin', 19),
-    ('STEER_LPWM', 'steer_lpwm_pin', 16),
-    ('STEER_ACTIVE_LOW', 'steer_active_low', False),
-    ('GRIP_RPWM', 'grip_rpwm_pin', 13),
-    ('GRIP_LPWM', 'grip_lpwm_pin', 12),
+    ('STEER_PWM', 'steer_pwm_pin', 19),
+    ('STEER_DIR', 'steer_dir_pin', 16),
+    ('STEER_DIR_RIGHT_LEVEL', 'steer_dir_right_level', 1),
+    ('STEER_REVERSE_DEAD_S', 'steer_reverse_dead_s', 0.3),
+    ('GRIP_RPWM', 'grip_rpwm_pin', 24),
+    ('GRIP_LPWM', 'grip_lpwm_pin', 25),
     ('GRIP_ACTIVE_LOW', 'grip_active_low', True),
     ('RELAY_DIR_PIN', 'relay_dir_pin', 5),
     ('BRAKE_PIN', 'brake_pin', 6),
@@ -139,8 +140,8 @@ check(console['consts'].get('FORWARD_RELAY_LEVEL') == fwd_level == 0,
       f'direction relay: LOW = forward in both '
       f'(console FORWARD_RELAY_LEVEL={console["consts"].get("FORWARD_RELAY_LEVEL")}, '
       f'bridge invert_direction={params.get("invert_direction")})')
-check(params.get('drive_volts_forward') == 1.50 and params.get('drive_volts_reverse') == 1.28,
-      'bridge drive thresholds 1.50 V forward / 1.28 V reverse')
+check(params.get('drive_volts_forward') == 1.60 and params.get('drive_volts_reverse') == 1.38,
+      'bridge drive voltages 1.60 V forward / 1.38 V reverse')
 
 print('== gpiochip auto-detect ==')
 fb, fc = bridge['funcs'].get('find_header_chip'), console['funcs'].get('find_header_chip')

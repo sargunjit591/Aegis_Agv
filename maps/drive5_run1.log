@@ -1,0 +1,42 @@
+======================================================================
+  AGV DRIVE DISTANCE  forward 5.000 m, never reverses  [gpiochip4]
+  rev sensor GPIO26, C 1.541 m, 160 hall counts/turn | lidar stop 0.80 m | backstop 47 s
+======================================================================
+[WARN] [1792843124.393788252] [agv_drive_distance]: waiting for: /scan (front lidar), /agv/status (agv_motor_bridge.py), /agv/imu (agv_imu_node.py)
+[INFO] [1792843125.268476272] [agv_drive_distance]: PLAN forward 5.000 m (stop command at 4.950 m) | rev sensor off the target — start offset from halls/time | lidar ahead 9.98 m | wheel +1.6 deg | drive 1.6 V
+[INFO] [1792843125.269080121] [agv_drive_distance]: --> DRIVE
+[INFO] [1792843125.319425390] [agv_drive_distance]: DRIVE dist  0.000 m [hall] | turns 0 | lidar  9.98 | heading  +0.0 | wheel  +1.5
+[INFO] [1792843125.819528005] [agv_drive_distance]: DRIVE dist  0.067 m [hall] | turns 0 | lidar 10.00 | heading  -0.0 | wheel  +1.5
+[INFO] [1792843126.369052708] [agv_drive_distance]: DRIVE dist  0.222 m [hall] | turns 0 | lidar  9.83 | heading  -0.2 | wheel  +1.5
+[INFO] [1792843126.870676088] [agv_drive_distance]: DRIVE dist  0.376 m [hall] | turns 0 | lidar  9.67 | heading  -0.3 | wheel  +1.7
+[INFO] [1792843127.419400895] [agv_drive_distance]: DRIVE dist  0.549 m [hall] | turns 0 | lidar  9.51 | heading  -0.4 | wheel  +1.7
+[INFO] [1792843127.919644034] [agv_drive_distance]: DRIVE dist  0.703 m [hall] | turns 0 | lidar  9.29 | heading  -0.5 | wheel  +1.6
+[INFO] [1792843128.469137586] [agv_drive_distance]: DRIVE dist  0.876 m [hall] | turns 0 | lidar  9.11 | heading  -0.6 | wheel  +1.7
+[INFO] [1792843128.969315497] [agv_drive_distance]: DRIVE dist  1.050 m [hall] | turns 0 | lidar  8.95 | heading  -0.8 | wheel  +1.5
+[INFO] [1792843129.470107493] [agv_drive_distance]: DRIVE dist  1.214 m [hall] | turns 0 | lidar  8.78 | heading  -1.0 | wheel  +1.5
+[INFO] [1792843130.019397384] [agv_drive_distance]: DRIVE dist  1.397 m [hall] | turns 0 | lidar  8.62 | heading  -1.2 | wheel  +1.5
+[INFO] [1792843130.569250414] [agv_drive_distance]: DRIVE dist  1.570 m [hall] | turns 0 | lidar  8.42 | heading  -1.3 | wheel  +1.7
+[INFO] [1792843131.069338162] [agv_drive_distance]: DRIVE dist  1.743 m [hall] | turns 0 | lidar  8.25 | heading  -1.5 | wheel  +1.5
+[INFO] [1792843131.570023237] [agv_drive_distance]: DRIVE dist  1.917 m [hall] | turns 0 | lidar  8.09 | heading  -1.7 | wheel  +1.5
+[INFO] [1792843132.119395792] [agv_drive_distance]: DRIVE dist  2.090 m [hall] | turns 0 | lidar  7.93 | heading  -1.8 | wheel  +1.5
+[INFO] [1792843132.669303360] [agv_drive_distance]: DRIVE dist  2.283 m [hall] | turns 0 | lidar  7.73 | heading  -2.0 | wheel  +1.6
+[INFO] [1792843133.169508924] [agv_drive_distance]: DRIVE dist  2.437 m [hall] | turns 0 | lidar  7.56 | heading  -2.1 | wheel  +1.6
+[INFO] [1792843133.719436188] [agv_drive_distance]: DRIVE dist  2.597 m [hall] | turns 1 | lidar  7.39 | heading  -2.3 | wheel  +1.6
+[INFO] [1792843134.269416049] [agv_drive_distance]: DRIVE dist  2.787 m [hall] | turns 1 | lidar  7.20 | heading  -2.5 | wheel  +1.6
+[INFO] [1792843134.819070769] [agv_drive_distance]: DRIVE dist  3.072 m [hall] | turns 1 | lidar  6.96 | heading  -2.6 | wheel  -0.4
+[INFO] [1792843135.320013162] [agv_drive_distance]: DRIVE dist  3.482 m [hall] | turns 1 | lidar  6.58 | heading  -1.2 | wheel  +3.9
+[INFO] [1792843135.820348105] [agv_drive_distance]: DRIVE dist  3.862 m [hall] | turns 1 | lidar  6.20 | heading  -3.6 | wheel  +2.2
+[INFO] [1792843136.369333728] [agv_drive_distance]: DRIVE dist  4.292 m [hall] | turns 2 | lidar  5.69 | heading  -2.1 | wheel  +1.8
+[INFO] [1792843136.869703018] [agv_drive_distance]: DRIVE dist  4.680 m [hall] | turns 2 | lidar  5.29 | heading  -2.1 | wheel  +2.1
+[WARN] [1792843137.318446926] [agv_drive_distance]: HALT: reached 4.954 m — stop commanded
+
+======================================================================
+RESULT: reached 4.954 m — stop commanded
+  final distance  : 5.555 m  (target 5.000 m, error +0.555 m, after 4 s coast watch)
+  turns 3  crossings 4  mode hall  speed 0.374 m/s  start offset 0.932 m
+  hall counts per turn (last) 157  short turns 0  hall-only 5.557 m
+      3.30s  first     0.915 m  counts None  [hall]
+      8.00s  cross+    2.445 m  counts 162  [hall]
+     10.71s  cross+    3.980 m  counts 163  [hall]
+     14.83s  cross+    5.555 m  counts 157  [hall]
+======================================================================

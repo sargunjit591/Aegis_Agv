@@ -1,0 +1,7 @@
+# Project Aegis — stable names for the two RPLiDAR C1s.
+# Keyed on the CP2102N adapter serial, so the name follows the lidar, not the USB slot.
+# Identified 2026-10-17 by unplug test: front = bottom USB 2.0 slot, rear = top USB 2.0 slot.
+# Install: sudo cp config/99-aegis-lidar.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="d283b8d6137fef11ba8b221cedd322a4", SYMLINK+="lidar_front", GROUP="dialout", MODE="0660"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="bc4f3d907031f1118a2b925f30d20014", SYMLINK+="lidar_rear", GROUP="dialout", MODE="0660"

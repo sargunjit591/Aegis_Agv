@@ -1,0 +1,3 @@
+[INFO] [1793960702.159410664] [sllidar_rear]: SLLidar running on ROS2 package SLLidar.ROS2 SDK Version:1.0.1, SLLIDAR SDK Version:2.1.0
+[ERROR] [1793960712.351332077] [sllidar_rear]: Error, unexpected error, code: 80008004
+[ros2run]: Process exited with failure 255

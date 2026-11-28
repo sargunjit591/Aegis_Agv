@@ -1,0 +1,12 @@
+[INFO] [1793450977.296176765] [agv_motor_bridge]:   gpiochip0: 'gpio-brcmstb@107d508500' (32 lines)
+[INFO] [1793450977.296883685] [agv_motor_bridge]:   gpiochip1: 'gpio-brcmstb@107d508520' (4 lines)
+[INFO] [1793450977.297493243] [agv_motor_bridge]:   gpiochip2: 'gpio-brcmstb@107d517c00' (15 lines)
+[INFO] [1793450977.298066879] [agv_motor_bridge]:   gpiochip3: 'gpio-brcmstb@107d517c20' (6 lines)
+[INFO] [1793450977.298626534] [agv_motor_bridge]:   gpiochip4: 'pinctrl-rp1' (54 lines)
+[INFO] [1793450977.299156117] [agv_motor_bridge]:   gpiochip5: 'cp210x' (7 lines)
+[INFO] [1793450977.299673295] [agv_motor_bridge]:   gpiochip6: 'cp210x' (7 lines)
+[INFO] [1793450977.300215544] [agv_motor_bridge]: 40-pin header = gpiochip4 (by label)
+[INFO] [1793450977.302996766] [agv_motor_bridge]: AS5600 OK — centre raw 3791, now -6.5 deg
+[INFO] [1793450977.344378268] [agv_motor_bridge]: AGV motor bridge REV5 — steering OPEN-loop, drive fwd 1.60 V / rev 1.38 V / creep 1.55 V (|lin| <= 0.15), dir relay GPIO5 (LOW=forward), brake GPIO6 LOW=APPLIED, watchdog 0.5s
+[ERROR] [1793451128.584693374] [agv_motor_bridge]: wheel is -91.3 deg from centre (raw 3791). Either the centre is wrong, or the encoder sign is inverted (commanding left must make this number go POSITIVE). Re-centre with "here" on /agv/steer_home, or flip as5600_ccw_positive.
+[WARN] [1793451128.585488634] [agv_motor_bridge]: steering limit (left) — holding at -91.3 deg (rate -262 deg/s, lead 0.12s)

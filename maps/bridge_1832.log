@@ -1,0 +1,10 @@
+[INFO] [1793451739.622077994] [agv_motor_bridge]:   gpiochip0: 'gpio-brcmstb@107d508500' (32 lines)
+[INFO] [1793451739.622860330] [agv_motor_bridge]:   gpiochip1: 'gpio-brcmstb@107d508520' (4 lines)
+[INFO] [1793451739.639951949] [agv_motor_bridge]:   gpiochip2: 'gpio-brcmstb@107d517c00' (15 lines)
+[INFO] [1793451739.640749120] [agv_motor_bridge]:   gpiochip3: 'gpio-brcmstb@107d517c20' (6 lines)
+[INFO] [1793451739.641531511] [agv_motor_bridge]:   gpiochip4: 'pinctrl-rp1' (54 lines)
+[INFO] [1793451739.642323923] [agv_motor_bridge]:   gpiochip5: 'cp210x' (7 lines)
+[INFO] [1793451739.643083291] [agv_motor_bridge]:   gpiochip6: 'cp210x' (7 lines)
+[INFO] [1793451739.643885464] [agv_motor_bridge]: 40-pin header = gpiochip4 (by label)
+[INFO] [1793451739.650433400] [agv_motor_bridge]: AS5600 OK — centre raw 3791, now +1.9 deg
+[INFO] [1793451739.701600389] [agv_motor_bridge]: AGV motor bridge REV5 — steering OPEN-loop, drive fwd 1.60 V / rev 1.28 V / creep 1.55 V (|lin| <= 0.15), dir relay GPIO5 (LOW=forward), brake GPIO6 LOW=APPLIED, watchdog 0.5s

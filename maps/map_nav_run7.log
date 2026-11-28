@@ -1,0 +1,32 @@
+======================================================================
+  AGV MAP NAV  (SLAM pose, live re-planning, reverses out of dead ends)
+  round (+5.30, +1.64) r 1.8 m anticlockwise, then home
+  stop <= 0.30 m ahead | re-plan: blocked path / held 4 s / off path 0.6 m | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[INFO] [1792242960.557824859] [agv_map_lap]: agv_map_nav
+[WARN] [1792242960.572823220] [agv_map_lap]: waiting for: /scan (scan merger), /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o), /map
+[WARN] [1792242962.573180985] [agv_map_lap]: waiting for: map -> base_link TF (slam_toolbox + rf2o)
+[INFO] [1792242964.372537091] [agv_map_lap]: START base_link (+0.57, -2.07) heading -87 deg | wheel +31.9 deg | map pose age 0.19 s | goals: col S (+5.30,-0.41), col E (+7.35,+1.64), col N (+5.30,+3.69), col W (+3.25,+1.64), home (+0.57,-2.07)
+[WARN] [1792242964.822733836] [agv_map_lap]: no plan (0.4 s) to: col S, col E, col N, col W, home
+[WARN] [1792242964.823492806] [agv_map_lap]: no route yet — re-trying every 3 s for up to 60 s
+[INFO] [1792242964.823987737] [agv_map_lap]: --> PLAN
+[WARN] [1792242968.667148455] [agv_map_lap]: goal "col S" unreachable 2x — skipped
+[WARN] [1792242968.667826313] [agv_map_lap]: no plan (0.8 s) to: col E, col N, col W, home
+[WARN] [1792242969.518110318] [agv_map_lap]: ESCAPE 1/8: reverse 0.6 m, wheel -32 deg — forward route exists from there
+[INFO] [1792242969.520024595] [agv_map_lap]: --> ESC_STEER
+[WARN] [1792242969.522168190] [agv_map_lap]: PAUSE (scan stale) — stopped until it is back
+[INFO] [1792242969.522628213] [agv_map_lap]: --> PAUSE
+[INFO] [1792242969.572286555] [agv_map_lap]: data back after 0.0 s
+[INFO] [1792242969.572788227] [agv_map_lap]: --> RESUME
+[INFO] [1792242969.623003797] [agv_map_lap]: --> PLAN
+[WARN] [1792242972.502744516] [agv_map_lap]: goal "col E" unreachable 2x — skipped
+[WARN] [1792242972.503499950] [agv_map_lap]: no plan (0.6 s) to: col N, col W, home
+[WARN] [1792242977.757988842] [agv_map_lap]: HALT: user abort
+
+stop signal — stopping AGV
+
+RESULT: user abort  (0 stops, 0 re-plans, 0 stall restarts)
+  end pose (+0.57, -2.07) heading -87 deg | driven 0.0 m | max off path 0.00 m

@@ -1,0 +1,37 @@
+======================================================================
+  AGV MAP NAV  (SLAM pose, live re-planning, forward only — never reverses)
+  round (+5.30, +1.64) r 1.8 m anticlockwise, then home
+  stop <= 1.00 m ahead | re-plan: blocked path / held 4 s / off path 0.6 m | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[INFO] [1792241581.348693499] [agv_map_lap]: agv_map_nav
+[WARN] [1792241581.354030603] [agv_map_lap]: waiting for: /scan (scan merger), /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o), /map
+[INFO] [1792241582.554395727] [agv_map_lap]: START base_link (+0.19, -0.60) heading -3 deg | wheel +10.3 deg | map pose age 0.25 s | goals: col S (+5.30,-0.41), col E (+7.35,+1.64), col N (+5.30,+3.69), col W (+3.25,+1.64), home (+0.05,-0.66)
+[INFO] [1792241583.250507955] [agv_map_lap]: PLAN 17.1 m in 0.7 s via col S -> col E -> col N -> col W -> home
+[INFO] [1792241583.251173206] [agv_map_lap]: --> RESUME
+[INFO] [1792241583.303819767] [agv_map_lap]: --> FOLLOW
+[WARN] [1792241583.356104208] [agv_map_lap]: REPLAN #1 (lidar obstacle on the path 0.0 m ahead)
+[INFO] [1792241583.356829649] [agv_map_lap]: --> PLAN
+[INFO] [1792241586.282180395] [agv_map_lap]: PLAN 17.1 m in 0.7 s via col S -> col E -> col N -> col W -> home
+[INFO] [1792241586.283517083] [agv_map_lap]: --> RESUME
+[INFO] [1792241586.303554145] [agv_map_lap]: --> FOLLOW
+[WARN] [1792241586.356025638] [agv_map_lap]: REPLAN #2 (lidar obstacle on the path 0.3 m ahead)
+[INFO] [1792241586.356690963] [agv_map_lap]: --> PLAN
+[INFO] [1792241589.456065130] [agv_map_lap]: PLAN 17.1 m in 0.7 s via col S -> col E -> col N -> col W -> home
+[INFO] [1792241589.457596888] [agv_map_lap]: --> RESUME
+[INFO] [1792241589.503695481] [agv_map_lap]: --> FOLLOW
+[WARN] [1792241589.555672105] [agv_map_lap]: REPLAN #3 (lidar obstacle on the path 0.0 m ahead)
+[INFO] [1792241589.556334967] [agv_map_lap]: --> PLAN
+[INFO] [1792241593.444594521] [agv_map_lap]: PLAN 17.1 m in 0.7 s via col S -> col E -> col N -> col W -> home
+[INFO] [1792241593.445939098] [agv_map_lap]: --> RESUME
+[INFO] [1792241593.503588352] [agv_map_lap]: --> FOLLOW
+[WARN] [1792241593.556121202] [agv_map_lap]: REPLAN #4 (lidar obstacle on the path 0.0 m ahead)
+[INFO] [1792241593.557064436] [agv_map_lap]: --> PLAN
+
+stop signal — stopping AGV
+[WARN] [1792241602.688591756] [agv_map_lap]: HALT: user abort
+
+RESULT: user abort  (0 stops, 4 re-plans, 0 stall restarts)
+  end pose (+0.19, -0.59) heading -3 deg | driven 0.0 m | max off path 0.00 m

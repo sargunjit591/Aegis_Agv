@@ -1,0 +1,50 @@
+======================================================================
+  AGV MAP LAP  (SLAM pose, forward only — never reverses)
+  column (+5.30, +1.64) map | radius 1.8 m anticlockwise | exit 1.5 m | back to the start
+  stop <= 1.00 m ahead | no off-path halt | limit 300 s
+======================================================================
+  starting in 3 …
+  starting in 2 …
+  starting in 1 …
+[WARN] [1792238782.578448138] [agv_map_lap]: waiting for: /scan (scan merger), /agv/status (agv_motor_bridge.py), map -> base_link TF (slam_toolbox + rf2o), /map
+[WARN] [1792238784.602044425] [agv_map_lap]: waiting for: /scan (scan merger), map -> base_link TF (slam_toolbox + rf2o), /map
+[INFO] [1792238785.504546556] [agv_map_lap]: START base_link (+0.05, -0.66) heading -2 deg (map) | column (+5.30, +1.64) = 5.17 m ahead, 2.49 m LEFT of the front lidar
+[INFO] [1792238785.505426891] [agv_map_lap]: PLAN 18.2 m (~67 s at 0.27 m/s): radius 1.8 m round the column (anticlockwise), exit turn 1.5 m, ends facing -161 deg | first leg +6 deg off the heading | footprint clearance to the map 0.78 m (at 8.3 m along) | lidar ahead 10.19 m | wheel +13.4 deg | map pose age 0.24 s
+[INFO] [1792238785.505975934] [agv_map_lap]: --> FOLLOW
+[INFO] [1792238785.508516729] [agv_map_lap]: FOLLOW pos (+0.05, -0.66) hdg   -2 |  0.0/18.2 m along, off path 0.00 m | lidar 10.19 | wheel +13.4 -> +0
+[INFO] [1792238786.053552314] [agv_map_lap]: FOLLOW pos (+0.05, -0.66) hdg   -2 |  0.0/18.2 m along, off path 0.00 m | lidar 10.18 | wheel  +9.8 -> +10
+[INFO] [1792238786.603140723] [agv_map_lap]: FOLLOW pos (+0.16, -0.67) hdg   -2 |  0.1/18.2 m along, off path 0.01 m | lidar 10.09 | wheel  +9.5 -> +10
+[INFO] [1792238787.153003124] [agv_map_lap]: FOLLOW pos (+0.30, -0.69) hdg   -3 |  0.3/18.2 m along, off path 0.03 m | lidar  9.94 | wheel +10.0 -> +12
+[INFO] [1792238787.653817935] [agv_map_lap]: FOLLOW pos (+0.50, -0.63) hdg   -1 |  0.5/18.2 m along, off path 0.02 m | lidar  9.80 | wheel  +9.7 -> +8
+[INFO] [1792238788.155349090] [agv_map_lap]: FOLLOW pos (+0.63, -0.63) hdg   -1 |  0.6/18.2 m along, off path 0.03 m | lidar  9.66 | wheel  +9.7 -> +10
+[INFO] [1792238788.702996453] [agv_map_lap]: FOLLOW pos (+0.77, -0.65) hdg   -2 |  0.7/18.2 m along, off path 0.04 m | lidar  9.55 | wheel  +9.9 -> +12
+[INFO] [1792238789.253779086] [agv_map_lap]: FOLLOW pos (+0.87, -0.66) hdg   -3 |  0.9/18.2 m along, off path 0.05 m | lidar  9.43 | wheel +10.7 -> +14
+[INFO] [1792238789.802877551] [agv_map_lap]: FOLLOW pos (+0.98, -0.66) hdg   -2 |  0.9/18.2 m along, off path 0.06 m | lidar  9.34 | wheel +16.6 -> +14
+[INFO] [1792238790.302937936] [agv_map_lap]: FOLLOW pos (+1.08, -0.66) hdg   -2 |  1.0/18.2 m along, off path 0.08 m | lidar  9.23 | wheel +16.6 -> +14
+[INFO] [1792238790.803028733] [agv_map_lap]: FOLLOW pos (+1.18, -0.66) hdg   -1 |  1.1/18.2 m along, off path 0.09 m | lidar  9.13 | wheel +16.7 -> +14
+[INFO] [1792238791.354034609] [agv_map_lap]: FOLLOW pos (+1.28, -0.64) hdg   -1 |  1.3/18.2 m along, off path 0.09 m | lidar  9.01 | wheel +16.7 -> +14
+[INFO] [1792238791.903293766] [agv_map_lap]: FOLLOW pos (+1.41, -0.63) hdg   +0 |  1.4/18.2 m along, off path 0.10 m | lidar  8.91 | wheel +17.0 -> +14
+[INFO] [1792238792.453037288] [agv_map_lap]: FOLLOW pos (+1.51, -0.63) hdg   +1 |  1.5/18.2 m along, off path 0.12 m | lidar  8.79 | wheel +16.9 -> +14
+[INFO] [1792238792.953432569] [agv_map_lap]: FOLLOW pos (+1.61, -0.63) hdg   +1 |  1.6/18.2 m along, off path 0.13 m | lidar  8.68 | wheel +16.9 -> +14
+[INFO] [1792238793.502931794] [agv_map_lap]: FOLLOW pos (+1.74, -0.62) hdg   +1 |  1.7/18.2 m along, off path 0.14 m | lidar  8.58 | wheel +16.7 -> +14
+[INFO] [1792238794.053488725] [agv_map_lap]: FOLLOW pos (+1.84, -0.61) hdg   +2 |  1.8/18.2 m along, off path 0.14 m | lidar  8.45 | wheel +16.7 -> +14
+[INFO] [1792238794.553549384] [agv_map_lap]: FOLLOW pos (+1.95, -0.60) hdg   +2 |  1.9/18.2 m along, off path 0.15 m | lidar  8.35 | wheel +17.4 -> +14
+[INFO] [1792238795.053622025] [agv_map_lap]: FOLLOW pos (+2.03, -0.59) hdg   +3 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +10.7 -> +14
+[INFO] [1792238795.602780819] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +10.3 -> +14
+[INFO] [1792238796.102850852] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.27 | wheel +17.1 -> +14
+[INFO] [1792238796.603222715] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.27 | wheel +17.1 -> +14
+[INFO] [1792238797.152920618] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.27 | wheel +17.1 -> +14
+[INFO] [1792238797.653733354] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.27 | wheel +17.1 -> +14
+[INFO] [1792238798.203314442] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+[INFO] [1792238798.753599346] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+[INFO] [1792238799.302917085] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+[INFO] [1792238799.853618421] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.27 | wheel +17.1 -> +14
+[INFO] [1792238800.403034914] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+[INFO] [1792238800.903069951] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+[INFO] [1792238801.403144128] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+[INFO] [1792238801.953345938] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.27 | wheel +17.1 -> +14
+[INFO] [1792238802.502734016] [agv_map_lap]: FOLLOW pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+[WARN] [1792238802.552027565] [agv_map_lap]: HALT: not moving: 0.09 m in 8 s of drive — pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14
+
+RESULT: not moving: 0.09 m in 8 s of drive — pos (+2.03, -0.60) hdg   +2 |  2.0/18.2 m along, off path 0.15 m | lidar  8.28 | wheel +17.1 -> +14  (0 stops)
+  end pose (+2.03, -0.60) heading +2 deg | driven 2.1 m | max off path 0.15 m

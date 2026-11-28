@@ -1,0 +1,25 @@
+{
+ "R_agv_from_cam": [
+  [
+   0.0,
+   0.4014065940153067,
+   0.9158999652151051
+  ],
+  [
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.9158999652151051,
+   -0.4014065940153067
+  ]
+ ],
+ "height_m": 0.49,
+ "f_px": 846.5,
+ "cx": 576.0,
+ "cy": 324.0,
+ "note": "rpicam mount 2026-11-20: camera UPSIDE DOWN, facing forward, 23.7 deg down. Lens 0.49 m above floor (user-measured). Tilt from a crosswise tape line 1.90 m ahead (user-measured) at upright row 186.8. Yaw/roll assumed 0 (tape line roll ~0.1 deg).",
+ "virtual_pitch_deg": -15.0
+}

@@ -1,0 +1,11 @@
+start: 9 pads -> 0.171 m/pad, 29.2 pads for 5.0 m | GPIO26 now 1 | front 8.94 rear 0.25 m | wheel +0.3 | brake released (manual) | rev 1.33 V
+relay prime: forward pulse 0.5 s + 2.5 s idle (relay was reverse)
+  0.1s  pads 0  d 0.00 m  yaw  -0.0  wheel  +0.3  V 0.8  front 8.94
+  0.6s  pads 0  d 0.00 m  yaw  +0.0  wheel  +2.7  V 1.6  front 8.91
+  1.1s  pads 1  d 0.26 m  yaw  -0.1  wheel  +2.6  V 1.6  front 8.72
+  1.7s  pads 3  d 0.52 m  yaw  -0.2  wheel  +2.5  V 1.6  front 8.51
+  2.2s  pads 4  d 0.73 m  yaw  -0.4  wheel  +2.5  V 1.6  front 8.32
+  2.7s  pads 4  d 0.86 m  yaw  -0.6  wheel  +2.6  V 1.6  front 8.18
+  3.2s  pads 6  d 1.03 m  yaw  -0.7  wheel  +2.7  V 1.6  front 7.94
+  3.8s  pads 7  d 1.26 m  yaw  -0.8  wheel  +3.9  V 1.6  front 7.72
+STOP (drum leaving the gripper (71 rear points vs 145 at start)) | pads 10 = 1.71 m (incl. coast) of 5.0 | yaw(+left) +0.2 | pad gaps s [0.43, 0.41, 0.44, 0.64, 0.47, 0.41, 0.44, 0.44, 0.6]

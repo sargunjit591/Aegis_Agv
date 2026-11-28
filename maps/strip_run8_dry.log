@@ -1,0 +1,17 @@
+======================================================================
+  AGV STRIP FOLLOW  5 m beside the strip | U-turn right | 4 m  [gpiochip4]
+  cross guard 250 px | stop <= 0.50 m | backstop 95 s | never reverses
+  *** DRY RUN — teach + route check, no motion ***
+======================================================================
+[INFO] [1793446078.694540817] [agv_strip_follow]: camera rectified via /home/sargunjit/aegis_agv/ubuntu_ros2/cam_mount.json: virtual camera +25.1 deg yaw, upright
+[WARN] [1793446078.766455685] [agv_strip_follow]: waiting for: /scan, /agv/status, /agv/imu
+[WARN] [1793446080.816382334] [agv_strip_follow]: waiting for: /scan
+[INFO] [1793446081.666299525] [agv_strip_follow]: --> TEACH1  (heading +0.0, wheel -0.3)
+[INFO] [1793446087.021506726] [agv_strip_follow]: TEACH1: strip at x 105 px on row 505 (slope -1.69), left side
+[INFO] [1793446087.023350415] [agv_strip_follow]: route: closest lidar return 1.26 m from the centre path at (5.6, -0.1) (straight 5 m, U-turn right R 1.56 m, back)
+[WARN] [1793446087.027228620] [agv_strip_follow]: HALT: dry run — strip taught, route checked, no motion
+
+======================================================================
+RESULT: dry run — strip taught, route checked, no motion
+  strip sightings while driving 0 | frames processed 107
+======================================================================

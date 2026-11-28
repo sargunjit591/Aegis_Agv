@@ -99,7 +99,7 @@ def main():
     from std_msgs.msg import String
     from tf2_ros import TransformBroadcaster
 
-    from hall_odometry import HallCounter, find_header_chip
+    from hall_odometry import HallCounterBC, find_header_chip
 
     class WheelOdomNode(Node):
         def __init__(self):
@@ -122,7 +122,7 @@ def main():
             self.steer = None                 # rad, + = left
             self.steer_t = 0.0
             self.chip = lgpio.gpiochip_open(find_header_chip())
-            self.hall = HallCounter(self.chip, pins)
+            self.hall = HallCounterBC(self.chip, pins)
 
             self.pub = self.create_publisher(Odometry, 'odom', 10)
             self.tf = TransformBroadcaster(self)

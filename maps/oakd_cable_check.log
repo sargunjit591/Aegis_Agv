@@ -1,0 +1,25 @@
+[INFO] [launch]: All log files can be found below /home/sargunjit/.ros/log/2026-10-24-17-47-30-542958-sargunjit-desktop-5837
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [5858]
+[component_container-1] [INFO] [1792844251.435256245] [oak_container]: Load Library: /opt/ros/jazzy/lib/libdepthai_ros_driver.so
+[component_container-1] [INFO] [1792844252.204093808] [oak_container]: Found class: rclcpp_components::NodeFactoryTemplate<depthai_ros_driver::Camera>
+[component_container-1] [INFO] [1792844252.204165955] [oak_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<depthai_ros_driver::Camera>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/oak' in container '/oak_container'
+[component_container-1] [INFO] [1792844252.214794260] [oak_container]: Load Library: /opt/ros/jazzy/lib/librobot_state_publisher_node.so
+[component_container-1] [INFO] [1792844252.241551184] [oak_container]: Found class: rclcpp_components::NodeFactoryTemplate<robot_state_publisher::RobotStatePublisher>
+[component_container-1] [INFO] [1792844252.241698162] [oak_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<robot_state_publisher::RobotStatePublisher>
+[component_container-1] [INFO] [1792844252.282702238] [oak_state_publisher]: Robot initialized
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/oak_state_publisher' in container '/oak_container'
+[component_container-1] [INFO] [1792844252.289850100] [oak_container]: Load Library: /opt/ros/jazzy/lib/librectify.so
+[component_container-1] [INFO] [1792844252.300825952] [oak_container]: Found class: rclcpp_components::NodeFactoryTemplate<image_proc::RectifyNode>
+[component_container-1] [INFO] [1792844252.300906727] [oak_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<image_proc::RectifyNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/rectify_color_node' in container '/oak_container'
+[component_container-1] [INFO] [1792844253.216261121] [oak]: Starting camera.
+[component_container-1] [INFO] [1792844253.240930953] [oak]: No ip/mxid specified, connecting to the next available device.
+[component_container-1] [INFO] [1792844255.648739814] [oak]: Camera with MXID: 19443010E1D0E05900 and Name: 2.1 connected!
+[component_container-1] [INFO] [1792844255.649698158] [oak]: USB SPEED: SUPER
+[component_container-1] [INFO] [1792844255.695680136] [oak]: Device type: OAK-D-LITE
+[component_container-1] [INFO] [1792844255.697873262] [oak]: Pipeline type: RGBD
+[component_container-1] [INFO] [1792844256.147286230] [oak]: Subpixel disabled due to low bandwidth mode
+[component_container-1] [INFO] [1792844256.679732097] [oak]: Finished setting up pipeline.
+[component_container-1] [INFO] [1792844257.732669133] [oak]: Camera ready!
