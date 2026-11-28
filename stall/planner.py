@@ -26,6 +26,8 @@ def plan_home(st: StallState):
             return ['steer_straight', *PARK_SEQ]
         return ['steer_straight', 'fwd_empty', *PARK_SEQ]
     if pose == 'ARC_OUT':
+        if drum == 'GRIPPED':
+            return ['steer_left', 'arc_out', 'steer_straight', 'return', *tail]
         return ['steer_left', 'arc_out', 'steer_straight', *PARK_SEQ]
     if pose == 'ARC_IN':
         return ['steer_left', 'arc_in', 'steer_straight', 'home_check']

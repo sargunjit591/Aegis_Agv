@@ -20,8 +20,9 @@ ROWS = [
     *[(p, d, ['steer_straight', 'fwd_empty', *PARK_SEQ])
       for p in ('LANE', 'LANE_EAST') for d in ('AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
     *[('LANE_WEST', d, ['steer_straight', *PARK_SEQ]) for d in ('AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
+    ('ARC_OUT', 'GRIPPED', ['steer_left', 'arc_out', 'steer_straight', 'return', *GRIP_TAIL]),
     *[('ARC_OUT', d, ['steer_left', 'arc_out', 'steer_straight', *PARK_SEQ])
-      for d in ('GRIPPED', 'AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
+      for d in ('AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
     *[('ARC_IN', d, ['steer_left', 'arc_in', 'steer_straight', 'home_check'])
       for d in ('GRIPPED', 'AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
     *[('UNKNOWN', d, None) for d in ('GRIPPED', 'AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
