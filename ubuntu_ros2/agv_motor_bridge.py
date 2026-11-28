@@ -6,16 +6,20 @@ PROJECT AEGIS — AGV MOTOR BRIDGE (ROS2 node)  [REV 5]
 Subscribes /cmd_vel and drives the AGV.
 
   linear.x  -> direction relay + drive throttle (fixed voltages)
-  angular.z -> steering motor (BTS7960 #2)
+  angular.z -> steering motor (Cytron MD20A; BTS7960 #2 legacy mode)
 
 HARDWARE MAP  (must match rpi_os_console/agv_console_angle.py)
-  Steering : BTS7960 #2  GPIO19=RPWM(right) GPIO16=LPWM(left)  active HIGH
-  Gripper  : BTS7960 #1  GPIO13=RPWM(open)  GPIO12=LPWM(close) active LOW
+  Steering : Cytron MD20A (since 2026-11-14)  GPIO19=PWM  GPIO16=DIR
+             active HIGH, no enable. PWM LOW = motor stopped; DIR alone
+             never moves it. DIR is only changed while PWM is LOW.
+             (steer_driver:=bts7960 restores the old BTS7960 #2 wiring:
+              GPIO19=RPWM(right) GPIO16=LPWM(left))
+  Gripper  : BTS7960 #1  GPIO24=RPWM(open)  GPIO25=LPWM(close) active LOW
   Dir relay: relay IN1   GPIO5    LOW = FORWARD, HIGH = REVERSE
   BRAKE    : relay IN2   GPIO6    24 V self-opening actuator;
                                   the relay shorts its two wires
   Throttle : Waveshare HAT DAC0, SPI(0,1) mode 1, CS=GPIO23
-             0.80 V idle | 1.50 V forward | 1.28 V reverse | 4.20 V max
+             0.80 V idle | 1.60 V forward | 1.38 V reverse | 4.20 V max
   Steering feedback : AS5600, I2C bus 1 @ 0x36, 1:1 on the steering
              pivot, single-turn, centre raw 3791, LEFT reads POSITIVE
 
@@ -80,7 +84,7 @@ import time
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
-from std_msgs.msg import Bool, String
+from std_msgs.msg import Bool, Float32, String
 
 try:
     import lgpio
@@ -101,15 +105,23 @@ PARAMS = {
     # ---- chip ----
     'gpiochip': -1,                 # -1 = auto-detect by label
 
-    # ---- steering (BTS7960 #2) ----
-    'steer_rpwm_pin': 19,           # right
-    'steer_lpwm_pin': 16,           # left
+    # ---- steering ----
+    'steer_driver': 'md20a',        # 'md20a' (PWM+DIR) or 'bts7960' (RPWM/LPWM)
+    'steer_pwm_pin': 19,            # MD20A PWM  (HIGH = run)
+    'steer_dir_pin': 16,            # MD20A DIR
+    'steer_dir_right_level': 1,     # DIR level that steers RIGHT (verify!)
+    'steer_rpwm_pin': 19,           # BTS7960 only: right
+    'steer_lpwm_pin': 16,           # BTS7960 only: left
     'steer_active_low': False,
     'invert_steering': False,
+    'steer_soft_start_s': 0.3,      # ramp PWM from steer_soft_start_duty to 100%
+    'steer_soft_start_duty': 30.0,  # % at switch-on
+    'steer_soft_start_hz': 500.0,   # software PWM frequency during the ramp
+    'steer_reverse_dead_s': 0.3,    # motor off this long before a reversal
 
     # ---- gripper (BTS7960 #1) ----
-    'grip_rpwm_pin': 13,            # open
-    'grip_lpwm_pin': 12,            # close
+    'grip_rpwm_pin': 24,            # open
+    'grip_lpwm_pin': 25,            # close
     'grip_active_low': True,
     'gripper_max_run_s': 8.0,
 
@@ -120,8 +132,12 @@ PARAMS = {
     'dac_vref': 5.0,
     'throttle_idle_v': 0.80,
     'throttle_max_v': 4.20,
-    'drive_volts_forward': 1.50,    # measured start threshold
-    'drive_volts_reverse': 1.28,    # measured start threshold
+    'drive_volts_forward': 1.60,    # start threshold measured 1.50; did not start 2026-10-03
+    'drive_volts_reverse_live_max': 1.45,  # cap for live /agv/drive_volts_reverse
+    'drive_volts_reverse': 1.38,    # start threshold measured 1.28; raised 2026-10-03
+    'drive_volts_creep': 1.55,      # forward only, when 0 < linear.x <= creep_linear_max
+                                    # (fixed-speed mode); never above drive_volts_forward
+    'creep_linear_max': 0.15,       # m/s band that selects the creep voltage
     'fixed_speed': True,            # False = proportional (Nav2 will want it)
     'max_linear_mps': 1.0,
     'linear_deadband': 0.02,
@@ -228,9 +244,25 @@ class AGVMotorBridge(Node):
             self.declare_parameter(name, default)
 
         g = lambda n: self.get_parameter(n).value
-        self.STEER_R, self.STEER_L = g('steer_rpwm_pin'), g('steer_lpwm_pin')
-        self.STEER_AL = bool(g('steer_active_low'))
+        self.STEER_DRV = str(g('steer_driver')).strip().lower()
+        if self.STEER_DRV not in ('md20a', 'bts7960'):
+            raise ValueError(f'steer_driver must be md20a or bts7960, '
+                             f'got {self.STEER_DRV!r}')
+        self.MD20A = self.STEER_DRV == 'md20a'
+        if self.MD20A:
+            self.STEER_PWM = int(g('steer_pwm_pin'))
+            self.STEER_DIR = int(g('steer_dir_pin'))
+            self.DIR_RIGHT = 1 if int(g('steer_dir_right_level')) else 0
+            # both directions switch the same PWM pin; DIR picks the way
+            self.STEER_R = self.STEER_L = self.STEER_PWM
+        else:
+            self.STEER_R, self.STEER_L = g('steer_rpwm_pin'), g('steer_lpwm_pin')
+        self.STEER_AL = bool(g('steer_active_low')) and not self.MD20A  # MD20A: HIGH = run
         self.INV_STEER = bool(g('invert_steering'))
+        self.SS_T = float(g('steer_soft_start_s'))
+        self.SS_D0 = float(g('steer_soft_start_duty'))
+        self.SS_HZ = float(g('steer_soft_start_hz'))
+        self.STEER_DEAD = float(g('steer_reverse_dead_s'))
         self.GRIP_R, self.GRIP_L = g('grip_rpwm_pin'), g('grip_lpwm_pin')
         self.GRIP_AL = bool(g('grip_active_low'))
         self.GRIP_MAX_S = float(g('gripper_max_run_s'))
@@ -242,6 +274,9 @@ class AGVMotorBridge(Node):
         self.V_MAX = float(g('throttle_max_v'))
         self.DRIVE_FWD = max(self.V_IDLE, min(self.V_MAX, float(g('drive_volts_forward'))))
         self.DRIVE_REV = max(self.V_IDLE, min(self.V_MAX, float(g('drive_volts_reverse'))))
+        self.DRIVE_REV_LIVE_MAX = min(self.V_MAX, float(g('drive_volts_reverse_live_max')))
+        self.DRIVE_CREEP = max(self.V_IDLE, min(self.DRIVE_FWD, float(g('drive_volts_creep'))))
+        self.CREEP_LIN = float(g('creep_linear_max'))
         self.FIXED = bool(g('fixed_speed'))
         self.MAX_LIN = float(g('max_linear_mps'))
         self.LIN_DB = float(g('linear_deadband'))
@@ -277,6 +312,10 @@ class AGVMotorBridge(Node):
         self.direction = 'forward'
         self.want_dir = 'forward'
         self.steer_state = 'stop'
+        self._ss_on_at = None           # when the current steer pulse started
+        self._ss_full = False           # ramp finished, pin held fully on
+        self._ss_off_at = -1e9          # when the motor last switched off
+        self._ss_last_dir = None        # direction it was running before that
         self.grip_state = 'stop'
         self.grip_started = 0.0
         self.steer_angle = None         # radians, + = left, None = no encoder
@@ -340,6 +379,8 @@ class AGVMotorBridge(Node):
         self.create_subscription(String, 'agv/gripper_cmd', self.on_gripper, 10)
         self.create_subscription(String, 'agv/brake', self.on_brake_cmd, 10)
         self.create_subscription(String, 'agv/steer_home', self.on_home_cmd, 10)
+        self.create_subscription(Float32, 'agv/drive_volts_reverse',
+                                 self.on_drive_volts_reverse, 10)
         self.status_pub = self.create_publisher(String, 'agv/status', 10)
         self.create_timer(1.0 / self.RATE, self.control_tick)
         # 20 Hz, not 5: the steering moves ~100 deg/s, so at 5 Hz a consumer
@@ -347,21 +388,29 @@ class AGVMotorBridge(Node):
         self.create_timer(0.05, self.publish_status)
 
         mode = 'CLOSED-loop' if self.CLOSED_LOOP else 'OPEN-loop'
-        spd = (f'fwd {self.DRIVE_FWD:.2f} V / rev {self.DRIVE_REV:.2f} V'
+        spd = (f'fwd {self.DRIVE_FWD:.2f} V / rev {self.DRIVE_REV:.2f} V / '
+               f'creep {self.DRIVE_CREEP:.2f} V (|lin| <= {self.CREEP_LIN:.2f})'
                if self.FIXED else f'proportional to {self.V_MAX:.2f} V')
         fwd = 'HIGH' if self.INV_DIR else 'LOW'
         brk = (f'GPIO{self.BRAKE_PIN} {"LOW" if self.BRAKE_ON == 0 else "HIGH"}=APPLIED'
                if self.BRAKE_EN else 'DISABLED')
+        drv = (f'MD20A PWM=GPIO{self.STEER_PWM} DIR=GPIO{self.STEER_DIR} '
+               f'(DIR {self.DIR_RIGHT}=right)' if self.MD20A else
+               f'BTS7960 R=GPIO{self.STEER_R} L=GPIO{self.STEER_L}')
         self.get_logger().info(
-            f'AGV motor bridge REV5 — steering {mode}, drive {spd}, '
+            f'AGV motor bridge REV5 — steering {mode} [{drv}], drive {spd}, '
             f'dir relay GPIO{self.RELAY} ({fwd}=forward), brake {brk}, '
             f'watchdog {self.WDT}s' + (' [MOCK]' if MOCK else ''))
 
     # ================= hardware =================
     def _claim_all(self):
         rest_s = 1 if self.STEER_AL else 0
-        lgpio.gpio_claim_output(self.h, self.STEER_R, rest_s)
-        lgpio.gpio_claim_output(self.h, self.STEER_L, rest_s)
+        if self.MD20A:
+            lgpio.gpio_claim_output(self.h, self.STEER_PWM, 0)   # stopped
+            lgpio.gpio_claim_output(self.h, self.STEER_DIR, self.DIR_RIGHT)
+        else:
+            lgpio.gpio_claim_output(self.h, self.STEER_R, rest_s)
+            lgpio.gpio_claim_output(self.h, self.STEER_L, rest_s)
         rest_g = 1 if self.GRIP_AL else 0
         lgpio.gpio_claim_output(self.h, self.GRIP_R, rest_g)
         lgpio.gpio_claim_output(self.h, self.GRIP_L, rest_g)
@@ -419,12 +468,71 @@ class AGVMotorBridge(Node):
             self.brake_engaged_at = None
         self.get_logger().info(f'brake {"APPLIED" if engage else "RELEASED"}')
 
+    def _steer_pwm(self, pin, duty):
+        """duty None = stop PWM; else software PWM at duty % (active level)."""
+        if MOCK:
+            print(f'[MOCK] GPIO{pin} pwm {duty}')
+            return
+        if duty is None:
+            lgpio.tx_pwm(self.h, pin, 0, 0)
+        else:
+            d = (100.0 - duty) if self.STEER_AL else duty
+            lgpio.tx_pwm(self.h, pin, self.SS_HZ, d)
+
+    def _steer_off(self, now):
+        if self.steer_state in ('left', 'right'):
+            self._ss_last_dir = self.steer_state
+            self._ss_off_at = now
+            if not self._ss_full:
+                self._steer_pwm(self.STEER_R if self.steer_state == 'right'
+                                else self.STEER_L, None)
+        self._pin(self.STEER_R, False, self.STEER_AL)
+        if self.STEER_L != self.STEER_R:
+            self._pin(self.STEER_L, False, self.STEER_AL)
+        self._ss_on_at, self._ss_full = None, False
+        self.steer_state = 'stop'
+
     def _steer_hw(self, cmd):
+        """Called every tick. Soft start: PWM ramps SS_D0 -> 100 % over SS_T
+        on each switch-on (limits the inrush that latched BTS7960 #2).
+        Reversals pass through STEER_DEAD seconds of motor-off."""
         if self.INV_STEER and cmd in ('left', 'right'):
             cmd = 'left' if cmd == 'right' else 'right'
-        self._pin(self.STEER_R, cmd == 'right', self.STEER_AL)
-        self._pin(self.STEER_L, cmd == 'left', self.STEER_AL)
-        self.steer_state = cmd
+        now = time.monotonic()
+        if cmd not in ('left', 'right'):
+            self._steer_off(now)
+            return
+        if self.steer_state not in ('stop', cmd):      # direct reversal
+            self._steer_off(now)
+            return
+        pin = self.STEER_R if cmd == 'right' else self.STEER_L
+        if self.steer_state == 'stop':
+            if (self._ss_last_dir not in (None, cmd)
+                    and now - self._ss_off_at < self.STEER_DEAD):
+                return                                  # dead time, stay off
+            if self.MD20A:
+                # PWM is LOW here (state 'stop'), so changing DIR is safe
+                lvl = self.DIR_RIGHT if cmd == 'right' else 1 - self.DIR_RIGHT
+                if MOCK:
+                    print(f'[MOCK] GPIO{self.STEER_DIR} (steer dir) -> {lvl} ({cmd})')
+                else:
+                    lgpio.gpio_write(self.h, self.STEER_DIR, lvl)
+            self.steer_state, self._ss_on_at, self._ss_full = cmd, now, False
+            if self.SS_T <= 0.0:
+                self._ss_full = True
+                self._pin(pin, True, self.STEER_AL)
+            else:
+                self._steer_pwm(pin, self.SS_D0)
+            return
+        if self._ss_full:
+            return
+        frac = (now - self._ss_on_at) / self.SS_T
+        if frac >= 1.0:
+            self._steer_pwm(pin, None)
+            self._pin(pin, True, self.STEER_AL)
+            self._ss_full = True
+        else:
+            self._steer_pwm(pin, self.SS_D0 + (100.0 - self.SS_D0) * frac)
 
     def _grip_hw(self, cmd):
         self._pin(self.GRIP_R, cmd == 'open', self.GRIP_AL)
@@ -528,6 +636,17 @@ class AGVMotorBridge(Node):
                 self.brake_override = True
             self._brake(self.brake_override)
 
+    def on_drive_volts_reverse(self, msg: Float32):
+        """Live reverse throttle voltage (smooth approach: kick, then hold)."""
+        v = float(msg.data)
+        if not math.isfinite(v):
+            return
+        v = max(self.V_IDLE, min(self.DRIVE_REV_LIVE_MAX, v))
+        with self.lock:
+            if abs(v - self.DRIVE_REV) >= 0.005:
+                self.DRIVE_REV = v
+                self.get_logger().info(f'reverse drive volts -> {v:.3f} V')
+
     def on_home_cmd(self, msg: String):
         if msg.data.strip().lower() in ('here', 'home', 'zero'):
             self.home_steering()
@@ -596,8 +715,12 @@ class AGVMotorBridge(Node):
             if not moving or not released_long_enough:
                 desired_v = self.V_IDLE
             elif self.FIXED:
-                desired_v = (self.DRIVE_REV if self.want_dir == 'reverse'
-                             else self.DRIVE_FWD)
+                if self.want_dir == 'reverse':
+                    desired_v = self.DRIVE_REV
+                elif abs(lin) <= self.CREEP_LIN:
+                    desired_v = self.DRIVE_CREEP     # short gentle forward pushes
+                else:
+                    desired_v = self.DRIVE_FWD
             else:
                 frac = min(abs(lin) / self.MAX_LIN, 1.0)
                 desired_v = self.V_IDLE + frac * (self.V_MAX - self.V_IDLE)
@@ -777,6 +900,7 @@ class AGVMotorBridge(Node):
                 'target_v': round(self.target_v, 2),
                 'drive_v_forward': round(self.DRIVE_FWD, 2),
                 'drive_v_reverse': round(self.DRIVE_REV, 2),
+                'drive_v_creep': round(self.DRIVE_CREEP, 2),
                 'brake': 'applied' if self.brake_engaged else 'released',
                 'brake_mode': 'auto' if self.brake_override is None else 'manual',
                 'brake_max_engage_s': self.BRAKE_MAX_S,
