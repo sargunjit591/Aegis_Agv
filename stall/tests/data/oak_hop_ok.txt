@@ -1,0 +1,4 @@
+start: tape row None | stop-row 1200 | wheel +5.1 | dir forward | drum pts 166
+  9.1s tape row 1063 (max 1063) yaw +0.9 wheel +6.0 V 1.28 drum 165 pads 14
+STOP (tape at row 1203 (bottom of view)) | pads 16 = 3.08 m | tape row now None | yaw(+left) +0.6
+RESULT ok

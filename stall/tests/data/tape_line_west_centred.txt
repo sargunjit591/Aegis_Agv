@@ -1,0 +1,1 @@
+line: 1435 px, dir +89.5 deg vs forward, perp dist 0.828 m, x 0.80..0.86, y -0.66..+0.64

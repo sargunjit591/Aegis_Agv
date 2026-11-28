@@ -1,0 +1,2 @@
+STOP (pad backstop 2 pads = 0.39 m) | pads 4 = 0.77 m | tape row now None | yaw(+left) +0.7
+RESULT fail: pad backstop 2 pads = 0.39 m

@@ -1,0 +1,3 @@
+ 11.6s landmark 0.73 m (6511 px) yaw +0.3 wheel +6.0 V 1.55 drum 6
+STOP (landmark lost at 0.65 m (under the near edge) = reached) | landmark now 0.59 m | yaw(+left) +0.7
+RESULT ok

@@ -1,0 +1,3 @@
+ 10.9s yaw -76.4 wheel +46.7 V 1.28 front 1.61 | line 0.793 dir +62.6 FRclear 0.730 (age 0.4)
+STOP (yaw right +78.1 reached) | yaw(+left) -87.3 | wheel +45.4
+top line after: 1.326 m from lens, dir +88.1, FR corner clear 1.414

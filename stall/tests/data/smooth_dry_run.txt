@@ -1,0 +1,2 @@
+16:43:55 DRUM 0.353 m behind lidar, -0.000 m right of centreline | rem -0.009 m, ey -6 mm -> grip wheel +0 (target reading +4.5) | wheel now -4.4 | grip stop relay reverse brake released
+16:43:55 dry run: no motion

@@ -1,0 +1,3 @@
+start: landmark none (0 px) | target 0.55 | wheel +3.9 | dir forward | drum pts 6
+STOP (landmark never seen in 15 s) | landmark now none | yaw(+left) +0.1
+RESULT fail: landmark never seen in 15 s

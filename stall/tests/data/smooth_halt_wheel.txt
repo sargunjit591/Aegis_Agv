@@ -1,0 +1,4 @@
+16:43:20 DRUM 3.486 m behind lidar, -0.151 m right of centreline | rem 3.124 m, ey -157 mm -> move wheel +6 (target reading +10.5) | wheel now +6.0 | grip stop relay forward brake released
+============================================================
+RESULT: HALT: wheel angle -26.7
+============================================================

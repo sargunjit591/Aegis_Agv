@@ -1,0 +1,5 @@
+start: landmark none (0 px) | target 0.55 | wheel +3.9 | dir forward | drum pts 165
+ 11.8s landmark 0.81 m (6243 px) yaw -0.4 wheel +5.2 V 1.55 drum 165
+ 12.3s landmark 0.67 m (8327 px) yaw -0.4 wheel +5.2 V 1.55 drum 166
+STOP (landmark 0.59 m reached) | landmark now 0.59 m | yaw(+left) -0.3
+RESULT ok
