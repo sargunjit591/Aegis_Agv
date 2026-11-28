@@ -161,3 +161,13 @@ def test_mask_length_validated():
     import pytest
     with pytest.raises(ValueError):
         I.front_intrusion(np.zeros(6), np.full(6, 0.5), [0.3] * 359, None, False)
+
+
+def test_record_mask_only_near_returns_are_structure():
+    scan = (np.array([0.0, 40.0]), np.array([3.0, 0.45]))
+    m = I.record_mask([scan])
+    assert m[0] == float("inf")
+    assert abs(m[40] - 0.50) < 1e-9
+    a = np.zeros(6)
+    r = np.full(6, 0.8)
+    assert I.front_intrusion(a, r, m, None, False) == 6

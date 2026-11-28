@@ -27,16 +27,17 @@ def _bins(angles_deg):
     return np.mod(np.rint(np.asarray(angles_deg, dtype=np.float64)).astype(int), 360)
 
 
-def record_mask(scans):
+def record_mask(scans, max_structure_m=0.70):
     """Per-1-degree-bin minimum range over the scans, plus a 0.05 m tolerance
     (a point at or nearer than the mask is own structure, so the margin must be
     added or the structure itself would count as foreign). 360 entries, inf
-    where no valid return (inf = no structure there)."""
+    where no return <= max_structure_m (only near returns are own
+    structure; far walls must not mask visitors; inf = no structure there)."""
     m = np.full(360, np.inf)
     for angles, ranges in scans:
         a = np.asarray(angles, dtype=np.float64)
         r = np.asarray(ranges, dtype=np.float64)
-        ok = np.isfinite(r) & (r > 0.0)
+        ok = np.isfinite(r) & (r > 0.0) & (r <= max_structure_m)
         np.minimum.at(m, _bins(a[ok]), r[ok])
     m = m + MASK_MARGIN_M  # inf stays inf
     return [float(v) for v in m]
