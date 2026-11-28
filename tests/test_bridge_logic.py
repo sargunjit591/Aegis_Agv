@@ -73,6 +73,7 @@ Vec = msg_class(x=0.0, y=0.0, z=0.0)
 Twist = msg_class(linear=Vec, angular=Vec)
 Bool = msg_class(data=False)
 String = msg_class(data='')
+Float32 = msg_class(data=0.0)
 
 
 def module(name, **attrs):
@@ -87,7 +88,11 @@ module('rclpy.node', Node=Node)
 module('geometry_msgs')
 module('geometry_msgs.msg', Twist=Twist)
 module('std_msgs')
-module('std_msgs.msg', Bool=Bool, String=String)
+module('std_msgs.msg', Bool=Bool, Float32=Float32, String=String)
+
+# Never touch real GPIO/SPI: the Pi running this has them (and the live bridge owns the pins).
+for _hw in ('lgpio', 'spidev', 'smbus2'):
+    sys.modules[_hw] = None          # makes `import` raise ImportError -> bridge MOCK mode
 
 import agv_motor_bridge as br   # noqa: E402
 
@@ -170,7 +175,7 @@ def angle(node):
 print('== construction ==')
 node = br.AGVMotorBridge()
 check(br.MOCK, 'bridge is in MOCK mode (no lgpio/spidev here)')
-check(len(node._params) == len(br.PARAMS) == 40,
+check(len(node._params) == len(br.PARAMS) == 52,
       f'{len(node._params)} parameters declared, none twice (the stand-in raises on a duplicate)')
 check(node.CENTER_RAW == 3791 and node.CCW_POS is False
       and br.math.isclose(br.math.degrees(node.STEER_MAX), 45.0),
@@ -184,11 +189,11 @@ run(node, 1.0)                                   # idle, no commands
 check(not dac, 'no /cmd_vel -> no DAC movement')
 run(node, 1.0, lin=0.5)
 steps = [b[1] - a[1] for a, b in zip(dac, dac[1:])]
-check(node.current_v == 1.50 and pins.get(5) is None and max(steps) <= 0.151,
+check(node.current_v == 1.60 and pins.get(5) is None and max(steps) <= 0.151,
       f'forward: throttle slewed to {node.current_v:.2f} V, biggest step {max(steps):.2f} V (limit 0.15)')
 t_last = clock.t
 run(node, 0.4)                                   # commands stop arriving
-check(node.current_v == 1.50, 'cmd_vel 0.4 s old: still driving (watchdog is 0.5 s)')
+check(node.current_v == 1.60, 'cmd_vel 0.4 s old: still driving (watchdog is 0.5 s)')
 run(node, 0.3)
 t_idle = next(t for t, v in dac if t > t_last and v == 0.80)
 check(node.current_v == 0.80 and 0.5 <= t_idle - t_last <= 0.75,
@@ -215,7 +220,7 @@ events.clear()
 run(node, 1.5, lin=-0.5)
 i_relay = next(i for i, (t, e) in enumerate(events) if '(dir) -> 1' in e)
 v_at_flip = float([e for t, e in events[:i_relay] if 'DAC0' in e][-1].split()[3])
-check(node.direction == 'reverse' and v_at_flip <= 0.85 and node.current_v == 1.28,
+check(node.direction == 'reverse' and v_at_flip <= 0.85 and node.current_v == 1.38,
       f'reverse: relay flipped only at {v_at_flip:.2f} V (idle), then drove at {node.current_v:.2f} V')
 
 print('== E-stop ==')
@@ -223,7 +228,7 @@ node.on_gripper(String(data='open'))
 node.on_estop(Bool(data=True))
 t_on = clock.t
 check(node.current_v == 0.80 and dac[-1][1] == 0.80, 'throttle to idle immediately (no slew)')
-check(node.brake_engaged and node.grip_state == 'stop' and pins.get(13) == 1,
+check(node.brake_engaged and node.grip_state == 'stop' and pins.get(24) == 1,
       'brake pulse fired, gripper stopped')
 run(node, 1.0, lin=0.5, ang=1.0)
 node.on_gripper(String(data='close'))
@@ -255,8 +260,8 @@ for name, ang, sign in (('left', 1.0, 1), ('right', -1.0, -1)):
           f'{"positive" if sign > 0 else "negative"})')
     check(abs(wheel.deg - a) < 0.2, f'  encoder agrees with the simulated wheel ({wheel.deg:+.1f})')
 run(node, 0.2, lin=0.0, ang=1.0)
-check(node.steer_state == 'left' and pins.get(16) == 1 and pins.get(19) == 0,
-      'steering back toward centre is allowed (GPIO16=1 left, GPIO19=0)')
+check(node.steer_state == 'left' and pins.get(16) == 0,
+      'steering back toward centre is allowed (MD20A: DIR GPIO16=0 = left)')
 run(node, 0.7)
 check(node.steer_state == 'stop' and pins.get(16) == 0, 'cmd_vel stale -> steering stopped by the watchdog')
 st = json.loads((node.publish_status(), node.status_pub.sent[-1].data)[1])
@@ -284,7 +289,7 @@ run(node, 0.3, lin=0.0, ang=1.0)
 check(node.steer_state == 'stop', f'motor cut at {node.STEER_MAX_RUN:.0f} s of continuous running')
 events.clear()
 run(node, 5.0, lin=0.0, ang=1.0)
-restarts = [e for t, e in events if e == '[MOCK] GPIO16 -> 1']
+restarts = [e for t, e in events if e == '[MOCK] GPIO19 -> 1']
 check(node.steer_state == 'stop' and not restarts,
       'command still held 5 s more: motor stays OFF (REV 4 restarted it after one tick)')
 run(node, 0.1, lin=0.0, ang=0.0)
@@ -323,12 +328,12 @@ run(node, 0.7)
 print('== gripper ==')
 node.on_estop(Bool(data=True)); node.on_estop(Bool(data=False))      # clears the fault
 node.on_gripper(String(data='close'))
-check(node.grip_state == 'close' and pins.get(12) == 0 and pins.get(13) == 1,
-      'close: GPIO12 active LOW, GPIO13 inactive')
+check(node.grip_state == 'close' and pins.get(25) == 0 and pins.get(24) == 1,
+      'close: GPIO25 active LOW, GPIO24 inactive')
 run(node, 7.9)
 check(node.grip_state == 'close', 'still closing at 7.9 s')
 run(node, 0.3)
-check(node.grip_state == 'stop' and pins.get(12) == 1, 'gripper auto-stop at 8 s')
+check(node.grip_state == 'stop' and pins.get(25) == 1, 'gripper auto-stop at 8 s')
 node.on_gripper(String(data='sideways'))
 check(node.grip_state == 'stop', 'bad gripper command ignored')
 
@@ -340,4 +345,38 @@ check(not node.brake_engaged and pins.get(6) == 1 and node.current_v == 0.80,
 
 print()
 print(f'{len(failures)} FAILED' if failures else 'ALL CHECKS PASSED')
-sys.exit(1 if failures else 0)
+
+
+# ---------------- pytest entry points ----------------
+def test_script_checks_pass():
+    assert not failures, failures
+
+
+def test_drive_volts_forward_clamps():
+    n = br.AGVMotorBridge()
+    cb = n.subs['agv/drive_volts_forward']
+    assert cb == n.on_drive_volts_forward
+    cb(Float32(data=9.0))
+    assert n.DRIVE_FWD == 2.20          # capped at drive_volts_forward_live_max
+    cb(Float32(data=1.7))
+    assert n.DRIVE_FWD == 1.7
+    cb(Float32(data=float('nan')))
+    assert n.DRIVE_FWD == 1.7           # non-finite ignored
+    cb(Float32(data=float('inf')))
+    assert n.DRIVE_FWD == 1.7
+    cb(Float32(data=0.0))
+    assert n.DRIVE_FWD == n.V_IDLE      # floor is idle
+
+
+def test_drive_volts_forward_declared_once():
+    src = (pathlib.Path(br.__file__)).read_text()
+    for name in ('drive_volts_forward', 'drive_volts_forward_live_max'):
+        assert len(re.findall(rf"^\s*'{name}':", src, re.M)) == 1, name
+        assert len(re.findall(rf"declare_parameter\(\s*'{name}'", src)) == 0, name
+    n = br.AGVMotorBridge()
+    assert set(n._params) == set(br.PARAMS)
+    assert n._params['drive_volts_forward_live_max'] == 2.20
+
+
+if __name__ == '__main__':
+    sys.exit(1 if failures else 0)

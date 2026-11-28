@@ -132,6 +132,7 @@ PARAMS = {
     'dac_vref': 5.0,
     'throttle_idle_v': 0.80,
     'throttle_max_v': 4.20,
+    'drive_volts_forward_live_max': 2.20,  # cap for live /agv/drive_volts_forward
     'drive_volts_forward': 1.60,    # start threshold measured 1.50; did not start 2026-10-03
     'drive_volts_reverse_live_max': 1.45,  # cap for live /agv/drive_volts_reverse
     'drive_volts_reverse': 1.38,    # start threshold measured 1.28; raised 2026-10-03
@@ -274,6 +275,7 @@ class AGVMotorBridge(Node):
         self.V_MAX = float(g('throttle_max_v'))
         self.DRIVE_FWD = max(self.V_IDLE, min(self.V_MAX, float(g('drive_volts_forward'))))
         self.DRIVE_REV = max(self.V_IDLE, min(self.V_MAX, float(g('drive_volts_reverse'))))
+        self.DRIVE_FWD_LIVE_MAX = min(self.V_MAX, float(g('drive_volts_forward_live_max')))
         self.DRIVE_REV_LIVE_MAX = min(self.V_MAX, float(g('drive_volts_reverse_live_max')))
         self.DRIVE_CREEP = max(self.V_IDLE, min(self.DRIVE_FWD, float(g('drive_volts_creep'))))
         self.CREEP_LIN = float(g('creep_linear_max'))
@@ -379,6 +381,8 @@ class AGVMotorBridge(Node):
         self.create_subscription(String, 'agv/gripper_cmd', self.on_gripper, 10)
         self.create_subscription(String, 'agv/brake', self.on_brake_cmd, 10)
         self.create_subscription(String, 'agv/steer_home', self.on_home_cmd, 10)
+        self.create_subscription(Float32, 'agv/drive_volts_forward',
+                                 self.on_drive_volts_forward, 10)
         self.create_subscription(Float32, 'agv/drive_volts_reverse',
                                  self.on_drive_volts_reverse, 10)
         self.status_pub = self.create_publisher(String, 'agv/status', 10)
@@ -636,6 +640,17 @@ class AGVMotorBridge(Node):
                 self.brake_override = True
             self._brake(self.brake_override)
 
+    def on_drive_volts_forward(self, msg: Float32):
+        """Live forward throttle voltage (Manual speed slider)."""
+        v = float(msg.data)
+        if not math.isfinite(v):
+            return
+        v = max(self.V_IDLE, min(self.DRIVE_FWD_LIVE_MAX, v))
+        with self.lock:
+            if abs(v - self.DRIVE_FWD) >= 0.005:
+                self.DRIVE_FWD = v
+                self.get_logger().info(f'forward drive volts -> {v:.3f} V')
+
     def on_drive_volts_reverse(self, msg: Float32):
         """Live reverse throttle voltage (smooth approach: kick, then hold)."""
         v = float(msg.data)
@@ -718,7 +733,7 @@ class AGVMotorBridge(Node):
                 if self.want_dir == 'reverse':
                     desired_v = self.DRIVE_REV
                 elif abs(lin) <= self.CREEP_LIN:
-                    desired_v = self.DRIVE_CREEP     # short gentle forward pushes
+                    desired_v = min(self.DRIVE_CREEP, self.DRIVE_FWD)  # short gentle pushes
                 else:
                     desired_v = self.DRIVE_FWD
             else:
