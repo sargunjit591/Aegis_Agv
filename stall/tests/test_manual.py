@@ -169,3 +169,100 @@ def test_timed_grip_stops_and_cancel_stops():
     io.sent.clear()
     io.set_manual(False)
     assert ('agv/gripper_cmd', 'stop') in io.sent
+
+
+import threading
+import time
+from types import SimpleNamespace as NS
+
+import numpy as np
+
+
+def scan_msg(ranges):
+    n = len(ranges)
+    return NS(ranges=ranges, angle_min=-3.14159, angle_increment=2 * 3.14159 / n)
+
+
+def test_calibrate_does_not_block_tick_scans_or_estop():
+    io = StubIO()
+    io.set_manual(True)
+    res = {}
+    t = threading.Thread(target=lambda: res.update(r=io.manual({'cmd': 'calibrate_mask'})))
+    t.start()
+    time.sleep(0.1)
+    t0 = time.monotonic()
+    io._tick()                                    # must not wait for calibration
+    assert io.manual({'cmd': 'estop'})[0]
+    assert ('agv/estop', True) in io.sent
+    assert time.monotonic() - t0 < 0.5
+    for _ in range(25):                           # scan callbacks keep running
+        io._on_scan(scan_msg([0.5] * 360), True)
+        time.sleep(0.005)
+    t.join(6)
+    assert res['r'][0] is True
+
+
+def test_calibrate_calls_on_mask_and_fails_without_scans():
+    got = []
+    io = StubIO(on_mask=got.append)
+    io.set_manual(True)
+    th = threading.Thread(target=lambda: [io._on_scan(scan_msg([0.5] * 360), True) or time.sleep(0.01)
+                                          for _ in range(40)])
+    th.start()
+    assert io.manual({'cmd': 'calibrate_mask'})[0]
+    th.join()
+    assert len(got) == 1 and len(got[0]) == 360
+
+
+def test_rear_scan_keeps_points_up_to_1p2m():
+    io = StubIO()
+    r = [float('inf')] * 360
+    r[0] = 0.9          # raw -pi = straight behind a rear lidar
+    io._on_scan(scan_msg(r), False)
+    xs, ys = io.rear_scan()
+    assert len(xs) == 1 and abs(xs[0] - 0.9) < 0.02
+
+
+def test_malformed_callbacks_do_not_raise():
+    io = StubIO()
+    io._on_oak(NS(encoding='bgr8', height=4, width=4, step=5, data=b'\0' * 3))
+    io._on_status(NS(data='{"steer_angle_deg": "bad"}'))
+    io._on_status(NS(data='nonsense'))
+    io._on_scan(NS(ranges=None, angle_min=0, angle_increment=0), True)
+    io.set_manual(True)
+    io.manual({'cmd': 'steer_goto', 'deg': 10})
+    io._tick()            # non-numeric angle: must not raise
+    assert not io._seek.active
+    ok = NS(encoding='bgr8', height=2, width=3, step=12, data=bytes(range(24)))
+    io._on_oak(ok)
+    assert io._oak[0].shape == (2, 3, 3)
+
+
+def test_estop_cancels_motion():
+    io = StubIO(clock=Clk())
+    io.set_manual(True)
+    io._status = {'steer_angle_deg': 0.0, 'steer_rate_dps': 0.0}
+    io.manual({'cmd': 'steer_goto', 'deg': 20})
+    io.manual({'cmd': 'steer_timed', 'dir': 'left', 'secs': 3})
+    io.manual({'cmd': 'grip_timed', 'dir': 'close', 'secs': 5})
+    io.manual({'cmd': 'estop'})
+    io.manual({'cmd': 'estop_reset'})
+    io.sent.clear()
+    io._tick()
+    assert io.sent == [('twist', 0.0, 0.0)]
+    assert not io._seek.active and not io._timed_steer.active and not io._timed_grip.active
+
+
+def test_seek_aborts_when_estopped():
+    s = R.SteerSeek(clock=Clk())
+    s.target(10)
+    assert s.tick({'steer_angle_deg': 0.0, 'estopped': True}) == 0.0 and not s.active
+
+
+def test_grip_hold_cancels_timed_grip_with_stop():
+    io = StubIO(clock=Clk())
+    io.set_manual(True)
+    io.manual({'cmd': 'grip_timed', 'dir': 'close', 'secs': 5})
+    io.sent.clear()
+    io.manual({'cmd': 'grip_hold', 'dir': 'open', 'hold': False})
+    assert ('agv/gripper_cmd', 'stop') in io.sent

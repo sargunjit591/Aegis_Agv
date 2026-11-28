@@ -10,6 +10,7 @@ cmd_vel is published (20 Hz) only while manual is active; otherwise the step
 tools own cmd_vel and RosIO publishes nothing on it.
 """
 import json
+import logging
 import math
 import subprocess
 import sys
@@ -31,6 +32,8 @@ SEEK_LIMIT_DEG = 45.0
 SEEK_TIMEOUT_S = 12.0
 SEEK_ABORT_DEG = 55.0
 SCAN_MAX_AGE = 1.0
+REAR_MAX_RANGE_M = 2.0     # rear_intrusion watches x <= 1.0 m, |y| <= 0.55 m (r up to 1.14 m)
+log = logging.getLogger('stall.ros_io')
 
 
 def speed_to_volts(pct: float) -> float:
@@ -69,8 +72,10 @@ def _agv_steer_cmd():
     try:
         sys.path.insert(0, '/home/sargunjit/aegis_agv/ubuntu_ros2')
         from agv_roam import steer_cmd
+        log.info('SteerSeek uses agv_roam.steer_cmd')
         return steer_cmd
     except Exception:
+        log.warning('agv_roam not importable; SteerSeek uses the local steer_cmd copy')
         return _local_steer_cmd
     finally:
         if sys.path and sys.path[0] == '/home/sargunjit/aegis_agv/ubuntu_ros2':
@@ -106,12 +111,18 @@ class SteerSeek:
         """angular.z to send, or None when no seek is active."""
         if self._target is None:
             return None
-        ang = (status or {}).get('steer_angle_deg')
-        if ang is None or abs(ang) > SEEK_ABORT_DEG or self._clock() - self._t0 > SEEK_TIMEOUT_S:
+        status = status or {}
+        try:
+            ang = status.get('steer_angle_deg')
+            ang = None if ang is None else float(ang)
+            rate = float(status.get('steer_rate_dps') or 0.0)
+        except (TypeError, ValueError):
+            ang, rate = None, 0.0
+        if (ang is None or not math.isfinite(ang) or status.get('estopped') or abs(ang) > SEEK_ABORT_DEG
+                or self._clock() - self._t0 > SEEK_TIMEOUT_S):
             self.cancel()
             return 0.0
-        z, self._holding = self._fn(self._target, ang, status.get('steer_rate_dps') or 0.0,
-                                    self._holding, self._tol, self._rearm)
+        z, self._holding = self._fn(self._target, ang, rate, self._holding, self._tol, self._rearm)
         if self._holding:
             self.cancel()      # reached: send the stop once
             return 0.0
@@ -223,6 +234,7 @@ class RosIO:
         self._imu: dict = {}
         self._front = None           # (angles, ranges, t)
         self._front_n = 0
+        self._collect: Optional[list] = None
         self._rear = None
         self._oak = None             # (raw bgr ndarray, t)
         self._manual = False
@@ -297,35 +309,53 @@ class RosIO:
                 rclpy.shutdown()
 
     # --------------------------------------------------------------- callbacks
+    def _guard(fn):
+        def w(self, *a):
+            try:
+                return fn(self, *a)
+            except Exception:
+                log.exception('%s failed', fn.__name__)
+        w.__name__ = fn.__name__
+        return w
+
+    @_guard
     def _on_status(self, m):
         d = _json(m)
         if d is not None:
             self._status = d
             self.health.note('status')
 
+    @_guard
     def _on_imu(self, m):
         d = _json(m)
         if d is not None:
             self._imu = d
             self.health.note('imu')
 
+    @_guard
     def _on_scan(self, m, front: bool):
         deg, r = intrusion.scan_to_agv(m.ranges, m.angle_min, m.angle_increment, -180.0 if front else 180.0)
         now = self._clock()
         if front:
             self._front = (deg, r, now)
             self._front_n += 1
+            buf = self._collect
+            if buf is not None:
+                buf.append((deg, r))
             self.health.note('scan')
         else:
-            ok = np.isfinite(r) & (r >= 0.05) & (r <= 0.75)
+            ok = np.isfinite(r) & (r >= 0.05) & (r <= REAR_MAX_RANGE_M)
             a = np.radians(deg[ok])
             self._rear = (r[ok] * np.cos(a), r[ok] * np.sin(a), now)
             self.health.note('scan_rear')
 
+    @_guard
     def _on_oak(self, m):
         if m.encoding not in ('bgr8', 'rgb8'):
             return
-        img = np.frombuffer(m.data, np.uint8).reshape(m.height, m.width, 3)
+        h, w = int(m.height), int(m.width)
+        img = np.frombuffer(m.data, np.uint8)[:h * int(m.step)].reshape(h, int(m.step))[:, :w * 3]
+        img = img.reshape(h, w, 3)
         if m.encoding == 'rgb8':
             img = img[..., ::-1]
         self._oak = (img, self._clock())
@@ -438,10 +468,19 @@ class RosIO:
             if not ok:
                 return False, msg
             name = c['cmd']
+            if name in ('estop', 'estop_reset'):
+                self.estop(name == 'estop')       # publish first, never waits for a lock
+                if name == 'estop' and self._mu.acquire(timeout=0.5):
+                    try:
+                        self._cancel_motion()
+                    finally:
+                        self._mu.release()
+                return True, 'Emergency stop on.' if name == 'estop' else 'Emergency stop released.'
+            if name == 'calibrate_mask':          # slow: must not hold the lock
+                if not self._manual:
+                    return False, 'Manual controls are locked. Staff: unlock Manual first.'
+                return self._calibrate_mask()
             with self._mu:
-                if name in ('estop', 'estop_reset'):
-                    self.estop(name == 'estop')
-                    return True, 'Emergency stop on.' if name == 'estop' else 'Emergency stop released.'
                 if not self._manual:
                     return False, 'Manual controls are locked. Staff: unlock Manual first.'
                 return self._run_manual(name, c)
@@ -455,7 +494,7 @@ class RosIO:
         elif name == 'speed':
             self.set_forward_volts(speed_to_volts(c['pct']))
         elif name == 'volts':
-            self.set_forward_volts(c['v'])     # forward only; reverse stays at 1.28
+            self.set_forward_volts(c['v'])     # forward only; Manual never changes reverse volts
         elif name == 'brake':
             self.brake(c['mode'])
         elif name == 'steer_goto':
@@ -478,26 +517,27 @@ class RosIO:
         elif name == 'steer_zero':
             self._pub_str('agv/steer_home', 'here')
         elif name == 'grip_hold':
-            self._timed_grip.cancel()
+            if self._timed_grip.active:
+                self._timed_grip.cancel()
+                self.gripper('stop')
             v = (1.0 if c['dir'] == 'close' else -1.0) if c.get('hold', True) else 0.0
             self._grip.beat((v, 0.0))
         elif name == 'grip_timed':
             self._grip.beat((0, 0))
             self._timed_grip.start('gripper', c['dir'], c['secs'])
             self.gripper(c['dir'])
-        elif name == 'calibrate_mask':
-            return self._calibrate_mask()
         return True, 'ok'
 
     def _calibrate_mask(self) -> tuple:
-        scans, last_n, t0 = [], -1, self._clock()
-        while len(scans) < 20 and self._clock() - t0 < 4.0:
-            f = self._front
-            if f is not None and self._front_n != last_n and self._clock() - f[2] < SCAN_MAX_AGE:
-                last_n = self._front_n
-                scans.append((f[0], f[1]))
-            else:
-                time.sleep(0.02)
+        buf: list = []
+        self._collect = buf            # _on_scan appends every front scan while set
+        t0 = self._clock()
+        try:
+            while len(buf) < 20 and self._clock() - t0 < 4.0:
+                time.sleep(0.01)
+            scans = list(buf[:20])
+        finally:
+            self._collect = None
         if len(scans) < 20:
             return False, 'The front lidar did not give enough scans in 4 seconds. Check the lidar.'
         mask = intrusion.record_mask(scans)
@@ -507,6 +547,16 @@ class RosIO:
 
     # ------------------------------------------------------------------- timer
     def _tick(self) -> None:
+        try:
+            self._tick_inner()
+        except Exception:
+            log.exception('manual tick failed')
+            try:
+                self._pub_twist(0.0, 0.0)
+            except Exception:
+                pass
+
+    def _tick_inner(self) -> None:
         """20 Hz: publish Manual commands. Publishes nothing unless manual is active."""
         with self._mu:
             if not self._manual:
