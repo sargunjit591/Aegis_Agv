@@ -86,8 +86,14 @@ def test_allowed_lane_and_aborted():
 
 
 def test_allowed_busy_only_abort():
-    assert allowed_actions(S(mode='LOOP', busy=True)) == {'abort'}
+    assert allowed_actions(S(mode='PARKING', busy=True)) == {'abort'}
     assert allowed_actions(S(mode='IDLE', busy=True)) == {'abort'}
+
+
+def test_allowed_busy_loop_abort_and_park():
+    # user: Park during a Loop leaves the loop and goes home
+    assert allowed_actions(S(mode='LOOP', busy=True)) == {'abort', 'park'}
+    assert allowed_actions(S('LANE_WEST', 'GRIPPED', mode='LOOP', busy=True)) == {'abort', 'park'}
 
 
 def test_allowed_error_abort_ack_manual():

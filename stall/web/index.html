@@ -339,6 +339,7 @@ async function poll() {
   inflight = false;
   if (r.ok) { fails = 0; S = r.d; render(); }
   else { fails++; if (r.status === 503 && r.d.error) $('stMsg').textContent = r.d.error; }
+  if (fails >= 2) releaseAll(false);       // no connection: stop sending holds
   $('overlay').classList.toggle('hidden', fails < 2);
 }
 
@@ -437,7 +438,7 @@ $('tabAuto').onclick = () => showTab('auto');
 $('tabManual').onclick = () => showTab('manual');
 
 // ---------------------------------------------------------------- modals
-function openM(id) { $(id).classList.remove('hidden'); }
+function openM(id) { releaseAll(true); $(id).classList.remove('hidden'); }
 function closeM(id) { $(id).classList.add('hidden'); }
 
 let loopX = 0;
@@ -563,19 +564,27 @@ $('exitUnknown').onclick = () => doExit({at_home: false});
 document.querySelectorAll('[data-drum]').forEach(b => b.onclick = () => doExit({at_home: true, drum: b.dataset.drum}));
 
 // ---------------------------------------------------------------- hold-to-run
+// Safety: the server's deadman stops motion 0.5 s after the last beat, so every path that
+// ends a press (button, window, overlay, modal, tab, hidden page, failed beats) stops the beats.
 const holds = {drive: null, steer: null, grip: null};
-let hbTimer = 0;
+let hbTimer = 0, hbSeq = 0, hbFails = 0;
 function beat(extra) {
   if (!token) return;
-  const body = {token};
+  const body = {token, seq: ++hbSeq};     // server drops beats older than the newest it has seen
   for (const g in holds) if (holds[g]) body[g] = holds[g];
   Object.assign(body, extra || {});
   req('POST', '/api/manual/heartbeat', body, 1000).then(r => {
-    if (!r.ok && r.status !== 0) { toast(r.d.error || 'Manual stopped.', true); releaseAll(false); }
+    if (r.ok) { hbFails = 0; return; }
+    hbFails++;
+    if (r.status !== 0) { toast(r.d.error || 'Manual stopped.', true); releaseAll(false); }
+    else if (hbFails >= 3) { toast('Lost contact with the AGV. Movement stopped.', true); releaseAll(false); }
   });
 }
 function press(g, dir, btn) {
   if (!token) return;
+  if (holds[g]) return;                   // one direction per group: let go before the other
+  if (!$('overlay').classList.contains('hidden')) return;
+  hbFails = 0;
   holds[g] = dir; btn.classList.add('on');
   beat();
   if (!hbTimer) hbTimer = setInterval(() => beat(), 200);
@@ -600,6 +609,9 @@ document.querySelectorAll('.hold').forEach(b => {
     b.addEventListener(ev, () => { if (holds[g] === dir) release(g, true); });
   b.addEventListener('contextmenu', e => e.preventDefault());
 });
+// A release can land anywhere (off the button, on the overlay): any pointer-up ends all holds.
+window.addEventListener('pointerup', () => releaseAll(true), true);
+window.addEventListener('pointercancel', () => releaseAll(true), true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(true); });
 window.addEventListener('blur', () => releaseAll(true));
 window.addEventListener('pagehide', () => releaseAll(true));

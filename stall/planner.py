@@ -85,6 +85,8 @@ def allowed_actions(st: StallState) -> set:
     acts = {'abort'}
     if st.mode == 'ERROR':
         return acts | {'ack_error', 'manual'}
+    if st.busy and st.mode == 'LOOP':
+        return acts | {'park'}      # user: Park leaves the loop and goes home (Mission replans)
     if st.busy or st.mode == 'MANUAL':
         return acts
     if st.mode in ('IDLE', 'ABORTED'):

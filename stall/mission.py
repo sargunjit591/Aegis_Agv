@@ -348,6 +348,15 @@ class Mission:
             self._persist()
             return True
 
+    def mark_manual_moved(self) -> None:
+        """Spec 11: a drive/steer/grip command in Manual makes the pose UNKNOWN."""
+        with self._lock:
+            st = self._st
+            if st.mode != 'MANUAL' or (st.pose == 'UNKNOWN' and not st.pose_confirmed):
+                return
+            st.pose, st.pose_confirmed = 'UNKNOWN', False
+            self._persist()
+
     def exit_manual(self, at_home: bool, drum: str) -> None:
         if drum not in ('GRIPPED', 'AT_PICKUP', 'IN_LANE', 'UNKNOWN'):
             raise ValueError(f'bad drum state {drum!r}')

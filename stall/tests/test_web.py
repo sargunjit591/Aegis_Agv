@@ -57,6 +57,9 @@ class FakeMission:
             self.st['mode'] = 'MANUAL'
         return self.manual_ok
 
+    def mark_manual_moved(self):
+        self.calls.append(('moved',))
+
     def exit_manual(self, at_home, drum):
         self.calls.append(('exit_manual', at_home, drum))
         self.st['mode'] = 'IDLE' if at_home else 'ERROR'
@@ -442,3 +445,180 @@ def test_pin_set_while_running_is_picked_up(tmp_path):
     answers = iter(['8642', '8642'])
     assert set_pin.main(config_path=p, getpass_fn=lambda prompt: next(answers), rounds=4) == 0
     assert c.post('/api/manual/unlock', json={'pin': '8642'}).status_code == 200
+
+
+# ------------------------------------------------------------------ fix round 1
+def test_heartbeat_seq_drops_stale_beats(env):
+    c, m, io, clk = env
+    tok = unlock(c)
+    io.calls.clear()
+    assert c.post('/api/manual/heartbeat', json={'token': tok, 'seq': 5, 'drive': None}).status_code == 200
+    n = len(io.calls)
+    r = c.post('/api/manual/heartbeat', json={'token': tok, 'seq': 4, 'drive': 'fwd'})   # late, older
+    assert r.status_code == 200 and r.get_json().get('stale') is True
+    r = c.post('/api/manual/heartbeat', json={'token': tok, 'seq': 5, 'drive': 'fwd'})   # duplicate
+    assert r.get_json().get('stale') is True
+    assert len(io.calls) == n
+    assert c.post('/api/manual/heartbeat', json={'token': tok, 'seq': 6, 'drive': 'fwd'}).status_code == 200
+    assert io.calls[-1] == ('manual', {'cmd': 'drive', 'dir': 'fwd', 'hold': True})
+    for bad in ('7', -1, True, 1.5):
+        assert c.post('/api/manual/heartbeat', json={'token': tok, 'seq': bad, 'drive': None}).status_code == 400
+
+
+def test_heartbeat_seq_resets_with_new_token(env):
+    c, m, io, clk = env
+    tok = unlock(c)
+    c.post('/api/manual/heartbeat', json={'token': tok, 'seq': 50, 'drive': None})
+    tok2 = unlock(c)
+    io.calls.clear()
+    assert c.post('/api/manual/heartbeat', json={'token': tok2, 'seq': 1, 'drive': 'rev'}).get_json().get('stale') is None
+    assert io.calls == [('manual', {'cmd': 'drive', 'dir': 'rev', 'hold': True})]
+
+
+def test_heartbeat_refuses_direction_switch_without_release(env):
+    c, m, io, clk = env
+    tok = unlock(c)
+    assert c.post('/api/manual/heartbeat', json={'token': tok, 'drive': 'fwd'}).status_code == 200
+    io.calls.clear()
+    r = c.post('/api/manual/heartbeat', json={'token': tok, 'drive': 'rev'})
+    assert r.status_code == 409 and r.get_json()['error'].endswith('.')
+    # the refused switch stops the held drive instead of leaving it running
+    assert io.calls == [('manual', {'cmd': 'drive', 'dir': 'fwd', 'hold': False})]
+    assert c.post('/api/manual/heartbeat', json={'token': tok, 'drive': None}).status_code == 200
+    assert c.post('/api/manual/heartbeat', json={'token': tok, 'drive': 'rev'}).status_code == 200
+
+
+def test_bridge_status_is_json_safe(env):
+    c, m, io, clk = env
+    unlock(c)
+    io.status = lambda: {'steer_angle_deg': float('nan'), 'throttle_v': float('inf'), 'obj': object(),
+                         'direction': 'forward', 'n': 3, 'b': True, 'none': None, 7: 'x',
+                         'lst': [1, object()], 'nested': {'a': 1}}
+    r = c.get('/api/state')
+    assert r.status_code == 200
+    b = r.get_json()['bridge_status']
+    assert b == {'steer_angle_deg': None, 'throttle_v': None, 'direction': 'forward', 'n': 3, 'b': True,
+                 'none': None}
+
+    def boom():
+        raise RuntimeError('x')
+    io.status = boom
+    assert c.get('/api/state').get_json()['bridge_status'] == {}
+    io.status = lambda: 'not a dict'
+    assert c.get('/api/state').get_json()['bridge_status'] == {}
+
+
+@pytest.mark.parametrize('tok', [123, ['a'], 'é' * 32, 'ABCDEF' + '0' * 26, 'a' * 31, None, {'x': 1}])
+def test_bad_token_format_403(env, tok):
+    c, m, io, clk = env
+    unlock(c)
+    for url in ('/api/manual/cmd', '/api/manual/heartbeat', '/api/manual/exit'):
+        r = c.post(url, json={'token': tok, 'cmd': 'steer_center', 'at_home': False})
+        assert r.status_code == 403, (url, tok)
+
+
+def test_motion_commands_mark_pose_unknown(env):
+    c, m, io, clk = env
+    tok = unlock(c)
+    m.calls.clear()
+    for cmd in ({'cmd': 'brake', 'mode': 'apply'}, {'cmd': 'speed', 'pct': 10}, {'cmd': 'volts', 'v': 1.6},
+                {'cmd': 'steer_cancel'}, {'cmd': 'estop'}, {'cmd': 'drive', 'dir': 'fwd', 'hold': False},
+                {'cmd': 'steer_zero', 'confirm': True}):
+        assert c.post('/api/manual/cmd', json={'token': tok, **cmd}).status_code == 200
+    c.post('/api/manual/heartbeat', json={'token': tok, 'drive': None, 'steer': None})
+    assert ('moved',) not in m.calls
+    for cmd in ({'cmd': 'drive', 'dir': 'fwd'}, {'cmd': 'steer_goto', 'deg': 5}, {'cmd': 'steer_center'},
+                {'cmd': 'steer_timed', 'dir': 'left', 'secs': 1}, {'cmd': 'grip_timed', 'dir': 'open', 'secs': 1},
+                {'cmd': 'grip_hold', 'dir': 'close'}, {'cmd': 'steer_hold', 'dir': 'left'}):
+        m.calls.clear()
+        assert c.post('/api/manual/cmd', json={'token': tok, **cmd}).status_code == 200
+        assert m.calls == [('moved',)], cmd
+    m.calls.clear()
+    c.post('/api/manual/heartbeat', json={'token': tok, 'grip': 'open'})
+    assert m.calls == [('moved',)]
+
+
+def test_refused_motion_command_does_not_mark(env):
+    c, m, io, clk = env
+    tok = unlock(c)
+    m.calls.clear()
+    io.manual = lambda cmd: (False, 'Manual controls are locked. Staff: unlock Manual first.')
+    c.post('/api/manual/cmd', json={'token': tok, 'cmd': 'drive', 'dir': 'fwd'})
+    assert ('moved',) not in m.calls
+
+
+def test_heartbeat_with_real_mission_makes_pose_unknown(tmp_path):
+    clk = FakeClock()
+    fio = FakeIO(clk, yaw=90.0)
+    st = StallState(mode='IDLE', pose='HOME', drum='AT_PICKUP', lane_axis_imu=0.0, home_imu=90.0,
+                    pose_confirmed=True)
+    m = Mission(fio, lambda on_line: FakeRunner(fio), tmp_path / 's.json', clk, clk.sleep, initial=st)
+    io = FakeManualIO()
+    c = web.create_app(m, io, write_cfg(tmp_path), clock=clk).test_client()
+    tok = unlock(c)
+    assert c.get('/api/state').get_json()['pose'] == 'HOME'
+    c.post('/api/manual/heartbeat', json={'token': tok, 'seq': 1, 'drive': 'fwd'})
+    s = c.get('/api/state').get_json()
+    assert s['mode'] == 'MANUAL' and s['pose'] == 'UNKNOWN'
+
+
+def test_park_allowed_and_accepted_during_running_loop(tmp_path):
+    clk = FakeClock()
+    fio = FakeIO(clk, yaw=90.0)
+    st = StallState(mode='IDLE', pose='HOME', drum='AT_PICKUP', lane_axis_imu=0.0, home_imu=90.0,
+                    pose_confirmed=True)
+    m = Mission(fio, lambda on_line: FakeRunner(fio), tmp_path / 's.json', clk, clk.sleep, initial=st)
+    c = web.create_app(m, fio, write_cfg(tmp_path), clock=clk).test_client()
+    assert c.post('/api/loop', json={'x': 3, 'confirm': True}).status_code == 200
+    s = c.get('/api/state').get_json()
+    assert s['busy'] and s['mode'] == 'LOOP' and 'park' in s['allowed'] and 'loop' not in s['allowed']
+    r = c.post('/api/park', json={'confirm': True})
+    assert r.status_code == 200 and r.get_json()['message'] == MESSAGES['park_requested']
+    assert c.post('/api/park', json={'confirm': True}).status_code == 409   # already going home
+
+
+def test_lock_during_slow_unlock_leaves_controls_locked(env):
+    """Token change + io.set_manual are one critical section: a Lock racing an Unlock can never
+    end with the controls live and no token."""
+    import threading
+    import time as _t
+    c, m, io, clk = env
+    app = c.application
+    orig = io.set_manual
+
+    def slow(active):
+        if active:
+            _t.sleep(0.3)
+        orig(active)
+    io.set_manual = slow
+    t = threading.Thread(target=lambda: app.test_client().post('/api/manual/unlock', json={'pin': PIN}))
+    t.start()
+    _t.sleep(0.1)                          # unlock is inside set_manual(True) now
+    app.test_client().post('/api/manual/lock')
+    t.join()
+    s = c.get('/api/state').get_json()
+    assert s['manual_unlocked'] is False and io.manual_active is False
+
+
+def test_config_header_kept_from_file(tmp_path):
+    p = tmp_path / 'c.yaml'
+    p.write_text('# my header line\n# second\npin_hash: \'\'\nport: 8080\nmask: null\n')
+    cfg = web.load_config(p)
+    cfg['mask'] = [0.5]
+    web.save_config(p, cfg)
+    text = p.read_text()
+    assert text.startswith('# my header line\n# second\n')
+    assert web.load_config(p)['mask'] == [0.5]
+    assert 'Stall supervisor settings' not in Path(web.__file__).read_text()
+
+
+def test_page_hold_safety_hooks_present():
+    """Static check of the page's hold-to-run safety paths (no browser in the test env)."""
+    html = INDEX.read_text()
+    assert "window.addEventListener('pointerup'" in html
+    assert "window.addEventListener('pointercancel'" in html
+    assert 'seq: ++hbSeq' in html
+    assert 'if (holds[g]) return;' in html                       # no direct direction switch
+    assert 'hbFails >= 3' in html
+    assert 'if (fails >= 2) releaseAll(false);' in html
+    assert "function openM(id) { releaseAll(true);" in html

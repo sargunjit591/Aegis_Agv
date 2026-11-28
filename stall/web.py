@@ -5,13 +5,14 @@ requests; every request is checked here (and again by Mission / RosIO).
 
 create_app(mission, io, config_path, clock) -> Flask
   mission: stall.mission.Mission (state, request_loop, request_park, request_abort,
-           ack_error, enter_manual, exit_manual)
+           ack_error, enter_manual, exit_manual, mark_manual_moved)
   io:      stall.ros_io.RosIO (manual_active, set_manual, manual, status)
 Errors are JSON {"error": "<plain sentence>"}: 400 bad request, 403 wrong PIN /
 missing or expired token, 423 locked out, 409 not allowed now, 503 internal.
 Never 500.
 """
 import hmac
+import math
 import logging
 import os
 import re
@@ -31,10 +32,9 @@ log = logging.getLogger('stall.web')
 WEB_DIR = Path(__file__).parent / 'web'
 CONFIG_PATH = Path(__file__).parent / 'config.yaml'
 DEFAULT_CONFIG = {'pin_hash': '', 'port': 8080, 'mask': None}
-CONFIG_HEADER = ("# Stall supervisor settings.\n"
-                 "# pin_hash: bcrypt hash of the staff PIN. Set it with: python3 -m stall.set_pin\n"
-                 "#           (empty = no PIN: Manual and clearing errors are refused).\n"
-                 "# port: web page port.  mask: recorded front-lidar outline (null = 0.6 m blanket).\n")
+TOKEN_RE = re.compile(r'[0-9a-f]{32}')
+# Motion commands: once one is accepted in Manual the pose becomes UNKNOWN (spec 11).
+MOTION_CMDS = {'drive', 'steer_goto', 'steer_center', 'steer_hold', 'steer_timed', 'grip_hold', 'grip_timed'}
 
 TOKEN_IDLE_S = 180.0
 MAX_WRONG = 5
@@ -58,6 +58,7 @@ MSG = {
     'exited': "Left Manual.",
     'bad_exit': "Choose whether the AGV is at Home, and where the drum is.",
     'bad_hold': "That hold command was not understood.",
+    'switch': "Let go of the button before pressing the other direction.",
     'internal': "The supervisor hit an unexpected problem. Try again; if it keeps happening, "
                 "staff: restart the supervisor.",
     'not_found': "That page does not exist.",
@@ -81,12 +82,27 @@ def load_config(path) -> dict:
     return cfg
 
 
+def _header(path) -> str:
+    """Leading comment lines of the existing file (the template in stall/config.yaml owns them)."""
+    try:
+        lines = Path(path).read_text().splitlines(keepends=True)
+    except OSError:
+        return ''
+    head = []
+    for ln in lines:
+        if not ln.startswith('#'):
+            break
+        head.append(ln if ln.endswith('\n') else ln + '\n')
+    return ''.join(head)
+
+
 def save_config(path, cfg: dict) -> None:
-    """Atomic write (tmp + os.replace), keeping the header comment."""
+    """Atomic write (tmp + os.replace), keeping the file's header comment."""
     path = Path(path)
+    head = _header(path)
     tmp = path.with_name(path.name + '.tmp')
     with open(tmp, 'w') as f:
-        f.write(CONFIG_HEADER)
+        f.write(head)
         yaml.safe_dump(cfg, f, default_flow_style=None, sort_keys=False)
         f.flush()
         os.fsync(f.fileno())
@@ -106,6 +122,8 @@ class _Security:
         self._locked_until = 0.0
         self._token: Optional[str] = None
         self._last = 0.0
+        self.seq = -1                  # newest heartbeat seq seen for the current token
+        self.held: dict = {}           # group -> direction currently held (current token)
         self._cfg_key = None
         self._cfg_hash = ''
 
@@ -153,24 +171,27 @@ class _Security:
         with self._tok_lock:
             self._token = secrets.token_hex(16)
             self._last = self._clock()
+            self.seq, self.held = -1, {}
             return self._token
 
     def drop_token(self) -> None:
         with self._tok_lock:
             self._token = None
+            self.seq, self.held = -1, {}
 
     def expire(self) -> bool:
         """Drop an idle token. True if it expired just now (caller locks the controls)."""
         with self._tok_lock:
             if self._token is not None and self._clock() - self._last > TOKEN_IDLE_S:
                 self._token = None
+                self.seq, self.held = -1, {}
                 return True
             return False
 
     def touch(self, token) -> bool:
         """Valid token -> restart its idle timer, True."""
         with self._tok_lock:
-            if (self._token is None or not isinstance(token, str)
+            if (self._token is None or not isinstance(token, str) or not TOKEN_RE.fullmatch(token)
                     or not hmac.compare_digest(token, self._token)):
                 return False
             self._last = self._clock()
@@ -188,6 +209,23 @@ class _Security:
             return self._token is not None
 
 
+def _json_safe(d) -> dict:
+    """Flat dict of JSON scalars only; non-finite floats -> None; anything else dropped."""
+    out = {}
+    if not isinstance(d, dict):
+        return out
+    for k, v in d.items():
+        if not isinstance(k, str):
+            continue
+        if v is None or isinstance(v, (bool, str)):
+            out[k] = v
+        elif isinstance(v, int):
+            out[k] = v
+        elif isinstance(v, float):
+            out[k] = v if math.isfinite(v) else None
+    return out
+
+
 def _manual_active(io) -> bool:
     try:
         v = getattr(io, 'manual_active', False)
@@ -200,6 +238,9 @@ def _manual_active(io) -> bool:
 def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] = time.monotonic) -> Flask:
     app = Flask(__name__, static_folder=None)
     sec = _Security(config_path, clock)
+    # One critical section for "token changes" + "io.set_manual", so the controls are live
+    # exactly when a token exists. Abort never takes it.
+    mlock = threading.RLock()
 
     def err(status: int, msg: str):
         return jsonify(error=msg), status
@@ -218,9 +259,16 @@ def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] 
             log.exception('set_manual(False) failed')
 
     def expire():
-        if sec.expire():
-            log.info('Manual token expired after %.0f s idle; controls locked', TOKEN_IDLE_S)
-            lock_controls()
+        with mlock:
+            if sec.expire():
+                log.info('Manual token expired after %.0f s idle; controls locked', TOKEN_IDLE_S)
+                lock_controls()
+
+    def moved():
+        try:
+            mission.mark_manual_moved()
+        except Exception:
+            log.exception('mark_manual_moved failed')
 
     @app.errorhandler(HTTPException)
     def _http(e):
@@ -253,7 +301,7 @@ def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] 
                  pin_lockout_s=round(sec.lockout_left(), 1))
         if unlocked:
             try:
-                s['bridge_status'] = dict(io.status() or {})
+                s['bridge_status'] = _json_safe(io.status())
             except Exception:
                 s['bridge_status'] = {}
         r = jsonify(s)
@@ -322,17 +370,19 @@ def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] 
         bad = sec.check_pin(d.get('pin'))
         if bad:
             return err(*bad)
-        # Re-entry after an idle lock: mode is still MANUAL, so enter_manual is not needed.
-        if mission.state().get('mode') != 'MANUAL' and not mission.enter_manual():
-            return err(409, MSG['manual_busy'])
-        tok = sec.new_token()
-        io.set_manual(True)
+        with mlock:
+            # Re-entry after an idle lock: mode is still MANUAL, so enter_manual is not needed.
+            if mission.state().get('mode') != 'MANUAL' and not mission.enter_manual():
+                return err(409, MSG['manual_busy'])
+            tok = sec.new_token()
+            io.set_manual(True)
         return ok(MSG['unlocked'], token=tok, expires_in=TOKEN_IDLE_S)
 
     @app.post('/api/manual/lock')
     def manual_lock():
-        sec.drop_token()
-        lock_controls()
+        with mlock:
+            sec.drop_token()
+            lock_controls()
         return ok(MSG['locked'])
 
     def authed():
@@ -354,6 +404,8 @@ def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] 
         if not isinstance(cmd.get('cmd'), str):
             return err(400, 'That Manual command was not understood.')
         good, msg = io.manual(cmd)
+        if good and cmd['cmd'] in MOTION_CMDS and cmd.get('hold', True) is not False:
+            moved()
         return ok(msg) if good else err(400, msg)
 
     HOLDS = (('drive', 'drive', ('fwd', 'rev')), ('steer', 'steer_hold', ('left', 'right')),
@@ -364,22 +416,50 @@ def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] 
         d, e = authed()
         if e:
             return e
-        cmds = []
+        seq = d.get('seq')
+        if seq is not None and (isinstance(seq, bool) or not isinstance(seq, int) or seq < 0):
+            return err(400, MSG['bad_hold'])
+        cmds, switch = [], []
         for key, name, dirs in HOLDS:
             if key not in d:
                 continue
             v = d[key]
-            if v is None:
-                cmds.append({'cmd': name, 'dir': dirs[0], 'hold': False})
-            elif v in dirs:
-                cmds.append({'cmd': name, 'dir': v, 'hold': True})
-            else:
+            if v is not None and v not in dirs:
                 return err(400, MSG['bad_hold'])
-        msgs = []
-        for c in cmds:
+            cmds.append((key, name, dirs, v))
+        with sec._tok_lock:
+            # Out-of-order beats: drop any older than the newest seen for this token.
+            if seq is not None:
+                if seq <= sec.seq:
+                    return ok(stale=True)
+                sec.seq = seq
+            held = sec.held
+            for key, name, dirs, v in cmds:
+                if v is not None and held.get(key) not in (None, v):
+                    switch.append((key, name, held[key]))
+            if switch:                       # a direct fwd->rev style switch: stop that group
+                for key, name, old in switch:
+                    held.pop(key, None)
+            else:
+                for key, name, dirs, v in cmds:
+                    if v is None:
+                        held.pop(key, None)
+                    else:
+                        held[key] = v
+        if switch:
+            for key, name, old in switch:
+                io.manual({'cmd': name, 'dir': old, 'hold': False})
+            return err(409, MSG['switch'])
+        msgs, any_hold = [], False
+        for key, name, dirs, v in cmds:
+            c = {'cmd': name, 'dir': v or dirs[0], 'hold': v is not None}
             good, msg = io.manual(c)
             if not good:
                 msgs.append(msg)
+            elif v is not None:
+                any_hold = True
+        if any_hold:
+            moved()
         return err(400, msgs[0]) if msgs else ok()
 
     @app.post('/api/manual/exit')
@@ -393,9 +473,10 @@ def create_app(mission, io, config_path=CONFIG_PATH, clock: Callable[[], float] 
         drum = d.get('drum')
         if at_home and drum not in DRUMS:
             return err(400, MSG['bad_exit'])
-        sec.drop_token()
-        lock_controls()
-        mission.exit_manual(at_home, drum if at_home else 'UNKNOWN')
+        with mlock:
+            sec.drop_token()
+            lock_controls()
+            mission.exit_manual(at_home, drum if at_home else 'UNKNOWN')
         return ok(MSG['exited'])
 
     return app

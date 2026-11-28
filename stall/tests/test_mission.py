@@ -788,3 +788,27 @@ def test_plans_and_step_log_are_per_mission(tmp_path):
     m.request_loop(1)
     m.run_pending()
     assert len(m.plans) == 1 and m.step_log[0] == 'steer_left' and m.step_log[-1] == 'home_check'
+
+
+def test_mark_manual_moved_only_in_manual(tmp_path):
+    m, io, r = make(tmp_path)
+    m.mark_manual_moved()                       # IDLE: no effect
+    assert m.state()['pose'] == 'HOME'
+    assert m.enter_manual() is True
+    m.mark_manual_moved()
+    s = m.state()
+    assert s['pose'] == 'UNKNOWN' and s['pose_confirmed'] is False and s['mode'] == 'MANUAL'
+    saved = json.loads((tmp_path / 'state.json').read_text())
+    assert saved['pose'] == 'UNKNOWN'
+    io.yaw = 95.0
+    m.exit_manual(True, 'AT_PICKUP')
+    assert m.state()['pose'] == 'HOME'
+
+
+def test_park_accepted_during_running_loop(tmp_path):
+    m, io, r = make(tmp_path)
+    assert m.request_loop(2)[0] is True
+    s = m.state()
+    assert s['busy'] and s['mode'] == 'LOOP' and 'park' in s['allowed']
+    assert m.request_park() == (True, MESSAGES['park_requested'])
+    assert m.request_park() == (False, MESSAGES['already_parking'])
