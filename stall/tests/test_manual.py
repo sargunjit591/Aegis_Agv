@@ -268,7 +268,12 @@ def test_grip_hold_cancels_timed_grip_with_stop():
     assert ('agv/gripper_cmd', 'stop') in io.sent
 
 
-def test_tick_failure_zero_twist_only_while_manual_and_log_limited(caplog):
+def test_tick_failure_zero_twist_only_while_manual_and_log_limited():
+    import logging
+    recs = []
+    h = logging.Handler()
+    h.emit = recs.append
+    R.log.addHandler(h)
     c = Clk()
     io = StubIO(clock=c)
     io.set_manual(True)
@@ -279,7 +284,8 @@ def test_tick_failure_zero_twist_only_while_manual_and_log_limited(caplog):
     io.sent.clear()
     io._tick(); io._tick()
     assert io.sent == [('twist', 0.0, 0.0)] * 2
-    assert sum('manual tick failed' in r.getMessage() for r in caplog.records) == 1
+    assert sum('manual tick failed' in r.getMessage() for r in recs) == 1
+    R.log.removeHandler(h)
     io.set_manual(False)
     io.sent.clear()
     io._tick()
