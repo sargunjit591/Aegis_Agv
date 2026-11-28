@@ -266,3 +266,65 @@ def test_grip_hold_cancels_timed_grip_with_stop():
     io.sent.clear()
     io.manual({'cmd': 'grip_hold', 'dir': 'open', 'hold': False})
     assert ('agv/gripper_cmd', 'stop') in io.sent
+
+
+def test_tick_failure_zero_twist_only_while_manual_and_log_limited(caplog):
+    c = Clk()
+    io = StubIO(clock=c)
+    io.set_manual(True)
+
+    def boom():
+        raise RuntimeError('x')
+    io._tick_inner = boom
+    io.sent.clear()
+    io._tick(); io._tick()
+    assert io.sent == [('twist', 0.0, 0.0)] * 2
+    assert sum('manual tick failed' in r.getMessage() for r in caplog.records) == 1
+    io.set_manual(False)
+    io.sent.clear()
+    io._tick()
+    assert io.sent == []
+
+
+def test_calibrate_locked_midway_does_not_call_on_mask():
+    got = []
+    io = StubIO(on_mask=got.append)
+    io.set_manual(True)
+    res = {}
+    t = threading.Thread(target=lambda: res.update(r=io.manual({'cmd': 'calibrate_mask'})))
+    t.start()
+    time.sleep(0.05)
+    for _ in range(25):
+        io._on_scan(scan_msg([0.5] * 360), True)
+    io.set_manual(False)
+    t.join(6)
+    assert res['r'] == (False, 'Manual was locked during calibration.') and got == []
+
+
+def test_second_calibrate_rejected():
+    io = StubIO()
+    io.set_manual(True)
+    t = threading.Thread(target=lambda: io.manual({'cmd': 'calibrate_mask'}))
+    t.start()
+    time.sleep(0.1)
+    assert io.manual({'cmd': 'calibrate_mask'}) == (False, 'Calibration already in progress.')
+    io.set_manual(False)
+    t.join(6)
+
+
+def test_estop_lock_busy_defers_cancel():
+    io = StubIO(clock=Clk())
+    io.set_manual(True)
+    io._status = {'steer_angle_deg': 0.0}
+    io.manual({'cmd': 'steer_goto', 'deg': 20})
+    holder = threading.Event(); release = threading.Event()
+
+    def hold():
+        with io._mu:
+            holder.set(); release.wait(3)
+    th = threading.Thread(target=hold); th.start(); holder.wait()
+    assert io.manual({'cmd': 'estop'})[0]
+    assert ('agv/estop', True) in io.sent and io._cancel_pending and io._seek.active
+    release.set(); th.join()
+    io._tick()
+    assert not io._seek.active and not io._cancel_pending

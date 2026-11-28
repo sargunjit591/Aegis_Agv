@@ -235,6 +235,9 @@ class RosIO:
         self._front = None           # (angles, ranges, t)
         self._front_n = 0
         self._collect: Optional[list] = None
+        self._cal_busy = threading.Lock()
+        self._cancel_pending = False
+        self._tick_err_t = -1e9
         self._rear = None
         self._oak = None             # (raw bgr ndarray, t)
         self._manual = False
@@ -470,11 +473,15 @@ class RosIO:
             name = c['cmd']
             if name in ('estop', 'estop_reset'):
                 self.estop(name == 'estop')       # publish first, never waits for a lock
-                if name == 'estop' and self._mu.acquire(timeout=0.5):
-                    try:
-                        self._cancel_motion()
-                    finally:
-                        self._mu.release()
+                if name == 'estop':
+                    if self._mu.acquire(timeout=0.5):
+                        try:
+                            self._cancel_motion()
+                        finally:
+                            self._mu.release()
+                    else:
+                        log.warning('estop: lock busy; motion cancel deferred to the next tick')
+                        self._cancel_pending = True
                 return True, 'Emergency stop on.' if name == 'estop' else 'Emergency stop released.'
             if name == 'calibrate_mask':          # slow: must not hold the lock
                 if not self._manual:
@@ -529,6 +536,14 @@ class RosIO:
         return True, 'ok'
 
     def _calibrate_mask(self) -> tuple:
+        if not self._cal_busy.acquire(blocking=False):
+            return False, 'Calibration already in progress.'
+        try:
+            return self._calibrate_locked()
+        finally:
+            self._cal_busy.release()
+
+    def _calibrate_locked(self) -> tuple:
         buf: list = []
         self._collect = buf            # _on_scan appends every front scan while set
         t0 = self._clock()
@@ -538,6 +553,8 @@ class RosIO:
             scans = list(buf[:20])
         finally:
             self._collect = None
+        if not self._manual:
+            return False, 'Manual was locked during calibration.'
         if len(scans) < 20:
             return False, 'The front lidar did not give enough scans in 4 seconds. Check the lidar.'
         mask = intrusion.record_mask(scans)
@@ -550,15 +567,22 @@ class RosIO:
         try:
             self._tick_inner()
         except Exception:
-            log.exception('manual tick failed')
-            try:
-                self._pub_twist(0.0, 0.0)
-            except Exception:
-                pass
+            now = self._clock()
+            if now - self._tick_err_t >= 5.0:
+                self._tick_err_t = now
+                log.exception('manual tick failed')
+            if self._manual:
+                try:
+                    self._pub_twist(0.0, 0.0)
+                except Exception:
+                    pass
 
     def _tick_inner(self) -> None:
         """20 Hz: publish Manual commands. Publishes nothing unless manual is active."""
         with self._mu:
+            if self._cancel_pending:
+                self._cancel_pending = False
+                self._cancel_motion()
             if not self._manual:
                 return
             self._timed_steer.tick()
