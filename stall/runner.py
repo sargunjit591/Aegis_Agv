@@ -30,7 +30,37 @@ class StepRunner:
     def running(self) -> bool:
         with self._lock:
             p = self._proc
-        return p is not None and p.poll() is None
+        if p is None or p.returncode is not None:
+            return False
+        return (not self._exited(p)) or bool(self._members(p.pid))
+
+    @staticmethod
+    def _exited(proc) -> bool:
+        """True once the leader has exited, WITHOUT reaping it (so its pid,
+        which is also the pgid, cannot be reused while we still signal it)."""
+        if proc.returncode is not None:
+            return True
+        try:
+            r = os.waitid(os.P_PID, proc.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+        except ChildProcessError:
+            return True
+        return r is not None
+
+    @staticmethod
+    def _members(pgid: int) -> list:
+        """Live (non-zombie) processes in process group pgid."""
+        out = []
+        for name in os.listdir("/proc"):
+            if not name.isdigit():
+                continue
+            try:
+                with open(f"/proc/{name}/stat") as f:
+                    rest = f.read().rsplit(")", 1)[1].split()
+            except (OSError, IndexError):
+                continue
+            if rest[0] != "Z" and int(rest[2]) == pgid:
+                out.append(int(name))
+        return out
 
     def start(self, argv, timeout: float) -> None:
         if self.running:
@@ -39,7 +69,8 @@ class StepRunner:
         proc = subprocess.Popen(
             [sys.executable, *argv], cwd=self._cwd,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-            start_new_session=True, env=env)
+            start_new_session=True, env=env,
+            preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))
         lines: list = []
         reader = threading.Thread(target=self._read, args=(proc, lines), daemon=True)
         with self._lock:
@@ -67,12 +98,17 @@ class StepRunner:
             deadline = self._deadline
         if proc is None:
             return True, "", None
-        if proc.poll() is None and time.monotonic() > deadline:
+        exited = self._exited(proc)
+        if not exited and time.monotonic() > deadline:
             with self._lock:
                 self._timed_out = True
             self.stop()
-        if proc.poll() is None:
+            exited = True
+        if not exited:
             return False, "".join(lines), None
+        if proc.returncode is None and self._members(proc.pid):
+            self.stop()  # leader gone but children survive: clean the group
+        proc.wait()
         if reader is not None:
             reader.join(timeout=2.0)
         out = "".join(lines)
@@ -88,20 +124,27 @@ class StepRunner:
         if proc is None:
             return
         with self._stop_lock:
-            if proc.poll() is not None:
-                return  # already exited; never signal a possibly reused pgid
+            if proc.returncode is not None:
+                return  # already reaped; pgid may be reused, never signal
             pgid = proc.pid  # start_new_session makes pid the group id
+            # The leader stays unreaped (zombie) until the group is clean,
+            # so pgid cannot belong to anyone else here.
             self._signal(pgid, signal.SIGINT)
-            try:
-                proc.wait(timeout=grace)
-            except subprocess.TimeoutExpired:
-                pass
-            # SIGKILL whatever is left in the group (leader or stray children).
-            self._signal(pgid, signal.SIGKILL)
+            self._wait_group_gone(proc, grace)
+            if self._members(pgid):
+                self._signal(pgid, signal.SIGKILL)
+                self._wait_group_gone(proc, 5.0)
             try:
                 proc.wait(timeout=5.0)
             except subprocess.TimeoutExpired:
                 pass
+
+    def _wait_group_gone(self, proc, limit: float) -> None:
+        end = time.monotonic() + limit
+        while time.monotonic() < end:
+            if not self._members(proc.pid):
+                return
+            time.sleep(0.02)
 
     @staticmethod
     def _signal(pgid: int, sig) -> None:
