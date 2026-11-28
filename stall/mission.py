@@ -6,11 +6,14 @@ injected step runner, so it runs against fakes (stall/fakes.py).
 Threads:
   * the mission thread runs `run_forever()` and executes queued missions;
   * any thread may call the request_* methods.  `request_abort()` acts on the
-    calling thread at once (estop first, then stop the step process) and never
-    waits for the mission thread.
+    calling thread at once (mark aborted + ABORTED, then estop) and returns; the
+    step process is stopped on a background thread and again by the mission
+    thread as it unwinds (which also re-asserts the estop).
 
 One `threading.Lock` (self._lock) guards the state.  The lock is never held
 while calling io or the runner, so an abort can never queue behind a step.
+`_run_lock` makes "check the abort flag, then act" atomic for runner.start,
+estop(False) and gripper(cmd) against abort's estop(True).
 
 io interface (all non-blocking unless noted):
   estop(on), gripper(cmd), brake(cmd), set_reverse_volts(v), set_forward_volts(v),
@@ -51,6 +54,7 @@ VISITOR_CLEAR_S = 3.0
 MAX_WAITS = 5
 PERSON_PERIOD_S = 0.3
 KICK_RETRY_V = 0.02
+RUNNER_TIMEOUT_EXTRA_S = 5.0
 ARC_WINDOW = {'arc_out': 12.0, 'arc_in': 8.0}
 CROSSWISE_DEG = 80.0          # |dir| >= this = tape across the lane
 HOME_SQUARE_DEG = 82.0        # spec 7: home tape within +-8 deg of square
@@ -177,9 +181,14 @@ class Mission:
         self._mask = list(front_mask) if front_mask is not None else list(DEFAULT_FRONT_MASK)
         self._person_check = person_check
         self._lock = threading.Lock()          # guards self._st (and the fields below it)
-        self._run_lock = threading.Lock()      # serialises runner.start vs abort's runner.stop
+        # check-then-act guard: the mission thread holds it while it checks the abort flag and
+        # then starts a step / releases the estop / moves the gripper; abort publishes its
+        # estop under it, so an abort can never be undone by an action that already passed
+        # its check.  Held only for one publish or Popen, never during a step.  Re-entrant
+        # because io/runner hooks (tests, --mock) may call request_abort from inside.
+        self._run_lock = threading.RLock()
         self._q: 'queue.Queue[_Job]' = queue.Queue()
-        self._runner = runner_factory(self._on_line)
+        self._runner = runner_factory(lambda line: None)
         self._st = initial if initial is not None else boot_restore(load_state(self._path), io.imu_yaw())
         self._latest: Optional[_Token] = None  # token of the newest accepted mission
         self._tok: Optional[_Token] = None     # token of the mission being executed
@@ -189,9 +198,8 @@ class Mission:
         self._end_tape: Optional[float] = None
         self._person_t = -1e9
         self._person_v = False
-        self._tool_line = ''
-        self.plans: list = []      # (state snapshot, plan) each time a plan is made
-        self.step_log: list = []   # plan steps in the order they began
+        self.plans: list = []      # (state snapshot, plan) each time a plan is made (this mission)
+        self.step_log: list = []   # plan steps in the order they began (this mission)
         with self._lock:
             self._persist()
 
@@ -213,9 +221,6 @@ class Mission:
     def _snap(self) -> StallState:
         with self._lock:
             return replace(self._st)
-
-    def _on_line(self, line: str) -> None:
-        self._tool_line = line
 
     def state(self) -> dict:
         with self._lock:
@@ -299,26 +304,35 @@ class Mission:
         return True, MESSAGES['park_started']
 
     def request_abort(self) -> None:
-        """Immediate, from any thread: estop, then stop the step, then ABORTED."""
-        for tok in (self._latest, self._tok):
-            if tok is not None:
-                tok.abort.set()
-        try:
-            self._io.estop(True)
-        except Exception:
-            log.exception('estop failed')
-        try:
-            with self._run_lock:
-                self._runner.stop()
-        except Exception:
-            log.exception('runner stop failed')
+        """Immediate, from any thread. Order: mark the mission aborted and set ABORTED
+        (under the state lock, so a racing Loop/Park request is either aborted too or is
+        accepted afterwards as a new mission), then publish estop, then return. The step
+        process is stopped on a background thread (it can take ~8 s) and again by the
+        mission thread when it unwinds."""
         with self._lock:
+            for tok in (self._latest, self._tok):
+                if tok is not None:
+                    tok.abort.set()
             if self._st.mode not in ('ERROR', 'MANUAL'):
                 self._st.mode = 'ABORTED'
             self._st.busy = False
             self._waiting = False
             self._persist()
+        try:
+            with self._run_lock:
+                self._io.estop(True)
+        except Exception:
+            log.exception('estop failed')
+        threading.Thread(target=self._bg_stop, name='stall-abort-stop', daemon=True).start()
         self._q.put(_Job('abort'))
+
+    def _bg_stop(self) -> None:
+        with self._run_lock:   # barrier: a start that passed its check has finished
+            pass
+        try:
+            self._runner.stop()
+        except Exception:
+            log.exception('runner stop failed')
 
     def ack_error(self) -> None:
         with self._lock:
@@ -386,12 +400,15 @@ class Mission:
     # -------------------------------------------------------------- missions
     def _execute(self, job: _Job) -> None:
         tok = job.token
-        self._tok = tok
+        with self._lock:
+            self._tok = tok
         if tok.abort.is_set():
             return
         self._park_ok = False
+        self.plans, self.step_log = [], []
         try:
-            if job.from_aborted:
+            # leaving ABORTED, or any start with the estop held (e.g. Manual exit at Home)
+            if job.from_aborted or self._io.status().get('estopped'):
                 self._leave_aborted()
             self._io.set_forward_volts(FWD_V)
             self._io.set_reverse_volts(REV_V)
@@ -412,7 +429,7 @@ class Mission:
                 except _Replan:
                     tok.park.clear()
                     kind = 'park'
-                    self._set(mode='PARKING')
+                    self._set(mode='PARKING', wait_try=0)
                     self._park_ok = False
                     self._regrip_if_pending()
                     plan, marks = self._plan('park', 0)
@@ -424,6 +441,7 @@ class Mission:
                     self._st.mode, self._st.busy, self._st.step, self._st.wait_try = 'IDLE', False, '', 0
                     self._persist()
         except _Aborted:
+            self._halt()   # re-assert: nothing published before the abort may undo it
             with self._lock:
                 self._waiting = False
                 self._persist()
@@ -467,8 +485,7 @@ class Mission:
         except Exception:
             log.exception('estop failed')
         try:
-            with self._run_lock:
-                self._runner.stop()
+            self._runner.stop()
         except Exception:
             log.exception('runner stop failed')
 
@@ -490,7 +507,9 @@ class Mission:
             self._sleep(min(POLL_S, left))
 
     def _leave_aborted(self) -> None:
-        self._io.estop(False)
+        with self._run_lock:
+            self._check()
+            self._io.estop(False)
         t0 = self._clock()
         while True:
             self._check()
@@ -609,7 +628,8 @@ class Mission:
                 self._end_tape = None
                 with self._run_lock:
                     self._check()
-                    self._runner.start(argv, step_timeout(step))
+                    # runner's own limit is a backstop: the mission deadline (estop first) fires first
+                    self._runner.start(argv, step_timeout(step) + RUNNER_TIMEOUT_EXTRA_S)
                 started = True
                 what, out, code = self._watch(step)
                 with self._lock:
@@ -769,33 +789,32 @@ class Mission:
         if not r.ok:
             raise _Fail(MESSAGES['no_drum'])
         r, out = self._tool('grab')
+        if not r.ok and classify_failure('grab', r) == 'retry_stall':
+            r, out = self._tool('grab', kick_extra=KICK_RETRY_V)
         if not r.ok:
-            kind = classify_failure('grab', r)
-            if kind == 'grab_at_depth':
+            if classify_failure('grab', r) == 'grab_at_depth':
                 r2, out2 = self._tool('grab_dry')
                 d = parse_drum_dry_run(out2) if r2.ok else None
                 if d and abs(d['rem']) <= GRAB_DEPTH_REM and abs(d['ey']) < GRAB_DEPTH_EY:
                     self._set(pose='LANE_EAST')
                     self._grip('close')
                     return
-                self._fail_step('grab', out, MESSAGES['grab_failed'])
-            if kind == 'retry_stall':
-                r, out = self._tool('grab', kick_extra=KICK_RETRY_V)
-            if not r.ok:
-                self._fail_step('grab', out, MESSAGES['grab_failed'])
+            self._fail_step('grab', out, MESSAGES['grab_failed'])
         self._apply_success('grab')
 
     def _grip(self, cmd: str) -> None:
         step = 'grip_open' if cmd == 'open' else 'grip_close'
         self._check()
         self._preflight(step)
-        with self._lock:
-            self._st.step = step
-            self._st.last_grip_cmd = cmd      # before publishing (decision 6)
-            self._pending_regrip = cmd
-            self._persist()
+        self._set(step=step)
         try:
-            self._io.gripper(cmd)
+            with self._run_lock:
+                self._check()
+                with self._lock:
+                    self._st.last_grip_cmd = cmd      # before publishing (decision 6)
+                    self._pending_regrip = cmd
+                self._io.gripper(cmd)
+            self._set()                               # persist last_grip_cmd
             t0 = self._clock()
             seen = False
             while True:

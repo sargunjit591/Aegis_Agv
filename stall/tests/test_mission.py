@@ -42,6 +42,13 @@ def make(tmp_path, st=None, clock=None, sleep=None, **io_kw):
     return m, io, runner
 
 
+def _until(cond, limit=3.0):
+    end = time.monotonic() + limit
+    while not cond():
+        assert time.monotonic() < end, 'condition not reached'
+        time.sleep(0.01)
+
+
 def steps_started(runner):
     return [s for s, _ in runner.starts]
 
@@ -95,6 +102,7 @@ def test_abort_from_other_thread_real_clock(tmp_path):
     t0 = time.monotonic()
     m.request_abort()
     assert time.monotonic() - t0 < 0.5  # acts immediately, never queues behind the step
+    _until(lambda: ('stop', 'steer_left') in [e[:2] for e in io.log])
     assert idx(io.log, ('estop', True)) < idx(io.log, ('stop', 'steer_left'))
     assert m.state()['mode'] == 'ABORTED'
     time.sleep(0.3)
@@ -598,3 +606,185 @@ def test_unexpected_exception_goes_error(tmp_path):
     s = m.state()
     assert s['mode'] == 'ERROR' and s['busy'] is False and 'Staff:' in s['last_error']
     assert ('estop', True) in io.log
+
+
+# ---------------------------------------------------------------- fix round 1
+def _threaded(tmp_path, st):
+    m, io, r = make(tmp_path, st=st, clock=time.monotonic, sleep=time.sleep)
+    th = threading.Thread(target=m.run_forever, daemon=True)
+    th.start()
+    return m, io, r, th
+
+
+def _settle(m, th):
+    m.shutdown()
+    th.join(5)
+    assert not th.is_alive()
+
+
+def _estops(io):
+    return [e[1] for e in io.log if e[0] == 'estop']
+
+
+def test_abort_inside_estop_release_is_not_undone(tmp_path):
+    m, io, r, th = _threaded(tmp_path, S(mode='ABORTED'))
+    io.status_d['estopped'] = True
+    entered, go = threading.Event(), threading.Event()
+    real = io.estop
+
+    def slow_estop(on):
+        if not on and not entered.is_set():
+            entered.set()
+            go.wait(3)
+        real(on)
+    io.estop = slow_estop
+    m.request_loop(1)
+    assert entered.wait(3)
+    ab = threading.Thread(target=m.request_abort)
+    ab.start()
+    time.sleep(0.1)
+    assert True not in _estops(io)        # abort's estop waits for the in-flight release
+    go.set()
+    ab.join(3)
+    _settle(m, th)
+    assert _estops(io)[0] is False and _estops(io)[-1] is True
+    assert io.status_d['estopped'] is True
+    assert r.starts == [] and ('brake', 'release') not in io.log
+    assert m.state()['mode'] == 'ABORTED' and m.state()['busy'] is False
+
+
+def test_abort_inside_gripper_publish_is_not_undone(tmp_path):
+    m, io, r, th = _threaded(tmp_path, S(pose='LANE_EAST', drum='GRIPPED'))
+    entered, go = threading.Event(), threading.Event()
+    real = io.gripper
+
+    def slow_grip(cmd):
+        real(cmd)
+        if cmd == 'open' and not entered.is_set():
+            entered.set()
+            go.wait(3)
+    io.gripper = slow_grip
+    m.request_park()
+    assert entered.wait(5)
+    ab = threading.Thread(target=m.request_abort)
+    ab.start()
+    time.sleep(0.1)
+    go.set()
+    ab.join(3)
+    _settle(m, th)
+    i_open = idx(io.log, ('gripper', 'open'))
+    i_est = idx(io.log, ('estop', True))
+    assert i_open < i_est                           # estop came after the publish
+    assert ('gripper', 'stop') in io.log[i_open:]
+    assert _estops(io)[-1] is True
+    s = m.state()
+    assert s['mode'] == 'ABORTED' and s['last_grip_cmd'] == 'open'
+
+
+def test_abort_before_grip_publish_skips_it(tmp_path):
+    m, io, r = make(tmp_path, st=S(pose='LANE_EAST', drum='GRIPPED'))
+    real = io.imu_state
+    fired = []
+
+    def imu_state():   # called by the grip step's preflight, after its first _check
+        if any(e[:2] == ('done', 'steer_straight') for e in io.log) and not fired:
+            fired.append(1)
+            m.request_abort()
+        return real()
+    io.imu_state = imu_state
+    m.request_park()
+    m.run_pending()
+    assert fired and ('gripper', 'open') not in io.log
+    assert m.state()['mode'] == 'ABORTED'
+
+
+def test_abort_before_job_runs_does_nothing(tmp_path):
+    m, io, r = make(tmp_path, st=S(mode='ABORTED'))
+    io.status_d['estopped'] = True
+    assert m.request_loop(1)[0]
+    m.request_abort()
+    m.run_pending()
+    assert False not in _estops(io) and r.starts == []
+    s = m.state()
+    assert s['mode'] == 'ABORTED' and s['busy'] is False
+
+
+def test_abort_returns_promptly_when_stop_blocks(tmp_path):
+    m, io, r = make(tmp_path)
+    released = threading.Event()
+    stopped = threading.Event()
+
+    def blocking_stop(grace=3.0):
+        released.wait(5)
+        stopped.set()
+    r.stop = blocking_stop
+    t0 = time.monotonic()
+    m.request_abort()
+    assert time.monotonic() - t0 < 0.5
+    assert ('estop', True) in io.log and m.state()['mode'] == 'ABORTED'
+    assert not stopped.is_set()
+    released.set()
+    assert stopped.wait(3)   # the stop still happens, on a background thread
+
+
+def test_start_with_estop_held_runs_leave_aborted(tmp_path):
+    m, io, r = make(tmp_path)          # IDLE at Home (e.g. after Manual exit), estop still held
+    io.status_d['estopped'] = True
+    m.request_loop(1)
+    m.run_pending()
+    assert idx(io.log, ('estop', False)) < idx(io.log, ('brake', 'release')) < idx(io.log, ('start',))
+    assert m.state()['mode'] == 'IDLE'
+
+
+def test_park_replan_resets_wait_try(tmp_path):
+    m, io, r = make(tmp_path, st=S(drum='GRIPPED'))
+    t = {}
+
+    def hook(step, el):
+        if step == 'carry' and 't0' not in t:
+            t['t0'] = io.clock()
+            io.front_block = lambda now: now >= t['t0'] + 0.3
+    r.on_poll = hook
+    io.on_front_scan = lambda: m.request_park() if m.state()['wait_try'] == 1 else None
+    seen = []
+    orig_start = r.start
+
+    def start(argv, timeout):
+        orig_start(argv, timeout)
+        if m.state()['mode'] == 'PARKING':
+            seen.append(m.state()['wait_try'])
+            io.front_block = lambda now: False
+    r.start = start
+    m.request_loop(1)
+    m.run_pending()
+    assert seen and seen[0] == 0
+    assert m.state()['mode'] == 'IDLE'
+
+
+def test_grab_stall_retry_then_halt_at_depth_closes(tmp_path):
+    m, io, r = make(tmp_path)
+    r.script['grab'] = [Res('RESULT: HALT: no motion after kick\n'), Res('smooth_halt_wheel.txt')]
+    m.request_loop(1)
+    m.run_pending()
+    grabs = [a for s, a in r.starts if s == 'grab']
+    assert len(grabs) == 2 and grabs[1][grabs[1].index('--kick-v') + 1] == '1.33'
+    assert [e[1] for e in io.log if e[0] == 'gripper'][:2] == ['close', 'stop']
+    assert m.state()['mode'] == 'IDLE'
+
+
+def test_runner_timeout_longer_than_mission_deadline(tmp_path):
+    from stall.steps import step_timeout
+    m, io, r = make(tmp_path)
+    m.request_loop(1)
+    m.run_pending()
+    for (step, _), to in zip(r.starts, r.timeouts):
+        assert to == step_timeout(step) + 5.0
+
+
+def test_plans_and_step_log_are_per_mission(tmp_path):
+    m, io, r = make(tmp_path)
+    m.request_loop(1)
+    m.run_pending()
+    m.request_loop(1)
+    m.run_pending()
+    assert len(m.plans) == 1 and m.step_log[0] == 'steer_left' and m.step_log[-1] == 'home_check'

@@ -10,6 +10,7 @@ plays canned tool outputs (stall/tests/data/*.txt) per step, releasing the
 lines over the step's duration on the fake clock, and updates the world on
 success (grab -> gripped, arc_out/arc_in -> yaw, at_home).
 """
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
@@ -197,6 +198,7 @@ class FakeRunner:
         self.on_line = on_line
         self.script: dict = {}         # step -> list of Res / str, consumed in order
         self.starts: list = []         # (step, argv)
+        self.timeouts: list = []       # timeout passed to each start
         self.on_poll: Optional[Callable[[str, float], None]] = None
         self._step = None
         self._lines: list = []
@@ -205,6 +207,8 @@ class FakeRunner:
         self._stopped = False
         self._done = True
         self._sent = 0
+        self._final = ''
+        self._mu = threading.RLock()   # abort stops from a background thread
 
     @property
     def running(self) -> bool:
@@ -228,6 +232,7 @@ class FakeRunner:
         self._step, self._lines, self._dur = step, text.splitlines(), dur
         self._t0, self._stopped, self._done, self._sent = self.clock(), False, False, 0
         self.starts.append((step, list(argv)))
+        self.timeouts.append(timeout)
         self.io.log.append(('start', step, self.clock()))
 
     def _released(self) -> list:
@@ -242,10 +247,14 @@ class FakeRunner:
 
     def poll(self):
         if self._done:
-            return True, '', None
+            return True, self._final, -2 if self._stopped else 0
         if self.on_poll:
             self.on_poll(self._step, self.clock() - self._t0)
-        if self._done:   # stopped by the hook
+        with self._mu:
+            return self._poll_locked()
+
+    def _poll_locked(self):
+        if self._done:   # stopped (hook or another thread)
             return True, self._final, -2
         lines = self._released()
         if self.clock() - self._t0 >= self._dur:
@@ -257,6 +266,10 @@ class FakeRunner:
         return False, '\n'.join(lines) + ('\n' if lines else ''), None
 
     def stop(self, grace: float = 3.0) -> None:
+        with self._mu:
+            self._stop_locked()
+
+    def _stop_locked(self) -> None:
         if self._done:
             return
         lines = self._released()
