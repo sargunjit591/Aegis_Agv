@@ -15,6 +15,8 @@ import threading
 import time
 from pathlib import Path
 
+import yaml
+
 from stall import steps
 from stall.fakes import FakeIO, FakeRunner
 from stall.mission import Mission
@@ -26,6 +28,9 @@ HERE = Path(__file__).parent
 CONFIG_PATH = HERE / 'config.yaml'
 EXAMPLE_PATH = HERE / 'config.example.yaml'
 STEP_SECONDS = 0.5
+STOP_SETTLE_S = 0.3
+IMU_WAIT_S = 30.0
+MOCK_PIN = '1234'   # mock mode only
 
 
 class MockRunner(FakeRunner):
@@ -43,53 +48,171 @@ def ensure_config(path: Path) -> Path:
     return path
 
 
+def _start_mission(mission):
+    t = threading.Thread(target=mission.run_forever, daemon=True, name='mission')
+    t.start()
+    return t
+
+
+def _make_stop(mission, io, thread, io_stop):
+    """Shutdown: estop first (also in Manual), let it leave, end the mission thread, then stop ROS."""
+    def stop():
+        try:
+            mission.request_abort()
+        except Exception:
+            log.exception('abort at shutdown failed')
+        try:
+            if io.manual_active():
+                io.manual({'cmd': 'estop'})
+        except Exception:
+            log.exception('manual estop at shutdown failed')
+        time.sleep(STOP_SETTLE_S)
+        mission.shutdown()
+        thread.join(3.0)
+        try:
+            io_stop()
+        except Exception:
+            log.exception('io stop failed')
+    return stop
+
+
+class _MockIO(FakeIO):
+    def manual_active(self):
+        return False
+
+
 def build_mock(workdir=None):
     """(app, mission, stop) with fakes. workdir holds the mock's own state and config files."""
+    import bcrypt
     workdir = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix='stall_mock_'))
     cfg_path = ensure_config(workdir / 'config.yaml')
-    io = FakeIO(time.monotonic, lane=0.0, at_home=True)
+    cfg = load_config(cfg_path)
+    cfg['pin_hash'] = bcrypt.hashpw(MOCK_PIN.encode(), bcrypt.gensalt(rounds=6)).decode()  # mock only
+    save_config(cfg_path, cfg)
+    io = _MockIO(time.monotonic, lane=0.0, at_home=True)
     st = StallState(mode='IDLE', pose='HOME', drum='AT_PICKUP', lane_axis_imu=0.0, home_imu=90.0,
                     pose_confirmed=True)
     mission = Mission(io, lambda on_line: MockRunner(io, on_line), workdir / 'stall_state.json',
-                      initial=st, front_mask=load_config(cfg_path).get('mask'))
-    threading.Thread(target=mission.run_forever, daemon=True, name='mission').start()
-    app = create_app(mission, io, cfg_path)
-
-    def stop():
-        mission.request_abort()
-        mission.shutdown()
-    return app, mission, stop
+                      initial=st, front_mask=cfg.get('mask'))
+    thread = _start_mission(mission)
+    return create_app(mission, io, cfg_path), mission, _make_stop(mission, io, thread, lambda: None)
 
 
-def build_real(cfg_path: Path):
-    """(app, mission, stop) on the real robot. Imports rclpy lazily (via RosIO.start)."""
-    from stall.ros_io import RosIO
-    from stall.runner import StepRunner
-
+def make_mask_saver(cfg_path: Path, mission_ref: list):
+    """on_mask callback: write only the mask key (never rewrite a config we could not read) and
+    hand the new mask to the running mission."""
     def save_mask(mask):
-        cfg = load_config(cfg_path)
-        cfg['mask'] = mask
-        save_config(cfg_path, cfg)
+        try:
+            with open(cfg_path) as f:
+                cfg = yaml.safe_load(f)
+            if not isinstance(cfg, dict):
+                raise ValueError('config is not a mapping')
+        except Exception:
+            log.exception('config unreadable; mask not saved to disk')
+            cfg = None
+        if cfg is not None:
+            cfg['mask'] = mask
+            try:
+                save_config(cfg_path, cfg)
+            except Exception:
+                log.exception('could not save mask')
+        if mission_ref:
+            mission_ref[0].set_front_mask(mask)
+    return save_mask
 
-    io = RosIO(on_mask=save_mask)
+
+def build_real(cfg_path: Path, io_factory=None, state_path=STATE_PATH, imu_wait_s=IMU_WAIT_S):
+    """(app, mission, stop) on the real robot. Imports rclpy lazily (via RosIO.start)."""
+    from stall.runner import StepRunner
+    mission_ref: list = []
+    saver = make_mask_saver(cfg_path, mission_ref)
+    if io_factory is None:
+        from stall.ros_io import RosIO
+        io_factory = lambda on_mask: RosIO(on_mask=on_mask)   # noqa: E731
+    io = io_factory(saver)
     io.start()
     t0 = time.monotonic()
-    while io.imu_yaw() is None and time.monotonic() - t0 < 10.0:
+    while io.imu_yaw() is None and time.monotonic() - t0 < imu_wait_s:
         time.sleep(0.1)
-    state = boot_restore(load_state(STATE_PATH), io.imu_yaw())
-    mission = Mission(io, lambda on_line: StepRunner(cwd=steps.TOOLS_DIR, on_line=on_line), STATE_PATH,
-                      initial=state, front_mask=load_config(cfg_path).get('mask'))
-    threading.Thread(target=mission.run_forever, daemon=True, name='mission').start()
-    app = create_app(mission, io, cfg_path)
-
-    def stop():
+    try:
+        state = boot_restore(load_state(state_path), io.imu_yaw())
+        mission = Mission(io, lambda on_line: StepRunner(cwd=steps.TOOLS_DIR, on_line=on_line), state_path,
+                          initial=state, front_mask=load_config(cfg_path).get('mask'))
+        mission_ref.append(mission)
+        thread = _start_mission(mission)
+        app = create_app(mission, io, cfg_path)
+    except Exception:
         try:
-            if mission.state().get('busy'):
-                mission.request_abort()
-            mission.shutdown()
-        finally:
             io.stop()
-    return app, mission, stop
+        except Exception:
+            log.exception('io stop failed')
+        raise
+    return app, mission, _make_stop(mission, io, thread, io.stop)
+
+
+class _SafeMission:
+    """Stands in for Mission when startup failed: ERROR, only Abort offered, nothing moves."""
+
+    def __init__(self, reason: str):
+        self.msg = ("The AGV software could not start: %s. Staff: restart the AGV." % reason)
+
+    def state(self):
+        return dict(mode='ERROR', pose='UNKNOWN', drum='UNKNOWN', cycle=0, cycles_total=0, step='',
+                    busy=False, last_error=self.msg, allowed=['abort'], message=self.msg,
+                    step_text='', health={}, wait_try=0, pose_confirmed=False)
+
+    def request_loop(self, x):
+        return False, self.msg
+
+    request_park = lambda self: (False, self.msg)   # noqa: E731
+
+    def request_abort(self):
+        pass
+
+    def ack_error(self):
+        pass
+
+    def enter_manual(self):
+        return False
+
+    def mark_manual_moved(self):
+        pass
+
+    def exit_manual(self, at_home, drum):
+        pass
+
+
+class _SafeIO:
+    def manual_active(self):
+        return False
+
+    def set_manual(self, active):
+        pass
+
+    def manual(self, cmd):
+        return False, 'The AGV software did not start.'
+
+    def status(self):
+        return {}
+
+
+def build_fallback(cfg_path: Path, reason: str):
+    app = create_app(_SafeMission(reason), _SafeIO(), cfg_path)
+    return app, None, lambda: None
+
+
+def build_real_or_fallback(cfg_path: Path, **kw):
+    try:
+        return build_real(cfg_path, **kw)
+    except Exception as e:
+        log.exception('startup failed')
+        reason = (str(e).splitlines() or [type(e).__name__])[0][:120] or type(e).__name__
+        try:
+            return build_fallback(cfg_path, reason)
+        except Exception:
+            log.exception('could not even build the web app; exiting')
+            time.sleep(30)
+            raise SystemExit(1)
 
 
 def main(argv=None) -> int:
@@ -103,10 +226,11 @@ def main(argv=None) -> int:
 
     if args.mock:
         app, mission, stop = build_mock()
+        cfg_path = None
     else:
         cfg_path = ensure_config(Path(args.config))
-        app, mission, stop = build_real(cfg_path)
-    port = args.port or int(load_config(args.config if not args.mock else CONFIG_PATH).get('port', 8080))
+        app, mission, stop = build_real_or_fallback(cfg_path)
+    port = args.port or int(load_config(cfg_path or CONFIG_PATH).get('port', 8080))
 
     from werkzeug.serving import make_server
     srv = make_server(args.host, port, app, threaded=True)

@@ -19,6 +19,9 @@ trusts Home, anything else shows an ERROR asking staff to put the AGV at Home an
 - Manual (staff PIN): drive, steer, gripper and brake by hand. Locks itself after 180 s idle. Any
   manual motion makes the position unknown until staff confirm where the AGV is.
 
+## Network
+The page is plain HTTP on the stall LAN: keep the AGV's Wi-Fi private (do not expose port 8080 beyond it).
+
 ## Staff PIN
 `python3 -m stall.set_pin` (4-6 digits, stored as a bcrypt hash in `stall/config.yaml`).
 5 wrong tries lock PIN entry for 60 s.
@@ -34,7 +37,7 @@ With the AGV parked and the stall clear, use the calibrate-mask control in Manua
 
 ## Run on a laptop (no robot, no ROS)
 `python3 -m stall.stall_supervisor --mock --port 8081` then open `http://localhost:8081/`. Steps are fake
-and take about 0.5 s each. Never imports rclpy.
+and take about 0.5 s each. Never imports rclpy. The mock has a demo staff PIN `1234` (mock only; the real supervisor uses the PIN from `set_pin`).
 
 ## Config
 `stall/config.yaml` is created from `stall/config.example.yaml` on first start and is not tracked in git.

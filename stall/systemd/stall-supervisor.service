@@ -3,6 +3,7 @@ Description=Stall demo supervisor (web UI on port 8080)
 After=network.target
 After=agv-bridge.service agv-lidar-front.service agv-lidar-rear.service agv-imu.service agv-oak.service
 Wants=agv-bridge.service agv-lidar-front.service agv-lidar-rear.service agv-imu.service agv-oak.service
+
 [Service]
 Type=simple
 User=sargunjit

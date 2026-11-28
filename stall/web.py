@@ -100,7 +100,7 @@ def save_config(path, cfg: dict) -> None:
     """Atomic write (tmp + os.replace), keeping the file's header comment."""
     path = Path(path)
     head = _header(path)
-    tmp = path.with_name(path.name + '.tmp')
+    tmp = path.with_name('%s.%d.%d.tmp' % (path.name, os.getpid(), threading.get_ident()))
     with open(tmp, 'w') as f:
         f.write(head)
         yaml.safe_dump(cfg, f, default_flow_style=None, sort_keys=False)

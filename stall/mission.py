@@ -326,6 +326,15 @@ class Mission:
         threading.Thread(target=self._bg_stop, name='stall-abort-stop', daemon=True).start()
         self._q.put(_Job('abort'))
 
+    def _mask_now(self) -> list:
+        with self._lock:
+            return self._mask
+
+    def set_front_mask(self, mask) -> None:
+        """Use a newly calibrated front-lidar mask from now on (any thread)."""
+        with self._lock:
+            self._mask = list(mask) if mask is not None else list(DEFAULT_FRONT_MASK)
+
     def _bg_stop(self) -> None:
         with self._run_lock:   # barrier: a start that passed its check has finished
             pass
@@ -735,7 +744,7 @@ class Mission:
             if sc is None:
                 return True
             arc = step in ARCS
-            count = max(count, intrusion.front_intrusion(sc[0], sc[1], self._mask,
+            count = max(count, intrusion.front_intrusion(sc[0], sc[1], self._mask_now(),
                                                          None if arc else self._end_tape, arc))
         if step in REVERSE_STEPS:
             sc = io.rear_scan()
