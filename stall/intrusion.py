@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 OAK_STALE_BLOCKS = True  # stale OAK while reversing with the drum = blocked
-MASK_MARGIN_M = 0.05
+MASK_MARGIN_M = 0.05  # tolerance ADDED to the recorded minimum (see record_mask)
 INTRUSION_MIN_POINTS = 5
 
 
@@ -28,16 +28,29 @@ def _bins(angles_deg):
 
 
 def record_mask(scans):
-    """Per-1-degree-bin minimum range over the scans, minus 0.05 m.
-    360 entries, inf where no valid return."""
+    """Per-1-degree-bin minimum range over the scans, plus a 0.05 m tolerance
+    (a point at or nearer than the mask is own structure, so the margin must be
+    added or the structure itself would count as foreign). 360 entries, inf
+    where no valid return (inf = no structure there)."""
     m = np.full(360, np.inf)
     for angles, ranges in scans:
         a = np.asarray(angles, dtype=np.float64)
         r = np.asarray(ranges, dtype=np.float64)
         ok = np.isfinite(r) & (r > 0.0)
         np.minimum.at(m, _bins(a[ok]), r[ok])
-    m = m - MASK_MARGIN_M  # inf - 0.05 stays inf
+    m = m + MASK_MARGIN_M  # inf stays inf
     return [float(v) for v in m]
+
+
+def _threshold(mask, bins):
+    """Per point: largest finite mask value among bins-1, bins, bins+1
+    (so structure jittering over a 1 deg edge does not leak); 0 if none is
+    finite (inf = no structure recorded)."""
+    m = np.asarray(mask, dtype=np.float64)
+    if m.shape != (360,):
+        raise ValueError("mask must have 360 entries, got %s" % (m.shape,))
+    f = np.where(np.isfinite(m), m, 0.0)
+    return np.maximum(np.maximum(f[(bins - 1) % 360], f[bins]), f[(bins + 1) % 360])
 
 
 def front_intrusion(angles_deg, ranges, mask, end_tape, arc):
@@ -48,13 +61,13 @@ def front_intrusion(angles_deg, ranges, mask, end_tape, arc):
     a, r = a[ok], r[ok]
     if r.size == 0:
         return 0
-    foreign = r > np.asarray(mask, dtype=np.float64)[_bins(a)]
+    foreign = r > _threshold(mask, _bins(a))
     a, r = a[foreign], r[foreign]
     if arc:
         wrapped = 180.0 - np.mod(180.0 - a, 360.0)
         inside = (r <= 0.8) & (np.abs(wrapped) <= 45.0)
     else:
-        x_max = min(1.0, end_tape + 0.1) if end_tape else 1.0
+        x_max = min(1.0, end_tape + 0.1) if end_tape is not None else 1.0
         rad = np.radians(a)
         x, y = r * np.cos(rad), r * np.sin(rad)
         inside = (np.abs(y) <= 0.55) & (x > 0.0) & (x <= x_max)

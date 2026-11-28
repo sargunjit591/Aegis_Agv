@@ -22,8 +22,8 @@ def test_record_mask_min_minus_margin():
     s2 = (np.array([0.0, 10.0]), np.array([0.45, 0.60]))
     m = I.record_mask([s1, s2])
     assert len(m) == 360
-    assert abs(m[0] - 0.40) < 1e-9
-    assert abs(m[10] - 0.35) < 1e-9
+    assert abs(m[0] - 0.50) < 1e-9
+    assert abs(m[10] - 0.45) < 1e-9
     assert m[100] == float("inf")
 
 
@@ -134,3 +134,30 @@ def test_detect_timing_blank():
     print("detect time %.3f s" % dt)
     assert boxes == []
     assert dt < 1.0
+
+
+def test_inf_mask_means_everything_foreign():
+    a, r = pts([(0.4, y) for y in (-0.1, -0.05, 0.0, 0.05, 0.1, 0.12)])
+    assert I.front_intrusion(a, r, [float("inf")] * 360, None, False) >= 5
+
+
+def test_structure_jitter_across_bin_edges_ignored():
+    mask = I.record_mask([(np.array([10.0]), np.array([0.45]))])
+    a = np.array([9.0, 10.0, 11.0] * 3)
+    r = np.full(a.shape, 0.45)
+    assert I.front_intrusion(a, r, mask, None, False) == 0
+    # a real person nearby but farther is still seen
+    assert I.front_intrusion(a, r + 0.3, mask, None, False) == 9
+
+
+def test_end_tape_zero_is_not_none():
+    mask = flat_mask(0.3)
+    a, r = pts([(0.5, y) for y in (-0.1, -0.05, 0.0, 0.05, 0.1, 0.12)])
+    assert I.front_intrusion(a, r, mask, 0.0, False) == 0
+    assert I.front_intrusion(a, r, mask, None, False) >= 5
+
+
+def test_mask_length_validated():
+    import pytest
+    with pytest.raises(ValueError):
+        I.front_intrusion(np.zeros(6), np.full(6, 0.5), [0.3] * 359, None, False)
