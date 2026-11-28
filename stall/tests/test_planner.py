@@ -18,8 +18,9 @@ ROWS = [
     ('LANE', 'GRIPPED', ['steer_straight', 'return', *GRIP_TAIL]),
     ('LANE_EAST', 'GRIPPED', ['steer_straight', *GRIP_TAIL]),
     *[(p, d, ['steer_straight', 'fwd_empty', *PARK_SEQ])
-      for p in ('LANE_WEST', 'LANE', 'LANE_EAST') for d in ('AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
-    *[('ARC_OUT', d, ['steer_left', 'arc_out', 'steer_straight', 'fwd_empty', *PARK_SEQ])
+      for p in ('LANE', 'LANE_EAST') for d in ('AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
+    *[('LANE_WEST', d, ['steer_straight', *PARK_SEQ]) for d in ('AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
+    *[('ARC_OUT', d, ['steer_left', 'arc_out', 'steer_straight', *PARK_SEQ])
       for d in ('GRIPPED', 'AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
     *[('ARC_IN', d, ['steer_left', 'arc_in', 'steer_straight', 'home_check'])
       for d in ('GRIPPED', 'AT_PICKUP', 'IN_LANE', 'UNKNOWN')],
@@ -88,8 +89,19 @@ def test_allowed_busy_only_abort():
     assert allowed_actions(S(mode='IDLE', busy=True)) == {'abort'}
 
 
-def test_allowed_error_only_abort_ack():
-    assert allowed_actions(S('UNKNOWN', mode='ERROR')) == {'abort', 'ack_error'}
+def test_allowed_error_abort_ack_manual():
+    assert allowed_actions(S('UNKNOWN', mode='ERROR')) == {'abort', 'ack_error', 'manual'}
+
+
+def test_allowed_error_ignores_stale_busy():
+    assert allowed_actions(S('UNKNOWN', mode='ERROR', busy=True)) == {'abort', 'ack_error', 'manual'}
+
+
+def test_loop_from_lane_west_no_fwd_empty_in_home_part():
+    st = S('LANE_WEST', 'AT_PICKUP')
+    assert 'fwd_empty' not in plan_home(st)
+    p = plan_loop(st, 1)
+    assert 'fwd_empty' not in p[:p.index('grab')]
 
 
 def test_allowed_manual_only_abort():

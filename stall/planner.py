@@ -22,9 +22,11 @@ def plan_home(st: StallState):
     if pose in _LANE:
         if drum == 'GRIPPED':
             return ['steer_straight'] + ([] if pose == 'LANE_EAST' else ['return']) + tail
+        if pose == 'LANE_WEST':
+            return ['steer_straight', *PARK_SEQ]
         return ['steer_straight', 'fwd_empty', *PARK_SEQ]
     if pose == 'ARC_OUT':
-        return ['steer_left', 'arc_out', 'steer_straight', 'fwd_empty', *PARK_SEQ]
+        return ['steer_left', 'arc_out', 'steer_straight', *PARK_SEQ]
     if pose == 'ARC_IN':
         return ['steer_left', 'arc_in', 'steer_straight', 'home_check']
     return None
@@ -79,10 +81,9 @@ def effect_on_success(step: str, st: StallState) -> dict:
 def allowed_actions(st: StallState) -> set:
     """Buttons enabled in the UI, from {'park','loop','abort','manual','ack_error'}."""
     acts = {'abort'}
-    if st.busy or st.mode == 'MANUAL':
-        return acts
     if st.mode == 'ERROR':
-        acts.add('ack_error')
+        return acts | {'ack_error', 'manual'}
+    if st.busy or st.mode == 'MANUAL':
         return acts
     if st.mode in ('IDLE', 'ABORTED'):
         acts.add('manual')
