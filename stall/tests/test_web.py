@@ -431,3 +431,14 @@ def test_config_file_loads():
     # The shipped template has no PIN; once staff run set_pin.py it holds a hash, so only check shape.
     cfg = web.load_config(Path(web.__file__).parent / 'config.yaml')
     assert isinstance(cfg['pin_hash'], str) and cfg['port'] == 8080 and 'mask' in cfg
+
+
+def test_pin_set_while_running_is_picked_up(tmp_path):
+    from stall import set_pin
+    m, io = FakeMission(), FakeManualIO()
+    p = write_cfg(tmp_path, pin='')
+    c = web.create_app(m, io, p, clock=FakeClock()).test_client()
+    assert c.post('/api/manual/unlock', json={'pin': '8642'}).status_code == 403
+    answers = iter(['8642', '8642'])
+    assert set_pin.main(config_path=p, getpass_fn=lambda prompt: next(answers), rounds=4) == 0
+    assert c.post('/api/manual/unlock', json={'pin': '8642'}).status_code == 200

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>AEGIS AGV</title>
+<style>
+:root{
+  --bg:#11151a; --card:#1b2128; --card2:#232b34; --line:#33404c; --text:#eef2f5; --muted:#9aa7b3;
+  --green:#2fb36b; --blue:#2f7fe0; --red:#d93a3a; --amber:#e8a325; --grey:#5b6670;
+  --btn:#2b3540; --btn-on:#3a4756;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;}
+body{-webkit-tap-highlight-color:transparent;}
+button{font:inherit;color:var(--text);background:var(--btn);border:2px solid var(--line);border-radius:14px;
+  cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+button:disabled{opacity:.35;cursor:not-allowed;}
+button:not(:disabled):active{background:var(--btn-on);}
+input{font:inherit;color:var(--text);background:var(--card2);border:2px solid var(--line);border-radius:10px;
+  padding:10px;width:110px;}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0b0e12;border-bottom:2px solid var(--line);
+  flex-wrap:wrap;}
+header h1{margin:0;font-size:24px;letter-spacing:.12em;flex:1;white-space:nowrap;}
+.tab{padding:14px 26px;font-size:20px;min-width:160px;}
+.tab.active{background:var(--blue);border-color:var(--blue);}
+main{max-width:1100px;margin:0 auto;padding:16px;}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px;}
+.card h2{margin:0 0 12px;font-size:16px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
+.status{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--grey);flex:none;}
+.dot.green{background:var(--green);} .dot.blue{background:var(--blue);} .dot.red{background:var(--red);}
+.dot.amber{background:var(--amber);}
+.status .label{font-size:30px;font-weight:700;}
+.status .mode{font-size:24px;}
+.line{margin:10px 0 0;font-size:21px;}
+.muted{color:var(--muted);}
+.health{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:17px;}
+.health span{display:inline-flex;align-items:center;gap:7px;}
+.health .dot{width:16px;height:16px;}
+.wait{margin-top:12px;padding:12px 14px;border-radius:12px;background:#3b2f12;border:2px solid var(--amber);font-size:21px;}
+.errbox{margin-top:12px;padding:14px;border-radius:12px;background:#3a1717;border:2px solid var(--red);font-size:21px;}
+.errbox button{margin-top:12px;padding:16px 22px;min-height:64px;}
+.main-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px;}
+.big{min-height:130px;font-size:32px;font-weight:800;letter-spacing:.08em;}
+.big.abort{background:var(--red);border-color:#ff6b6b;}
+.big.abort:active{background:#b02020;}
+.hidden{display:none !important;}
+/* modals */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;}
+.dialog{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;width:min(640px,100%);
+  max-height:100%;overflow:auto;}
+.dialog h3{margin:0 0 14px;font-size:26px;}
+.dialog p{font-size:20px;margin:0 0 16px;}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:12px 0 20px;}
+.pick button{min-height:110px;font-size:40px;font-weight:800;}
+.pick button.sel{background:var(--blue);border-color:#7fb2ff;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.row2 button,.col button{min-height:90px;font-size:24px;font-weight:700;}
+.col{display:grid;gap:12px;}
+.go{background:var(--green);border-color:#6fe0a2;}
+/* pin pad */
+.pinshow{font-size:44px;letter-spacing:.35em;text-align:center;min-height:60px;margin-bottom:10px;}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:420px;margin:0 auto;}
+.pad button{min-height:86px;font-size:34px;font-weight:700;}
+.pinmsg{text-align:center;min-height:28px;color:var(--amber);font-size:19px;margin:10px 0;}
+/* manual */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;}
+.mgrid .card{margin:0;}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0;}
+.ctl button{min-height:66px;padding:0 18px;font-size:20px;flex:1;}
+.hold{min-height:96px !important;font-size:24px !important;font-weight:800;touch-action:none;}
+.hold.on{background:var(--blue);border-color:#7fb2ff;}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.readouts div{background:var(--card2);border-radius:12px;padding:10px 12px;}
+.readouts b{display:block;font-size:26px;}
+.estop{background:var(--red);border-color:#ff6b6b;min-height:110px !important;font-size:28px !important;font-weight:800;}
+.hint{color:var(--muted);font-size:16px;}
+input[type=range]{width:100%;height:40px;}
+/* overlay + toast */
+#overlay{position:fixed;inset:0;background:rgba(5,8,12,.93);z-index:50;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:26px;text-align:center;padding:16px;}
+#overlay .t{font-size:44px;font-weight:800;}
+#overlay .s{font-size:21px;color:var(--muted);max-width:640px;}
+#overlay button{min-height:120px;min-width:300px;}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#000;border:2px solid var(--line);
+  border-radius:14px;padding:16px 22px;font-size:20px;z-index:60;max-width:92vw;text-align:center;}
+#toast.bad{border-color:var(--red);}
+@media (max-width:700px){
+  .main-btns{grid-template-columns:1fr;}
+  .pick{grid-template-columns:repeat(5,1fr);}
+  .tab{min-width:0;padding:12px 16px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AEGIS AGV</h1>
+  <button class="tab active" id="tabAuto">Automatic</button>
+  <button class="tab" id="tabManual">Manual 🔒</button>
+</header>
+
+<main>
+<!-- ===================== Automatic ===================== -->
+<section id="pageAuto">
+  <div class="card">
+    <h2>Current operation</h2>
+    <div class="status">
+      <div class="dot" id="stDot"></div>
+      <span class="label" id="stLabel">—</span>
+      <span class="mode muted" id="stMode"></span>
+    </div>
+    <p class="line" id="stLoop"></p>
+    <p class="line" id="stStep"></p>
+    <p class="line"><span class="muted">Position:</span> <span id="stPose">—</span>
+      &nbsp;·&nbsp; <span class="muted">Drum:</span> <span id="stDrum">—</span></p>
+    <div class="health" id="health"></div>
+    <div class="wait hidden" id="stWait"></div>
+    <div class="errbox hidden" id="stErr">
+      <div id="stErrMsg"></div>
+      <button id="btnAck">Staff: enter PIN to clear</button>
+    </div>
+    <div class="main-btns">
+      <button class="big" id="btnPark" disabled>PARK</button>
+      <button class="big" id="btnLoop" disabled>LOOP</button>
+      <button class="big abort" id="btnAbort">■ ABORT</button>
+    </div>
+    <p class="line"><span class="muted">Last message:</span> <span id="stMsg">—</span></p>
+  </div>
+</section>
+
+<!-- ===================== Manual ===================== -->
+<section id="pageManual" class="hidden">
+  <div class="card" id="manLocked">
+    <h2>Manual control — staff only</h2>
+    <p class="line" id="manLockedText">Enter the staff PIN to use Manual control.</p>
+    <div id="manPadHost"></div>
+  </div>
+
+  <div id="manOpen" class="hidden">
+    <div class="card">
+      <h2>Manual control</h2>
+      <div class="ctl">
+        <span class="line" id="manExpiry" style="flex:2;margin:0"></span>
+        <button id="btnLock">Lock</button>
+        <button id="btnExit" class="go">Leave Manual</button>
+      </div>
+      <div class="readouts">
+        <div><span class="muted">Wheel angle</span><b id="roAngle">—</b></div>
+        <div><span class="muted">Volts</span><b id="roVolts">—</b></div>
+        <div><span class="muted">Direction</span><b id="roDir">—</b></div>
+        <div><span class="muted">Brake</span><b id="roBrake">—</b></div>
+        <div><span class="muted">E-stop</span><b id="roEstop">—</b></div>
+        <div><span class="muted">Link</span><b id="roLink">—</b></div>
+      </div>
+    </div>
+
+    <div class="mgrid">
+      <div class="card">
+        <h2>Drive</h2>
+        <div class="ctl">
+          <button class="hold" data-group="drive" data-dir="fwd">▲ Forward</button>
+          <button class="hold" data-group="drive" data-dir="rev">▼ Reverse</button>
+        </div>
+        <div class="hint">Hold to drive. Let go to stop.</div>
+        <p class="line">Forward speed: <b id="spdVal">0</b> %</p>
+        <input type="range" id="speed" min="0" max="100" step="1" value="0">
+        <div class="ctl">
+          <input type="number" id="voltIn" min="0.8" max="2.2" step="0.01" placeholder="1.60" inputmode="decimal">
+          <span>V</span>
+          <button id="btnSetV">Set V</button>
+        </div>
+        <div class="hint">Forward volts 0.8 – 2.2 V · starts moving at about 1.50 V</div>
+        <h2 style="margin-top:16px">Brake</h2>
+        <div class="ctl">
+          <button data-cmd='{"cmd":"brake","mode":"auto"}'>Auto</button>
+          <button data-cmd='{"cmd":"brake","mode":"apply"}'>Apply</button>
+          <button data-cmd='{"cmd":"brake","mode":"release"}'>Release</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Steering</h2>
+        <div class="ctl">
+          <input type="number" id="steerDeg" min="-45" max="45" step="0.5" placeholder="0.0" inputmode="decimal">
+          <span>°</span>
+          <button id="btnGoTo">Go to</button>
+        </div>
+        <div class="ctl">
+          <button data-cmd='{"cmd":"steer_center"}'>Centre 0°</button>
+          <button data-cmd='{"cmd":"steer_cancel"}'>Cancel</button>
+        </div>
+        <div class="ctl">
+          <button class="hold" data-group="steer" data-dir="left">◀ Left</button>
+          <button class="hold" data-group="steer" data-dir="right">Right ▶</button>
+        </div>
+        <div class="ctl">
+          <input type="number" id="steerSecs" min="0.05" max="4" step="0.1" placeholder="1.0" inputmode="decimal">
+          <span>s</span>
+          <button id="btnSteerL">◀ Run</button>
+          <button id="btnSteerR">Run ▶</button>
+        </div>
+        <div class="ctl"><button id="btnZero">Set 0° here</button></div>
+        <div class="hint">Limit ±45° · timed run at most 4 s</div>
+      </div>
+
+      <div class="card">
+        <h2>Gripper</h2>
+        <div class="ctl">
+          <button class="hold" data-group="grip" data-dir="open">⊃⊂ Open</button>
+          <button class="hold" data-group="grip" data-dir="close">⊂⊃ Close</button>
+        </div>
+        <div class="ctl">
+          <input type="number" id="gripSecs" min="0.05" max="15" step="0.1" placeholder="4.0" inputmode="decimal">
+          <span>s</span>
+          <button id="btnGripO">Open</button>
+          <button id="btnGripC">Close</button>
+        </div>
+        <div class="hint">Hold to move the jaws, or run for a set time (4 s = full stroke).</div>
+      </div>
+
+      <div class="card">
+        <h2>E-stop</h2>
+        <div class="ctl">
+          <button class="estop" data-cmd='{"cmd":"estop"}'>Emergency stop</button>
+          <button data-cmd='{"cmd":"estop_reset"}' style="min-height:110px">Reset E-stop</button>
+        </div>
+        <h2 style="margin-top:16px">Front lidar outline</h2>
+        <div class="ctl"><button id="btnMask">Calibrate mask</button></div>
+        <div class="hint">Records the AGV's own structure from 20 front lidar scans.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== Modals ===================== -->
+<div class="modal hidden" id="mLoop"><div class="dialog">
+  <h3>How many loops?</h3>
+  <div class="pick" id="loopPick">
+    <button data-x="1">1</button><button data-x="2">2</button><button data-x="3">3</button>
+    <button data-x="4">4</button><button data-x="5">5</button>
+  </div>
+  <div class="row2"><button id="loopCancel">Cancel</button><button id="loopOk" class="go" disabled>Confirm</button></div>
+</div></div>
+
+<div class="modal hidden" id="mPark"><div class="dialog">
+  <h3>Send the AGV home?</h3>
+  <p id="parkText">The AGV will drive back to its parking spot.</p>
+  <div class="row2"><button id="parkCancel">Cancel</button><button id="parkOk" class="go">Park</button></div>
+</div></div>
+
+<div class="modal hidden" id="mPin"><div class="dialog">
+  <h3 id="pinTitle">Staff PIN</h3>
+  <div id="pinModalHost"></div>
+  <div class="row2" style="margin-top:14px"><button id="pinCancel">Cancel</button><span></span></div>
+</div></div>
+
+<div class="modal hidden" id="mConfirm"><div class="dialog">
+  <h3 id="cfTitle">Are you sure?</h3>
+  <p id="cfText"></p>
+  <div class="row2"><button id="cfCancel">Cancel</button><button id="cfOk" class="go">Yes</button></div>
+</div></div>
+
+<div class="modal hidden" id="mExit"><div class="dialog">
+  <h3>Leave Manual</h3>
+  <div id="exitStep1" class="col">
+    <p>Where is the AGV now?</p>
+    <button id="exitHome" class="go">The AGV is at Home now (I parked it)</button>
+    <button id="exitUnknown">Leave position unknown</button>
+    <button id="exitCancel">Cancel</button>
+  </div>
+  <div id="exitStep2" class="col hidden">
+    <p>Where is the drum?</p>
+    <button data-drum="GRIPPED">Holding the drum</button>
+    <button data-drum="AT_PICKUP">Drum at the pickup</button>
+    <button data-drum="IN_LANE">Drum in the lane</button>
+    <button id="exitBack">Back</button>
+  </div>
+</div></div>
+
+<div id="overlay" class="hidden">
+  <div class="t">Reconnecting…</div>
+  <div class="s">This screen lost contact with the AGV. Any mission keeps running on the AGV.
+    Abort below is still tried if the connection comes back.</div>
+  <button class="big abort" id="btnAbort2">■ ABORT</button>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const POSE = {HOME:'At Home', ARC_OUT:'Turning out of the parking spot', LANE_WEST:'West end of the lane',
+  LANE_EAST:'East end of the lane', LANE:'In the lane', ARC_IN:'Turning into the parking spot', UNKNOWN:'Unknown'};
+const DRUM = {GRIPPED:'Holding the drum', AT_PICKUP:'Drum at the pickup', IN_LANE:'Drum in the lane', UNKNOWN:'Unknown'};
+const HEALTH = [['status','Bridge'],['imu','IMU'],['scan','Front lidar'],['scan_rear','Rear lidar'],['oak','Rear camera']];
+
+let S = null;            // last /api/state
+let fails = 0, inflight = false;
+let token = null;        // Manual session token (memory only)
+let tab = 'auto';
+let waitSeen = {n: 0, t: 0};
+
+// ---------------------------------------------------------------- network
+async function req(method, url, body, timeoutMs) {
+  const ctl = new AbortController();
+  const tm = setTimeout(() => ctl.abort(), timeoutMs || 4000);
+  try {
+    const r = await fetch(url, {method, signal: ctl.signal, cache: 'no-store',
+      headers: body ? {'Content-Type': 'application/json'} : {},
+      body: body ? JSON.stringify(body) : undefined});
+    let d = {};
+    try { d = await r.json(); } catch (e) {}
+    return {ok: r.ok, status: r.status, d};
+  } catch (e) {
+    return {ok: false, status: 0, d: {error: 'The AGV did not answer. Check the Wi-Fi and try again.'}};
+  } finally { clearTimeout(tm); }
+}
+async function post(url, body, timeoutMs, quiet) {
+  const r = await req('POST', url, body || {}, timeoutMs);
+  if (!r.ok) toast(r.d.error || 'That did not work.', true);
+  else if (!quiet && r.d.message && r.d.message !== 'ok') toast(r.d.message);
+  poll();
+  return r;
+}
+
+let toastT = 0;
+function toast(msg, bad) {
+  const t = $('toast');
+  t.textContent = msg; t.className = bad ? 'bad' : '';
+  clearTimeout(toastT); toastT = setTimeout(() => t.className = 'hidden', bad ? 6000 : 3000);
+}
+
+async function poll() {
+  if (inflight) return;
+  inflight = true;
+  const r = await req('GET', '/api/state', null, 2000);
+  inflight = false;
+  if (r.ok) { fails = 0; S = r.d; render(); }
+  else { fails++; if (r.status === 503 && r.d.error) $('stMsg').textContent = r.d.error; }
+  $('overlay').classList.toggle('hidden', fails < 2);
+}
+
+// ---------------------------------------------------------------- render
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+function allowed(a) { return !!(S && Array.isArray(S.allowed) && S.allowed.indexOf(a) >= 0); }
+
+function render() {
+  const s = S;
+  let dot = 'green', label = 'Idle', mode = '';
+  if (s.mode === 'ERROR') { dot = 'red'; label = 'Error'; }
+  else if (s.mode === 'ABORTED') { dot = 'amber'; label = 'Aborted'; }
+  else if (s.busy || s.mode === 'MANUAL') { dot = 'blue'; label = 'Busy'; }
+  mode = {IDLE: s.pose === 'HOME' ? 'Parked' : 'Ready', LOOP: 'Loop', PARKING: 'Going home',
+    ABORTED: 'Stopped', ERROR: 'Needs staff', MANUAL: 'Manual control (staff)'}[s.mode] || '';
+  $('stDot').className = 'dot ' + dot;
+  $('stLabel').textContent = label;
+  $('stMode').textContent = mode;
+  $('stLoop').textContent = (s.mode === 'LOOP' && s.busy && s.cycles_total)
+    ? (s.cycle ? `Loop ${s.cycle} of ${s.cycles_total}` : `Getting ready for ${s.cycles_total} loop${s.cycles_total > 1 ? 's' : ''}`) : '';
+  const waiting = /^Waiting for the path/.test(s.step_text || '');
+  $('stStep').textContent = (s.busy && !waiting) ? cap(s.step_text) : '';
+  $('stPose').textContent = POSE[s.pose] || 'Unknown';
+  $('stDrum').textContent = DRUM[s.drum] || 'Unknown';
+
+  const h = s.health || {};
+  const hb = $('health'); hb.textContent = '';
+  for (const [k, name] of HEALTH) {
+    const sp = document.createElement('span');
+    const d = document.createElement('i');
+    d.className = 'dot ' + (h[k] === true ? 'green' : h[k] === false ? 'red' : '');
+    sp.appendChild(d); sp.appendChild(document.createTextNode(name));
+    hb.appendChild(sp);
+  }
+
+  // visitor wait (the 30 s countdown is timed on this screen from when the try started)
+  const w = $('stWait');
+  if (waiting && s.wait_try) {
+    if (waitSeen.n !== s.wait_try) waitSeen = {n: s.wait_try, t: Date.now()};
+    const left = Math.max(0, 30 - Math.floor((Date.now() - waitSeen.t) / 1000));
+    w.textContent = `Waiting for the path to clear — try ${s.wait_try} of 5` +
+      (left > 0 ? ` · checking again in about ${left} s` : ' · checking the path is clear');
+    w.classList.remove('hidden');
+  } else { w.classList.add('hidden'); waitSeen = {n: 0, t: 0}; }
+
+  const isErr = s.mode === 'ERROR';
+  $('stErr').classList.toggle('hidden', !isErr);
+  if (isErr) $('stErrMsg').textContent = s.last_error || s.message || 'The AGV has an error.';
+  $('btnAck').disabled = !allowed('ack_error');
+  $('stMsg').textContent = s.message || '—';
+
+  $('btnPark').disabled = !allowed('park');
+  $('btnLoop').disabled = !allowed('loop');
+  // Abort is never disabled.
+  renderManual();
+}
+
+function renderManual() {
+  const s = S;
+  const open = !!(s && s.manual_unlocked && token);
+  if (s && !s.manual_unlocked && token) { token = null; releaseAll(false); }
+  $('tabManual').textContent = open ? 'Manual 🔓' : 'Manual 🔒';
+  $('manLocked').classList.toggle('hidden', open);
+  $('manOpen').classList.toggle('hidden', !open);
+  if (!s) return;
+  let txt = 'Enter the staff PIN to use Manual control.';
+  if (!s.pin_set) txt = 'No staff PIN is set. Staff: run set_pin.py on the AGV.';
+  else if (s.pin_lockout_s > 0) txt = `Too many wrong PINs. Try again in ${Math.ceil(s.pin_lockout_s)} seconds.`;
+  else if (s.mode === 'MANUAL') txt = 'Manual control was locked. Enter the PIN to continue, or to leave Manual.';
+  else if (!allowed('manual')) txt = 'Manual is only available when the AGV is not running a mission.';
+  $('manLockedText').textContent = txt;
+  if (!open) return;
+  const e = Math.round(s.manual_expires_in || 0);
+  $('manExpiry').textContent = `Locks after 3 minutes without use (${Math.floor(e / 60)}:${String(e % 60).padStart(2, '0')} left).`;
+  const b = s.bridge_status || {};
+  const num = (v, d, u) => (typeof v === 'number') ? v.toFixed(d) + u : '—';
+  $('roAngle').textContent = num(b.steer_angle_deg, 1, '°');
+  $('roVolts').textContent = num(b.throttle_v, 2, ' V');
+  $('roDir').textContent = b.direction ? cap(String(b.direction)) : '—';
+  $('roBrake').textContent = b.brake ? cap(String(b.brake)) : '—';
+  $('roEstop').textContent = b.estopped === true ? 'ON' : b.estopped === false ? 'Off' : '—';
+  const link = (s.health || {}).status;
+  $('roLink').textContent = link === true ? 'OK' : link === false ? 'Lost' : '—';
+}
+
+// ---------------------------------------------------------------- tabs
+function showTab(t) {
+  if (t !== 'manual') releaseAll(true);
+  tab = t;
+  $('tabAuto').classList.toggle('active', t === 'auto');
+  $('tabManual').classList.toggle('active', t === 'manual');
+  $('pageAuto').classList.toggle('hidden', t !== 'auto');
+  $('pageManual').classList.toggle('hidden', t !== 'manual');
+}
+$('tabAuto').onclick = () => showTab('auto');
+$('tabManual').onclick = () => showTab('manual');
+
+// ---------------------------------------------------------------- modals
+function openM(id) { $(id).classList.remove('hidden'); }
+function closeM(id) { $(id).classList.add('hidden'); }
+
+let loopX = 0;
+$('btnLoop').onclick = () => {
+  loopX = 0;
+  document.querySelectorAll('#loopPick button').forEach(b => b.classList.remove('sel'));
+  $('loopOk').disabled = true; openM('mLoop');
+};
+document.querySelectorAll('#loopPick button').forEach(b => b.onclick = () => {
+  loopX = parseInt(b.dataset.x, 10);
+  document.querySelectorAll('#loopPick button').forEach(o => o.classList.toggle('sel', o === b));
+  $('loopOk').disabled = false;
+});
+$('loopCancel').onclick = () => closeM('mLoop');
+$('loopOk').onclick = () => { closeM('mLoop'); if (loopX) post('/api/loop', {x: loopX, confirm: true}); };
+
+$('btnPark').onclick = () => {
+  $('parkText').textContent = (S && S.drum === 'GRIPPED')
+    ? 'The AGV will put the drum down at the pickup, then drive back to its parking spot.'
+    : 'The AGV will drive back to its parking spot.';
+  openM('mPark');
+};
+$('parkCancel').onclick = () => closeM('mPark');
+$('parkOk').onclick = () => { closeM('mPark'); post('/api/park', {confirm: true}); };
+
+function abort() { releaseAll(false); post('/api/abort', {}, 3000); }
+$('btnAbort').onclick = abort;
+$('btnAbort2').onclick = abort;
+
+let cfDo = null;
+function confirmBox(title, text, fn) {
+  $('cfTitle').textContent = title; $('cfText').textContent = text; cfDo = fn; openM('mConfirm');
+}
+$('cfCancel').onclick = () => { closeM('mConfirm'); cfDo = null; };
+$('cfOk').onclick = () => { closeM('mConfirm'); const f = cfDo; cfDo = null; if (f) f(); };
+
+// ---------------------------------------------------------------- PIN pad
+function makePad(host, onEnter) {
+  host.textContent = '';
+  let pin = '';
+  const show = document.createElement('div'); show.className = 'pinshow'; show.textContent = ' ';
+  const msg = document.createElement('div'); msg.className = 'pinmsg';
+  const pad = document.createElement('div'); pad.className = 'pad';
+  const upd = () => show.textContent = pin ? '•'.repeat(pin.length) : ' ';
+  for (const k of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']) {
+    const b = document.createElement('button'); b.textContent = k;
+    b.onclick = () => {
+      if (k === 'Clear') pin = ''; else if (k === '⌫') pin = pin.slice(0, -1);
+      else if (pin.length < 6) pin += k;
+      msg.textContent = ''; upd();
+    };
+    pad.appendChild(b);
+  }
+  const enter = document.createElement('button'); enter.textContent = 'Enter'; enter.className = 'go';
+  enter.style.cssText = 'grid-column:1 / span 3;font-size:28px';
+  enter.onclick = async () => {
+    if (pin.length < 4) { msg.textContent = 'The PIN has 4 to 6 digits.'; return; }
+    const p = pin; pin = ''; upd(); enter.disabled = true;
+    const err = await onEnter(p);
+    enter.disabled = false;
+    msg.textContent = err || '';
+  };
+  pad.appendChild(enter);
+  host.append(show, msg, pad);
+}
+
+makePad($('manPadHost'), async pin => {
+  const r = await req('POST', '/api/manual/unlock', {pin});
+  if (!r.ok) return r.d.error || 'That did not work.';
+  token = r.d.token; poll(); return '';
+});
+
+$('btnAck').onclick = () => {
+  $('pinTitle').textContent = 'Staff PIN to clear the error';
+  makePad($('pinModalHost'), async pin => {
+    const r = await req('POST', '/api/ack_error', {pin});
+    if (!r.ok) return r.d.error || 'That did not work.';
+    closeM('mPin'); toast(r.d.message || 'Error cleared.'); poll(); return '';
+  });
+  openM('mPin');
+};
+$('pinCancel').onclick = () => closeM('mPin');
+
+// ---------------------------------------------------------------- manual commands
+function mcmd(c, timeoutMs) {
+  if (!token) { toast('Manual is locked. Enter the PIN first.', true); return; }
+  return post('/api/manual/cmd', Object.assign({token}, c), timeoutMs, true);
+}
+document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => mcmd(JSON.parse(b.dataset.cmd)));
+function numIn(id, lo, hi, what) {
+  const v = parseFloat($(id).value);
+  if (!isFinite(v) || v < lo || v > hi) { toast(`${what} must be a number from ${lo} to ${hi}.`, true); return null; }
+  return v;
+}
+$('speed').oninput = () => $('spdVal').textContent = $('speed').value;
+$('speed').onchange = () => mcmd({cmd: 'speed', pct: parseInt($('speed').value, 10)});
+$('btnSetV').onclick = () => { const v = numIn('voltIn', 0.8, 2.2, 'Volts'); if (v !== null) mcmd({cmd: 'volts', v}); };
+$('btnGoTo').onclick = () => { const v = numIn('steerDeg', -45, 45, 'The angle'); if (v !== null) mcmd({cmd: 'steer_goto', deg: v}); };
+function timed(cmd, dir, id, hi) { const v = numIn(id, 0.05, hi, 'The time'); if (v !== null) mcmd({cmd, dir, secs: v}); }
+$('btnSteerL').onclick = () => timed('steer_timed', 'left', 'steerSecs', 4);
+$('btnSteerR').onclick = () => timed('steer_timed', 'right', 'steerSecs', 4);
+$('btnGripO').onclick = () => timed('grip_timed', 'open', 'gripSecs', 15);
+$('btnGripC').onclick = () => timed('grip_timed', 'close', 'gripSecs', 15);
+$('btnZero').onclick = () => confirmBox('Set 0° here?',
+  "The wheel's current position becomes straight ahead (0°). Only do this when the wheel points exactly straight.",
+  () => mcmd({cmd: 'steer_zero', confirm: true}));
+$('btnMask').onclick = () => confirmBox('Calibrate the front lidar mask?',
+  'Clear everything around the AGV first. Nobody may stand near it for the next 4 seconds.',
+  () => { toast('Recording the AGV outline…'); post('/api/manual/cmd', {token, cmd: 'calibrate_mask'}, 10000); });
+$('btnLock').onclick = () => { releaseAll(true); token = null; post('/api/manual/lock', {}); };
+
+// exit dialog
+$('btnExit').onclick = () => { releaseAll(true); $('exitStep1').classList.remove('hidden'); $('exitStep2').classList.add('hidden'); openM('mExit'); };
+$('exitCancel').onclick = () => closeM('mExit');
+$('exitHome').onclick = () => { $('exitStep1').classList.add('hidden'); $('exitStep2').classList.remove('hidden'); };
+$('exitBack').onclick = () => { $('exitStep2').classList.add('hidden'); $('exitStep1').classList.remove('hidden'); };
+async function doExit(body) {
+  closeM('mExit');
+  const r = await post('/api/manual/exit', Object.assign({token}, body));
+  if (r.ok) { token = null; showTab('auto'); }
+}
+$('exitUnknown').onclick = () => doExit({at_home: false});
+document.querySelectorAll('[data-drum]').forEach(b => b.onclick = () => doExit({at_home: true, drum: b.dataset.drum}));
+
+// ---------------------------------------------------------------- hold-to-run
+const holds = {drive: null, steer: null, grip: null};
+let hbTimer = 0;
+function beat(extra) {
+  if (!token) return;
+  const body = {token};
+  for (const g in holds) if (holds[g]) body[g] = holds[g];
+  Object.assign(body, extra || {});
+  req('POST', '/api/manual/heartbeat', body, 1000).then(r => {
+    if (!r.ok && r.status !== 0) { toast(r.d.error || 'Manual stopped.', true); releaseAll(false); }
+  });
+}
+function press(g, dir, btn) {
+  if (!token) return;
+  holds[g] = dir; btn.classList.add('on');
+  beat();
+  if (!hbTimer) hbTimer = setInterval(() => beat(), 200);
+}
+function release(g, send) {
+  if (!holds[g]) return;
+  holds[g] = null;
+  document.querySelectorAll(`.hold[data-group="${g}"]`).forEach(b => b.classList.remove('on'));
+  if (send) beat({[g]: null});
+  if (!holds.drive && !holds.steer && !holds.grip && hbTimer) { clearInterval(hbTimer); hbTimer = 0; }
+}
+function releaseAll(send) {
+  const extra = {};
+  for (const g in holds) if (holds[g]) extra[g] = null;
+  for (const g in holds) release(g, false);
+  if (send && token && Object.keys(extra).length) beat(extra);
+}
+document.querySelectorAll('.hold').forEach(b => {
+  const g = b.dataset.group, dir = b.dataset.dir;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); press(g, dir, b); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave'])
+    b.addEventListener(ev, () => { if (holds[g] === dir) release(g, true); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(true); });
+window.addEventListener('blur', () => releaseAll(true));
+window.addEventListener('pagehide', () => releaseAll(true));
+
+// ---------------------------------------------------------------- go
+setInterval(poll, 250);
+setInterval(() => { if (S) render(); }, 1000);
+poll();
+</script>
+</body>
+</html>

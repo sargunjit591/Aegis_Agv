@@ -106,9 +106,20 @@ class _Security:
         self._locked_until = 0.0
         self._token: Optional[str] = None
         self._last = 0.0
+        self._cfg_key = None
+        self._cfg_hash = ''
 
     def pin_hash(self) -> str:
-        return load_config(self._cfg_path)['pin_hash']   # re-read: set_pin works without a restart
+        """Re-read when the file changes, so set_pin works without a restart."""
+        try:
+            st = os.stat(self._cfg_path)
+            key = (st.st_mtime_ns, st.st_size)
+        except OSError:
+            return ''
+        if key != self._cfg_key:
+            self._cfg_hash = load_config(self._cfg_path)['pin_hash']
+            self._cfg_key = key
+        return self._cfg_hash
 
     def lockout_left(self) -> float:
         return max(0.0, self._locked_until - self._clock())
